@@ -1196,29 +1196,31 @@ button.option.wrong .letter::after { content: '✕'; font-size: .9rem; }
 .quiz-body .qtext.qkok, .quiz-body .oncul-kutu, .quiz-body .passage { text-align: justify; -webkit-hyphens: manual; hyphens: manual; text-wrap: wrap; }
 .quiz-body .qtext.qkok .stem-q { text-align: inherit; }
 .quiz-body .qtext.qkok.sola, .quiz-body .oncul-kutu.sola, .quiz-body .passage.sola { text-align: left; }
-/* Ana sayfa: tek ekrana sığar, kaydırılmaz */
-.view.ana-sayfa { height: 100vh; height: 100dvh; min-height: 0; box-sizing: border-box; overflow: hidden; gap: 10px; justify-content: space-between; padding-top: calc(env(safe-area-inset-top, 0px) + 10px); padding-bottom: calc(var(--nav-h) + env(safe-area-inset-bottom, 0px) + 10px); }
-html:has(.view.ana-sayfa), html:has(.view.ana-sayfa) body { overflow: hidden; overscroll-behavior: none; }
-.ana-sayfa > * { flex: none; }
-.ana-sayfa > .grid2 { flex: 1 1 auto; min-height: 96px; max-height: 180px; gap: 10px; }
-.ana-sayfa > .grid2 > * > :last-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
-.ana-sayfa > .grid2 > * { min-height: 0 !important; height: 100%; box-sizing: border-box; overflow: hidden; }
-.ana-sayfa .devam-satir { padding-top: 8px; padding-bottom: 8px; }
+/* Ana sayfa (kaydırılabilir) */
+.view.ana-sayfa { gap: 12px; }
+.ana-sayfa > .grid2 { gap: 10px; }
+.ana-sayfa > .grid2 > * { min-height: 112px !important; }
 .ana-sayfa .devam-satir .devam-yazi > .tiny.muted { display: none; }
-.ana-sayfa.sik1 .devam-satir .devam-yazi > .bold { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.ana-sayfa .as-davet { margin-top: -4px; }
-.ana-sayfa.sik1 { gap: 8px; }
-.ana-sayfa.sik1 .as-davet { display: none; }
-.ana-sayfa.sik1 > .grid2 { min-height: 84px; }
-.ana-sayfa.sik1 .as-ozet { padding-top: 8px; padding-bottom: 8px; }
-.ana-sayfa.sik2 { gap: 6px; padding-top: calc(env(safe-area-inset-top, 0px) + 6px); padding-bottom: calc(var(--nav-h) + env(safe-area-inset-bottom, 0px) + 6px); }
-.ana-sayfa.sik2 .topbar { min-height: 36px; }
-.ana-sayfa.sik2 .selam-satir h1 { font-size: 1.2rem; }
-.ana-sayfa.sik2 > .grid2 { min-height: 72px; }
-.ana-sayfa.sik2 > .grid2 > * > :last-child { display: none; }
-.ana-sayfa.sik2 .as-sayi { padding-block: 6px; }
-.ana-sayfa.sik2 .as-satir { padding-top: 6px; padding-bottom: 6px; }
-.ana-sayfa.sik3 > :not(.bottom-nav) { zoom: .88; }
+.as-ozet.uc { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; align-items: stretch; gap: 0; padding: 12px 6px; }
+.as-ozet.uc .as-hucre { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 6px; text-align: center; min-width: 0; padding: 0 4px; }
+.as-ozet.uc button.as-hucre { border: 0; background: none; font: inherit; color: inherit; cursor: pointer; }
+.hd-secenek { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.hd-secenek .chip { min-height: 42px; padding: 0 4px; }
+.as-ozet.uc .as-ayrac { width: 1px; height: auto; align-self: stretch; background: var(--border); }
+.as-ozet.uc .as-num { font-size: 0.98rem; white-space: nowrap; }
+.as-ozet.uc .as-lbl { font-size: 0.7rem; }
+.as-ozet.uc .home-ico { width: 42px; height: 42px; border-radius: 50%; position: static; }
+.as-ozet.uc .home-ico.sonuk { filter: grayscale(1); opacity: .55; }
+.bs-kart { display: flex; flex-direction: column; padding: 10px 12px 4px; gap: 0; }
+.bs-baslik { font-size: 0.7rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--gold); margin-bottom: 2px; }
+.bs-satir { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 50px; padding: 7px 0; border: 0; border-top: 1px solid var(--border); background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; }
+.bs-baslik + .bs-satir { border-top: 0; }
+.bs-satir .home-ico { position: static; width: 34px; height: 34px; border-radius: 10px; flex: none; }
+.bs-satir .home-ico svg { width: 18px; height: 18px; }
+.bs-yazi { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; line-height: 1.2; }
+.bs-ust { font-size: 0.7rem; font-weight: 700; color: var(--muted); }
+.bs-ad { font-weight: 700; font-size: 0.9rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bs-sag { flex: none; font-size: 0.86rem; }
 /* Alt menü: seçili sekme hap zeminle vurgulanır */
 .nav-btn { position: relative; }
 .nav-btn svg { position: relative; z-index: 1; }
@@ -1227,8 +1229,6 @@ html:has(.view.ana-sayfa), html:has(.view.ana-sayfa) body { overflow: hidden; ov
 .nav-btn[aria-current="page"] span { font-weight: 800; }
 .ana-sayfa > .grid2 .home-ico { width: 42px; height: 42px; }
 .ana-sayfa > .grid2 .home-ico svg { width: 25px; height: 25px; }
-.ana-sayfa.sik2 > .grid2 .home-ico { width: 34px; height: 34px; }
-.ana-sayfa.sik2 > .grid2 .home-ico svg { width: 20px; height: 20px; }
 /* Özel Testler */
 .section-title.bolum-ust { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--border); }
 .section-title.bolum-alt { margin: -4px 0 -8px; align-items: center; }
@@ -7057,17 +7057,6 @@ html:has(.view.ana-sayfa), html:has(.view.ana-sayfa) body { overflow: hidden; ov
     const active = TL.quiz.active();
 
     const root = h('div', { class: 'view ana-sayfa' });
-    // Ana sayfa tek ekrana sığar, kaydırılmaz: yer yetmezse kademeli olarak sıkışır (sik1 → sik2 → sik3).
-    const sigdir = () => {
-      if (!root.isConnected) return;
-      root.classList.remove('sik1', 'sik2', 'sik3');
-      const tasiyor = () => root.scrollHeight > root.clientHeight + 1;
-      ['sik1', 'sik2', 'sik3'].some((c) => { if (!tasiyor()) return true; root.classList.add(c); return false; });
-      try { g.scrollTo(0, 0); } catch (e) {}
-    };
-    setTimeout(sigdir, 0); setTimeout(sigdir, 350);
-    g.addEventListener('resize', sigdir);
-    ui.onLeave(() => g.removeEventListener('resize', sigdir));
 
     root.append(
       h(
@@ -7094,19 +7083,77 @@ html:has(.view.ana-sayfa), html:has(.view.ana-sayfa) body { overflow: hidden; ov
       root.append(h('div', { class: 'notice' }, TL.questions.invalid.length + ' bozuk soru kaydı atlandı.'));
     }
 
-    // Metrikler: tek kartta Bugün Çözülen + Toplam Başarı (halka)
+    // Özet: günlük hedef (halka) · seri · toplam başarı (halka)
     const tp = tot.percent;
     const tRenk = tp == null ? null : TL.puan.bul(tp).renk;
-    root.append(h('section', { class: 'card as-ozet' },
-      h('div', { class: 'as-hucre' },
-        h('span', { class: 'home-ico c-turuncu', 'aria-hidden': 'true' }, ui.icon('flame', { size: 22 })),
-        h('div', null, h('div', { class: 'as-num' }, String(today)), h('div', { class: 'as-lbl' }, 'Bugün Çözülen'))),
+    const seri = TL.stats.streak ? TL.stats.streak() : 0;
+    const hedefTamam = today >= goal;
+    const yenile = () => { try { const app = document.getElementById('app'); TL.clear(app); app.append(TL.pages.home([])); } catch (e) {} };
+    // Günlük hedef: karta dokununca seçilir (varsayılan 10 soru).
+    function hedefSor() {
+      ui.sheet((panel, close) => {
+        panel.classList.add('st-panel');
+        Promise.resolve().then(() => { if (panel.parentElement) panel.parentElement.classList.add('ortada'); });
+        panel.append(
+          h('div', { class: 'st-bas' },
+            h('span', { class: 'st-ikon', 'aria-hidden': 'true' }, ui.icon('target', { size: 22 })),
+            h('div', null, h('h2', null, 'Günlük Hedefin'), h('p', { class: 'st-alt' }, 'Günde Kaç Soru Çözmek İstiyorsun?'))),
+          h('div', { class: 'hd-secenek' }, [10, 20, 30, 40, 60, 100].map((n) =>
+            h('button', { class: 'chip', 'aria-pressed': n === goal ? 'true' : 'false', onclick: async () => { await TL.exam.setGoal(n); close(); yenile(); } }, n + ' Soru'))),
+          h('button', { class: 'btn', onclick: close }, 'Vazgeç'));
+      });
+    }
+    const halka = (oran, renk, ic) => h('span', { class: 'kh-halka kucuk', style: { background: 'conic-gradient(' + renk + ' ' + Math.max(0, Math.min(100, oran)) * 3.6 + 'deg, var(--surface2) 0)' }, 'aria-hidden': 'true' }, h('span', { style: { color: renk } }, ic));
+    root.append(h('section', { class: 'card as-ozet uc' },
+      h('button', { class: 'as-hucre as-hedef', 'aria-label': 'Bugün ' + today + ' soru çözüldü, günlük hedef ' + goal + '. Hedefi değiştirmek için dokun', onclick: hedefSor },
+        halka(goalPct, hedefTamam ? 'var(--ok)' : 'var(--gold)', hedefTamam ? '✓' : '%' + goalPct),
+        h('div', null, h('div', { class: 'as-num' }, today + ' / ' + goal), h('div', { class: 'as-lbl' }, hedefTamam ? 'Hedef Tamam' : 'Bugünkü Hedef'))),
       h('span', { class: 'as-ayrac', 'aria-hidden': 'true' }),
       h('div', { class: 'as-hucre' },
-        tp == null ? h('span', { class: 'home-ico c-yesil', 'aria-hidden': 'true' }, ui.icon('target', { size: 22 }))
-          : h('span', { class: 'kh-halka', style: { background: 'conic-gradient(' + tRenk + ' ' + tp * 3.6 + 'deg, var(--surface2) 0)' }, 'aria-hidden': 'true' }, h('span', { style: { color: tRenk } }, '%' + tp)),
-        h('div', null, h('div', { class: 'as-num' }, tp == null ? '—' : tot.solved + ' Soru'), h('div', { class: 'as-lbl' }, 'Toplam Başarı')))),
-      tp == null ? h('p', { class: 'as-davet' }, 'İlk Testini Çöz, Başarın Burada Görünsün.') : null);
+        h('span', { class: 'home-ico c-turuncu' + (seri ? '' : ' sonuk'), 'aria-hidden': 'true' }, ui.icon('flame', { size: 22 })),
+        h('div', null, h('div', { class: 'as-num' }, seri + ' Gün'), h('div', { class: 'as-lbl' }, 'Seri'))),
+      h('span', { class: 'as-ayrac', 'aria-hidden': 'true' }),
+      h('div', { class: 'as-hucre' },
+        tp == null ? h('span', { class: 'home-ico c-yesil', 'aria-hidden': 'true' }, ui.icon('target', { size: 22 })) : halka(tp, tRenk, '%' + tp),
+        h('div', null, h('div', { class: 'as-num' }, tp == null ? '—' : tot.solved + ' Soru'), h('div', { class: 'as-lbl' }, 'Toplam Başarı')))));
+
+    // Bugün Senin İçin: en zayıf konu · tekrar zamanı gelenler · son deneme. Veri yoksa davet satırı.
+    (function () {
+      const satirlar = [];
+      const satir = (ikon, renk, ust, ad, sag, fn) => h('button', { class: 'bs-satir', onclick: fn },
+        h('span', { class: 'home-ico ' + renk, 'aria-hidden': 'true' }, ui.icon(ikon, { size: 18 })),
+        h('span', { class: 'bs-yazi' }, h('span', { class: 'bs-ust' }, ust), h('span', { class: 'bs-ad' }, ad)),
+        sag ? h('span', { class: 'bs-sag' }, sag) : null,
+        h('span', { class: 'as-ok', 'aria-hidden': 'true' }, '›'));
+      try {
+        // En zayıf konu: en az 10 sorusu çözülmüş konular içinde başarısı en düşük olan (%70'in altındaysa).
+        const st = TL.questions.statusMap();
+        let zayif = null;
+        TL.konu.nodes.root[2].forEach((id) => {
+          const ids = TL.konuQids(id); let coz = 0, dogru = 0;
+          ids.forEach((q) => { if (st[q]) { coz++; if (st[q] === 'correct') dogru++; } });
+          if (coz < 10) return;
+          const p = Math.round((dogru / coz) * 100);
+          if (!zayif || p < zayif.p) zayif = { id, p, ad: TL.konu.nodes[id][0] };
+        });
+        if (zayif && zayif.p < 70) satirlar.push(satir('target', 'c-kirmizi', 'En Zayıf Konun', zayif.ad, h('b', { style: { color: TL.puan.bul(zayif.p).renk } }, '%' + zayif.p), () => ui.navigate('/topics/' + zayif.id)));
+      } catch (e) {}
+      try {
+        const due = TL.stats.dueQids().length;
+        if (due) satirlar.push(satir('gecmisSaat', 'c-turkuaz', 'Bugün Tekrar', Math.min(due, 20) + ' Soru' + (due > 20 ? ' (' + due + ' Bekliyor)' : ''), null, () => TL.actions.quick('due')));
+      } catch (e) {}
+      try {
+        const dn = TL.stats.sessions().filter((x) => x.finishedAt && x.summary && x.kind === 'yeni-deneme').sort((x, y) => y.finishedAt - x.finishedAt);
+        if (dn.length) {
+          const son = dn[0], onceki = dn[1];
+          const fark = onceki ? son.summary.percent - onceki.summary.percent : null;
+          const sag = fark == null || fark === 0 ? null : h('b', { style: { color: fark > 0 ? 'var(--ok)' : 'var(--bad)' } }, (fark > 0 ? '▲ ' : '▼ ') + Math.abs(fark));
+          satirlar.push(satir('sinavKagidi', 'c-mor', 'Son Deneme', son.summary.correct + ' Doğru · ' + son.summary.wrong + ' Yanlış · %' + son.summary.percent, sag, () => ui.navigate('/rapor/' + son.id)));
+        }
+      } catch (e) {}
+      if (satirlar.length) root.append(h('section', { class: 'card bs-kart' }, h('div', { class: 'bs-baslik' }, 'Bugün Senin İçin'), satirlar));
+      else if (tp == null) root.append(h('p', { class: 'as-davet' }, 'İlk Testini Çöz, Başarın Burada Görünsün.'));
+    })();
 
     // KPSS çalışma paneli
     const cs = TL.questions.contentSummary();
