@@ -1167,22 +1167,31 @@ button.option.wrong .letter::after { content: '✕'; font-size: .9rem; }
 .btn.sonraki-test { display: flex; flex-direction: column; align-items: center; gap: 1px; height: auto; min-height: 56px; padding: 8px 14px; line-height: 1.2; }
 .sonraki-test .st-ust { font-size: 0.72rem; font-weight: 700; opacity: .85; }
 .sonraki-test .st-ad { font-weight: 800; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-/* Sınav tarihi: rakamla giriş */
-.st-satir { display: grid; grid-template-columns: 1fr 1fr 1.5fr; gap: 10px; }
-.st-alan { display: flex; flex-direction: column; gap: 4px; font-size: 0.76rem; font-weight: 800; color: var(--muted); }
-.st-panel { gap: 10px !important; padding-top: 12px !important; padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 14px) !important; }
-.st-panel h2 { font-size: 1rem; margin: 0; }
-.overlay.ustte { align-items: flex-start; }
-.overlay.ustte .sheet { border-radius: 0 0 22px 22px; padding-top: calc(env(safe-area-inset-top, 0px) + 14px) !important; padding-bottom: 14px !important; }
-.overlay.ustte .sheet > .handle { display: none; }
-.st-satir { gap: 8px; }
-.st-alan { font-size: 0.7rem; gap: 2px; }
-.input.st-kutu { text-align: center; font-size: 1rem; font-weight: 800; letter-spacing: .04em; padding: 0 6px; min-height: 40px; height: 40px; }
-.st-uyari { color: var(--bad); font-weight: 700; margin: 0; font-size: 0.76rem; }
-.st-uyari:empty { display: none; }
-.st-dugmeler { display: grid; grid-template-columns: 1fr 1.6fr; gap: 8px; }
-.st-dugmeler .btn { min-height: 42px; font-size: 0.9rem; }
-.st-kaldir { border: 0; background: none; font: inherit; font-size: 0.8rem; font-weight: 700; color: var(--muted); text-decoration: underline; padding: 4px; align-self: center; cursor: pointer; }
+/* Sınav tarihi: rakamla giriş, ortalanmış kart */
+.overlay.ortada { align-items: flex-start; padding: calc(env(safe-area-inset-top, 0px) + max(14px, 6vh)) 22px 0; }
+.overlay.ortada .sheet.st-panel { max-width: 330px; border-radius: 24px; padding: 20px 18px 16px !important; gap: 14px; box-shadow: 0 18px 50px rgba(0,0,0,.35); animation: stGir .18s ease-out; }
+.overlay.ortada .sheet > .handle { display: none; }
+@keyframes stGir { from { opacity: 0; transform: translateY(-10px) scale(.97); } to { opacity: 1; transform: none; } }
+.st-bas { display: flex; align-items: center; gap: 12px; }
+.st-ikon { flex: none; width: 42px; height: 42px; border-radius: 13px; display: grid; place-items: center; background: var(--gold-soft); color: var(--gold); }
+.st-bas h2 { font-size: 1.08rem; margin: 0; line-height: 1.2; }
+.st-alt { margin: 2px 0 0; font-size: 0.76rem; color: var(--muted); font-weight: 600; }
+.st-alanlar { display: flex; align-items: flex-start; justify-content: center; gap: 6px; padding: 12px 10px 8px; border: 1.5px solid var(--border); border-radius: 16px; background: var(--bg); transition: border-color .15s, box-shadow .15s; }
+.st-alanlar:focus-within { border-color: var(--gold); box-shadow: 0 0 0 3px var(--gold-soft); }
+.st-alan { display: flex; flex-direction: column; align-items: center; gap: 2px; flex: 1; min-width: 0; }
+.st-alan.st-yil { flex: 1.6; }
+.st-alan > span { font-size: 0.66rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.st-kutu { width: 100%; min-width: 0; border: 0; outline: 0; background: transparent; color: var(--ink); font: inherit; font-family: var(--font-head); font-size: 1.55rem; font-weight: 800; text-align: center; letter-spacing: .04em; padding: 0; height: 38px; border-bottom: 2px solid transparent; caret-color: var(--gold); font-variant-numeric: tabular-nums; }
+.st-kutu::placeholder { color: var(--muted); opacity: .45; font-weight: 700; }
+.st-kutu:focus { border-bottom-color: var(--gold); }
+.st-ayrac { font-size: 1.4rem; font-weight: 700; color: var(--muted); opacity: .5; line-height: 38px; }
+.st-durum { margin: -4px 0 0; min-height: 1.3em; text-align: center; font-size: 0.8rem; font-weight: 700; color: var(--muted); }
+.st-durum.tamam { color: var(--gold); }
+.st-durum.hata { color: var(--bad); }
+.st-dugmeler { display: grid; grid-template-columns: 1fr 1.5fr; gap: 8px; }
+.st-dugmeler .btn { min-height: 46px; font-size: 0.95rem; border-radius: 14px; }
+.st-kaldir { border: 0; background: none; font: inherit; font-size: 0.78rem; font-weight: 700; color: var(--muted); padding: 2px 6px; align-self: center; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .overlay.ortada .sheet.st-panel { animation: none; } }
 /* Özel Testler */
 .section-title.bolum-ust { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--border); }
 .section-title.bolum-alt { margin: -4px 0 -8px; align-items: center; }
@@ -12311,49 +12320,69 @@ button.option.wrong .letter::after { content: '✕'; font-size: .9rem; }
     },
     sor(onDone) {
       ui.sheet((panel, close) => {
-        // Takvim açılmaz: gün, ay ve yıl rakamla yazılır.
+        // Ortalanmış küçük kart; klavye alttan açıldığı için ekranın üst yarısında durur. Takvim yok: gün, ay, yıl rakamla yazılır.
+        const AYLAR = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
+        const GUNLER = ['Pazar', 'Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi'];
         const eski = (sinav.tarih() || '').split('-');
-        const kutu = (ad, uz, deger, ph) => h('input', { class: 'input st-kutu', type: 'text', inputmode: 'numeric', pattern: '[0-9]*', maxlength: String(uz), placeholder: ph, value: deger || '', 'aria-label': ad, autocomplete: 'off' });
+        const kutu = (ad, uz, deger, ph) => h('input', { class: 'st-kutu', type: 'text', inputmode: 'numeric', pattern: '[0-9]*', maxlength: String(uz), placeholder: ph, value: deger || '', 'aria-label': ad, autocomplete: 'off', enterkeyhint: uz === 4 ? 'done' : 'next' });
         const gun = kutu('Gün', 2, eski[2], 'GG'), ay = kutu('Ay', 2, eski[1], 'AA'), yil = kutu('Yıl', 4, eski[0], 'YYYY');
-        const uyari = h('p', { class: 'small st-uyari', role: 'alert' });
-        [gun, ay, yil].forEach((el, i, hep) => el.addEventListener('input', () => {
-          el.value = el.value.replace(/\D/g, '').slice(0, i === 2 ? 4 : 2);
-          uyari.textContent = '';
-          if (i < 2 && el.value.length === 2) hep[i + 1].focus();
-        }));
-        [gun, ay, yil].forEach((el, i, hep) => el.addEventListener('keydown', (e) => {
-          if (e.key === 'Backspace' && !el.value && i > 0) { e.preventDefault(); hep[i - 1].focus(); }
-          else if (e.key === 'Enter') { e.preventDefault(); if (i < 2) hep[i + 1].focus(); else kaydet(); }
-        }));
+        const hep = [gun, ay, yil];
+        const durum = h('p', { class: 'st-durum', role: 'status' });
+        const kaydetBtn = h('button', { class: 'btn primary', onclick: () => kaydet() }, 'Kaydet');
+        const bg = new Date(); const bugunMs = new Date(bg.getFullYear(), bg.getMonth(), bg.getDate()).getTime();
+        // Sonuç: { v: 'YYYY-AA-GG', d: Date } | { hata: '…' } | null (henüz eksik)
         const oku = () => {
+          if (!gun.value || !ay.value || yil.value.length !== 4) return null;
           const g2 = parseInt(gun.value, 10), a2 = parseInt(ay.value, 10), y2 = parseInt(yil.value, 10);
-          const buYil = new Date().getFullYear();
-          if (!g2 || !a2 || !y2 || yil.value.length !== 4 || y2 < buYil - 1 || y2 > buYil + 10) return null;
           const d = new Date(y2, a2 - 1, g2);
-          if (d.getFullYear() !== y2 || d.getMonth() !== a2 - 1 || d.getDate() !== g2) return null;
-          return y2 + '-' + String(a2).padStart(2, '0') + '-' + String(g2).padStart(2, '0');
+          if (!g2 || !a2 || d.getFullYear() !== y2 || d.getMonth() !== a2 - 1 || d.getDate() !== g2) return { hata: 'Böyle Bir Tarih Yok' };
+          if (d.getTime() < bugunMs) return { hata: 'Sınav Tarihi Bugünden Önce Olamaz' };
+          if (y2 > bg.getFullYear() + 10) return { hata: 'Yıl Çok İleride' };
+          return { v: y2 + '-' + String(a2).padStart(2, '0') + '-' + String(g2).padStart(2, '0'), d };
+        };
+        const boya = (zorla) => {
+          const r = oku();
+          durum.className = 'st-durum' + (r && r.hata ? ' hata' : r ? ' tamam' : '');
+          if (r && r.v) { const k = Math.round((r.d.getTime() - bugunMs) / 86400000); durum.textContent = r.d.getDate() + ' ' + AYLAR[r.d.getMonth()] + ' ' + r.d.getFullYear() + ', ' + GUNLER[r.d.getDay()] + ' · ' + (k === 0 ? 'Sınav Bugün' : k + ' Gün Kaldı'); }
+          else if (r && r.hata) durum.textContent = r.hata;
+          else { durum.textContent = zorla ? 'Gün, Ay ve Yılı Eksiksiz Yaz' : 'Örnek: 12 / 07 / 2027'; if (zorla) durum.className = 'st-durum hata'; }
+          return r;
         };
         const kaydet = () => {
-          const v = oku();
-          if (!v) { uyari.textContent = 'Geçerli Bir Tarih Yaz. Örnek: 12 07 2027'; return; }
-          const bg = new Date(); const bugun = bg.getFullYear() + '-' + String(bg.getMonth() + 1).padStart(2, '0') + '-' + String(bg.getDate()).padStart(2, '0');
-          if (v < bugun) { uyari.textContent = 'Sınav Tarihi Bugünden Önce Olamaz.'; return; }
-          ls.set('tl-sinav-tarihi', v); close(); if (onDone) onDone();
+          const r = boya(true);
+          if (!r || !r.v) return;
+          ls.set('tl-sinav-tarihi', r.v); close(); if (onDone) onDone();
         };
+        hep.forEach((el, i) => {
+          el.addEventListener('input', () => {
+            el.value = el.value.replace(/\D/g, '').slice(0, i === 2 ? 4 : 2);
+            if (i < 2 && el.value.length === 2) { hep[i + 1].focus(); try { hep[i + 1].select(); } catch (e) {} }
+            boya(false);
+          });
+          el.addEventListener('focus', () => { try { el.select(); } catch (e) {} });
+          el.addEventListener('keydown', (e) => {
+            if (e.key === 'Backspace' && !el.value && i > 0) { e.preventDefault(); hep[i - 1].focus(); }
+            else if (e.key === 'Enter') { e.preventDefault(); if (i < 2) hep[i + 1].focus(); else kaydet(); }
+          });
+        });
         panel.classList.add('st-panel');
-        // Klavye alttan açıldığı için pencere ekranın üstünde durur; klavyenin altında kalmaz.
-        Promise.resolve().then(() => { if (panel.parentElement) panel.parentElement.classList.add('ustte'); });
+        Promise.resolve().then(() => { if (panel.parentElement) panel.parentElement.classList.add('ortada'); });
         panel.append(
-          h('h2', null, 'Sınav Tarihini Yaz'),
-          h('div', { class: 'st-satir' },
-            h('label', { class: 'st-alan' }, h('span', null, 'Gün'), gun),
-            h('label', { class: 'st-alan' }, h('span', null, 'Ay'), ay),
-            h('label', { class: 'st-alan st-yil' }, h('span', null, 'Yıl'), yil)),
-          uyari,
+          h('div', { class: 'st-bas' },
+            h('span', { class: 'st-ikon', 'aria-hidden': 'true' }, ui.icon('stopwatch', { size: 22 })),
+            h('div', null, h('h2', null, 'Sınav Tarihin'), h('p', { class: 'st-alt' }, 'Geri Sayım Ana Sayfada Görünür'))),
+          h('div', { class: 'st-alanlar' },
+            h('label', { class: 'st-alan' }, gun, h('span', null, 'Gün')),
+            h('span', { class: 'st-ayrac', 'aria-hidden': 'true' }, '/'),
+            h('label', { class: 'st-alan' }, ay, h('span', null, 'Ay')),
+            h('span', { class: 'st-ayrac', 'aria-hidden': 'true' }, '/'),
+            h('label', { class: 'st-alan st-yil' }, yil, h('span', null, 'Yıl'))),
+          durum,
           h('div', { class: 'st-dugmeler' },
             h('button', { class: 'btn', onclick: close }, 'Vazgeç'),
-            h('button', { class: 'btn primary', onclick: kaydet }, 'Kaydet')),
+            kaydetBtn),
           sinav.tarih() ? h('button', { class: 'st-kaldir', onclick: () => { ls.del('tl-sinav-tarihi'); close(); if (onDone) onDone(); } }, 'Geri Sayımı Kaldır') : null);
+        boya(false);
       });
     },
   };
