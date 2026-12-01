@@ -1172,6 +1172,9 @@ button.option.wrong .letter::after { content: '✕'; font-size: .9rem; }
 .st-alan { display: flex; flex-direction: column; gap: 4px; font-size: 0.76rem; font-weight: 800; color: var(--muted); }
 .st-panel { gap: 10px !important; padding-top: 12px !important; padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 14px) !important; }
 .st-panel h2 { font-size: 1rem; margin: 0; }
+.overlay.ustte { align-items: flex-start; }
+.overlay.ustte .sheet { border-radius: 0 0 22px 22px; padding-top: calc(env(safe-area-inset-top, 0px) + 14px) !important; padding-bottom: 14px !important; }
+.overlay.ustte .sheet > .handle { display: none; }
 .st-satir { gap: 8px; }
 .st-alan { font-size: 0.7rem; gap: 2px; }
 .input.st-kutu { text-align: center; font-size: 1rem; font-weight: 800; letter-spacing: .04em; padding: 0 6px; min-height: 40px; height: 40px; }
@@ -12318,9 +12321,14 @@ button.option.wrong .letter::after { content: '✕'; font-size: .9rem; }
           uyari.textContent = '';
           if (i < 2 && el.value.length === 2) hep[i + 1].focus();
         }));
+        [gun, ay, yil].forEach((el, i, hep) => el.addEventListener('keydown', (e) => {
+          if (e.key === 'Backspace' && !el.value && i > 0) { e.preventDefault(); hep[i - 1].focus(); }
+          else if (e.key === 'Enter') { e.preventDefault(); if (i < 2) hep[i + 1].focus(); else kaydet(); }
+        }));
         const oku = () => {
           const g2 = parseInt(gun.value, 10), a2 = parseInt(ay.value, 10), y2 = parseInt(yil.value, 10);
-          if (!g2 || !a2 || !y2 || yil.value.length !== 4) return null;
+          const buYil = new Date().getFullYear();
+          if (!g2 || !a2 || !y2 || yil.value.length !== 4 || y2 < buYil - 1 || y2 > buYil + 10) return null;
           const d = new Date(y2, a2 - 1, g2);
           if (d.getFullYear() !== y2 || d.getMonth() !== a2 - 1 || d.getDate() !== g2) return null;
           return y2 + '-' + String(a2).padStart(2, '0') + '-' + String(g2).padStart(2, '0');
@@ -12328,10 +12336,13 @@ button.option.wrong .letter::after { content: '✕'; font-size: .9rem; }
         const kaydet = () => {
           const v = oku();
           if (!v) { uyari.textContent = 'Geçerli Bir Tarih Yaz. Örnek: 12 07 2027'; return; }
+          const bg = new Date(); const bugun = bg.getFullYear() + '-' + String(bg.getMonth() + 1).padStart(2, '0') + '-' + String(bg.getDate()).padStart(2, '0');
+          if (v < bugun) { uyari.textContent = 'Sınav Tarihi Bugünden Önce Olamaz.'; return; }
           ls.set('tl-sinav-tarihi', v); close(); if (onDone) onDone();
         };
-        yil.addEventListener('keydown', (e) => { if (e.key === 'Enter') kaydet(); });
         panel.classList.add('st-panel');
+        // Klavye alttan açıldığı için pencere ekranın üstünde durur; klavyenin altında kalmaz.
+        Promise.resolve().then(() => { if (panel.parentElement) panel.parentElement.classList.add('ustte'); });
         panel.append(
           h('h2', null, 'Sınav Tarihini Yaz'),
           h('div', { class: 'st-satir' },
