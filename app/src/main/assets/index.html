@@ -1192,6 +1192,10 @@ button.option.wrong .letter::after { content: '✕'; font-size: .9rem; }
 .st-dugmeler .btn { min-height: 46px; font-size: 0.95rem; border-radius: 14px; }
 .st-kaldir { border: 0; background: none; font: inherit; font-size: 0.78rem; font-weight: 700; color: var(--muted); padding: 2px 6px; align-self: center; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) { .overlay.ortada .sheet.st-panel { animation: none; } }
+/* Soru metni: iki yana yaslı + hecelemeli (sağ kenarda boşluk kalmasın) */
+.quiz-body .qtext.qkok, .quiz-body .oncul-kutu, .quiz-body .passage { text-align: justify; -webkit-hyphens: manual; hyphens: manual; text-wrap: wrap; }
+.quiz-body .qtext.qkok .stem-q { text-align: inherit; }
+.quiz-body .qtext.qkok.sola, .quiz-body .oncul-kutu.sola, .quiz-body .passage.sola { text-align: left; }
 /* Özel Testler */
 .section-title.bolum-ust { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--border); }
 .section-title.bolum-alt { margin: -4px 0 -8px; align-items: center; }
@@ -1283,10 +1287,10 @@ button.option.wrong .letter::after { content: '✕'; font-size: .9rem; }
   TL.hyph = function (text) {
     return text && String(text).replace(/\u00AD/g, '');
   };
-  TL._hyphEski = function (text) {
+  TL._hyphEski = function (text, enAz) {
     if (!text) return text;
     // Yalnızca harften oluşan parçaları hecele; kesme işaretinden sonraki ekler ayrı kalır.
-    return String(text).replace(/[A-Za-zÇĞİÖŞÜçğıöşüÂÎÛâîû]+/g, (w) => (w.length >= 7 && [...w].every(isL) ? hyphWord(w) : w));
+    return String(text).replace(/[A-Za-zÇĞİÖŞÜçğıöşüÂÎÛâîû]+/g, (w) => (w.length >= (enAz || 7) && [...w].every(isL) ? hyphWord(w) : w));
   };
 
   // Türkçe karakterleri sadeleştirir: "Çanakkale" ve "canakkale" aynı sonucu verir.
@@ -9954,6 +9958,31 @@ button.option.wrong .letter::after { content: '✕'; font-size: .9rem; }
           : h('button', { class: 'btn primary', onclick: () => go(s.idx + 1) }, 'Sonraki ›')
       );
 
+      // Soru kökü, öncüller ve paragraf iki yana yaslanır; kelime araları açılmasın diye bu metinler hecelenir (şıklar sola yaslı kalır).
+      if (TL._hyphEski) {
+        body.querySelectorAll('.qkok, .oncul-kutu, .passage').forEach((kap) => {
+          const w = document.createTreeWalker(kap, NodeFilter.SHOW_TEXT);
+          const dugumler = []; while (w.nextNode()) dugumler.push(w.currentNode);
+          dugumler.forEach((n) => { const t = TL._hyphEski(n.nodeValue, 5); if (t !== n.nodeValue) n.nodeValue = t; });
+        });
+        // Güvence: yaslama bir satırda kelime aralarını fazla açtıysa o blok sola yaslı kalır.
+        setTimeout(() => {
+          body.querySelectorAll('.qkok, .oncul-kutu, .passage').forEach((kap) => {
+            const sinir = parseFloat(getComputedStyle(kap).fontSize) * 1.0;
+            const w = document.createTreeWalker(kap, NodeFilter.SHOW_TEXT);
+            const r = document.createRange();
+            let n, genis = false;
+            while (!genis && (n = w.nextNode())) {
+              const t = n.nodeValue;
+              for (let i = t.indexOf(' '); i >= 0; i = t.indexOf(' ', i + 1)) {
+                r.setStart(n, i); r.setEnd(n, i + 1);
+                if (r.getBoundingClientRect().width > sinir) { genis = true; break; }
+              }
+            }
+            if (genis) kap.classList.add('sola');
+          });
+        }, 0);
+      }
       root.append(top, body, foot);
       paintTimer();
     }
