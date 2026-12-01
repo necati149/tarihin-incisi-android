@@ -1157,6 +1157,16 @@ button.option.wrong .letter::after { content: '✕'; font-size: .9rem; }
 .yol-satir.bitti .yol-dugum.yol-no { color: #fff; box-shadow: none; }
 .yol-donem { margin-left: -34px; padding-left: 34px; }
 .yol-donem span { margin-left: -34px; }
+/* Kaldığın yerden devam */
+.devam-satir.ince { padding-top: 8px; padding-bottom: 8px; }
+.devam-satir.ince .devam-oynat { width: 32px; height: 32px; font-size: 0.8rem; }
+.devam-satir.ince .devam-yazi > .tiny.muted { display: none; }
+.devam-satir.ince .devam-yazi > .bold { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 0.92rem; }
+.konu-kart.kk-sirada { border-color: var(--gold); box-shadow: 0 0 0 1.5px var(--gold), 0 2px 10px rgba(0,0,0,.10); }
+.konu-kart.kk-sirada .kh-halka.bos { background: var(--gold); color: var(--surface); }
+.btn.sonraki-test { display: flex; flex-direction: column; align-items: center; gap: 1px; height: auto; min-height: 56px; padding: 8px 14px; line-height: 1.2; }
+.sonraki-test .st-ust { font-size: 0.72rem; font-weight: 700; opacity: .85; }
+.sonraki-test .st-ad { font-weight: 800; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 /* Özel Testler */
 .section-title.bolum-ust { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--border); }
 .section-title.bolum-alt { margin: -4px 0 -8px; align-items: center; }
@@ -9259,18 +9269,20 @@ button.option.wrong .letter::after { content: '✕'; font-size: .9rem; }
       const left = ids2.length - chunks.reduce((t, c) => t + c.length, 0);
       const wrap = h('section', { class: 'stack', style: { gap: '8px' } }, h('h2', { class: 'bold' }, 'Testler'));
       if (!chunks.length) { wrap.append(ui.empty(ids2.length < CHUNK ? 'Bu başlıkta ' + ids2.length + ' soru var; 15 soruluk tam test için yeterli değil.' : 'Bu başlıkta ' + ids2.length + ' soru var; test sayısı artırılmadığı için bu başlığın testi yok.')); return wrap; }
+      const dvm = TL.ekstra && TL.ekstra.devam ? TL.ekstra.devam() : null;
       chunks.forEach((c, i) => {
         const a = stat(c, st);
+        const sirada = !!(dvm && dvm.leaf === nodeId && dvm.i === i);
         const name = 'Test ' + (i + 1);
         const kilit = i > 0 && !TL.premium.isPremium();
         const basla = () => (kilit ? TL.premium.showPaywall() : startIds(plain + ' · ' + name, c, true));
-        const sag = kilit ? h('span', { class: 'kh-halka bos' }, '🔒') : (halkaEl(a.success) || h('span', { class: 'kh-halka bos' }, 'Başla'));
+        const sag = kilit ? h('span', { class: 'kh-halka bos' }, '🔒') : (halkaEl(a.success) || h('span', { class: 'kh-halka bos' }, sirada ? 'Devam' : 'Başla'));
         const pdf = kilit ? null : (() => { const el = TL.paylas.kartSatiri(plain + ' · ' + name, c, 'PDF'); const d = h('div', { class: 'pdf-kucuk' }); d.append(el); return d; })();
-        wrap.append(h('div', { class: 'card konu-kart' },
+        wrap.append(h('div', { class: 'card konu-kart' + (sirada ? ' kk-sirada' : '') },
           h('button', { class: 'kk-ust kk-tik', onclick: basla, 'aria-label': plain + ' ' + name + (kilit ? ' (kilitli)' : a.done ? ' — tekrar çöz' : ' — başla') },
             h('span', { class: 'kk-sol' },
               h('span', { class: 'kk-ad' }, name),
-              h('span', { class: 'kk-sayi' }, c.length + ' Soru' + (kilit ? ' · Tam Sürüm' : a.done ? ' · Tekrar Çözmek İçin Dokun' : ''))),
+              h('span', { class: 'kk-sayi' }, c.length + ' Soru' + (kilit ? ' · Tam Sürüm' : sirada ? ' · Sıradaki Testin' : a.done ? ' · Tekrar Çözmek İçin Dokun' : ''))),
             sag),
           ikiRenk(a),
           h('div', { class: 'row between', style: { alignItems: 'center', gap: '8px' } },
@@ -9300,6 +9312,7 @@ button.option.wrong .letter::after { content: '✕'; font-size: .9rem; }
       const biten = durum.filter((d) => d.a.total && d.a.done >= d.a.total).length;
       const siradaki = durum.find((d) => d.a.total && d.a.done < d.a.total);
       const tDone = durum.reduce((x, d) => x + d.a.done, 0), tTop = durum.reduce((x, d) => x + d.a.total, 0);
+      if (TL.ekstra && TL.ekstra.devamSatiri) { const dv = TL.ekstra.devamSatiri(); if (dv) { dv.classList.add('ince'); body.append(dv); } }
       const yol = h('div', { class: 'yol' });
       durum.forEach((d) => {
         const k = sira.indexOf(d.id);
@@ -9967,6 +9980,14 @@ button.option.wrong .letter::after { content: '✕'; font-size: .9rem; }
         h('div', { class: 'tile bad' }, h('div', { class: 'num' }, String(sum.wrong)), h('div', { class: 'lbl' }, 'Yanlış')),
         h('div', { class: 'tile' }, h('div', { class: 'num' }, String(sum.empty)), h('div', { class: 'lbl' }, 'Boş'))
       ),
+      (function () {
+        // Konu testinden sonra: sıradaki teste tek dokunuşla geç.
+        if (ses.kind !== 'topic' || !TL.ekstra || !TL.ekstra.devam) return null;
+        const d = TL.ekstra.devam(ses.qids, ses.qids);
+        if (!d) return null;
+        return h('button', { class: 'btn primary block sonraki-test', onclick: () => TL.actions.startQuiz({ title: d.baslik, kind: 'topic', qids: d.ids, count: d.ids.length, keepOrder: true, instant: true }) },
+          h('span', { class: 'st-ust' }, 'Sıradaki Test'), h('span', { class: 'st-ad' }, d.baslik + ' ›'));
+      })(),
       TL.puan.kart(sum.percent, ses.kind === 'yeni-deneme' ? 'Bu denemedeki seviyen' : 'Bu testteki seviyen'),
       (function () {
         // Test sonu değerlendirmesi: çıkarım + öneri (kural tabanlı, TL.analiz). Denemelerde "Denemeyi analiz et" raporunun içindedir.
@@ -12229,12 +12250,14 @@ button.option.wrong .letter::after { content: '✕'; font-size: .9rem; }
     K.root[2].forEach((id) => { const c = (K[id] && K[id][2]) || []; if (c.length) c.forEach((x) => out.push(x)); else out.push(id); });
     return out;
   }
-  function devam() {
+  // refQids: bu testin konusundan başla (verilmezse son çözülen konu testi); haricQids: bu soruları içeren testi atla.
+  function devam(refQids, haricQids) {
     try {
+      const haric = haricQids ? new Set(haricQids) : null;
       const K = TL.konu.nodes;
       const st = TL.questions.statusMap();
       const tam = TL.premium.isPremium();
-      const son = TL.stats.sessions().filter((s) => s.finishedAt && s.kind === 'topic' && s.qids && s.qids.length).sort((a, b) => b.finishedAt - a.finishedAt)[0];
+      const son = refQids && refQids.length ? { qids: refQids } : TL.stats.sessions().filter((s) => s.finishedAt && s.kind === 'topic' && s.qids && s.qids.length).sort((a, b) => b.finishedAt - a.finishedAt)[0];
       const L = yapraklar();
       let bas = 0;
       if (son) {
@@ -12249,9 +12272,10 @@ button.option.wrong .letter::after { content: '✕'; font-size: .9rem; }
         const chunks = TL.konuChunks(ids, leaf);
         for (let i = 0; i < chunks.length; i++) {
           if (i > 0 && !tam) break;
+          if (haric && chunks[i].some((id) => haric.has(id))) continue;
           if (chunks[i].some((id) => !st[id])) {
             const ad = String(K[leaf][0]).replace(/^\d+(\.\d+)?\.?\s*/, '');
-            return { ilk: !son, baslik: ad + ' · Test ' + (i + 1), ids: chunks[i], cozulen: chunks[i].filter((id) => st[id]).length };
+            return { ilk: !son, baslik: ad + ' · Test ' + (i + 1), ids: chunks[i], cozulen: chunks[i].filter((id) => st[id]).length, leaf, i };
           }
         }
       }
@@ -12410,6 +12434,7 @@ button.option.wrong .letter::after { content: '✕'; font-size: .9rem; }
         h('span', { class: 'sayac-n' }, k != null && k > 0 ? String(k) : '⏳'),
         h('span', { class: 'sayac-y' }, k != null && k > 0 ? 'Gün Kaldı' : yazi));
     },
+    devam,
     devamSatiri() {
       const d = devam();
       if (!d) return null;
