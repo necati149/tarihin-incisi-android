@@ -1219,6 +1219,16 @@ html:has(.view.ana-sayfa), html:has(.view.ana-sayfa) body { overflow: hidden; ov
 .ana-sayfa.sik2 .as-sayi { padding-block: 6px; }
 .ana-sayfa.sik2 .as-satir { padding-top: 6px; padding-bottom: 6px; }
 .ana-sayfa.sik3 > :not(.bottom-nav) { zoom: .88; }
+/* Alt menü: seçili sekme hap zeminle vurgulanır */
+.nav-btn { position: relative; }
+.nav-btn svg { position: relative; z-index: 1; }
+.nav-btn[aria-current="page"] svg { stroke-width: 2.2; }
+.nav-btn[aria-current="page"]::before { content: ''; position: absolute; top: 5px; left: 50%; width: 52px; height: 28px; margin-left: -26px; border-radius: 999px; background: var(--gold-soft); }
+.nav-btn[aria-current="page"] span { font-weight: 800; }
+.ana-sayfa > .grid2 .home-ico { width: 42px; height: 42px; }
+.ana-sayfa > .grid2 .home-ico svg { width: 25px; height: 25px; }
+.ana-sayfa.sik2 > .grid2 .home-ico { width: 34px; height: 34px; }
+.ana-sayfa.sik2 > .grid2 .home-ico svg { width: 20px; height: 20px; }
 /* Özel Testler */
 .section-title.bolum-ust { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--border); }
 .section-title.bolum-alt { margin: -4px 0 -8px; align-items: center; }
@@ -6271,6 +6281,10 @@ html:has(.view.ana-sayfa), html:has(.view.ana-sayfa) body { overflow: hidden; ov
 
   /* ---- simgeler ---- */
   const ICONS = {
+    acikKitap: 'M12 6.5C10.3 5.2 8 4.5 3.5 4.5V18c4.5 0 6.8.7 8.5 2 1.7-1.3 4-2 8.5-2V4.5c-4.5 0-6.8.7-8.5 2zM12 6.5V20',
+    sinavKagidi: 'M6.5 3h11A1.5 1.5 0 0 1 19 4.5v15a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 19.5v-15A1.5 1.5 0 0 1 6.5 3zM10.4 8a1.4 1.4 0 1 1-2.8 0 1.4 1.4 0 0 1 2.8 0zM13 8h3.5M10.4 12a1.4 1.4 0 1 1-2.8 0 1.4 1.4 0 0 1 2.8 0zM8.9 12h.2M13 12h3.5M10.4 16a1.4 1.4 0 1 1-2.8 0 1.4 1.4 0 0 1 2.8 0zM13 16h3.5',
+    gecmisSaat: 'M3.6 12a8.4 8.4 0 1 0 2.5-6M3.2 4.6v4h4M12 7.6V12l3 2',
+    yardim: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM9.6 9.4a2.5 2.5 0 1 1 3.7 2.2c-.8.5-1.3 1-1.3 2M12 16.9v.01',
     layers: 'M12 3 2 8l10 5 10-5-10-5zM2 13l10 5 10-5M2 18l10 5 10-5',
     bos: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM8 12h8',
     stopwatch: 'M12 21a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM12 9v4l2.5 2.5M9.5 2h5M12 2v3M19 5l1.5 1.5',
@@ -6312,8 +6326,8 @@ html:has(.view.ana-sayfa), html:has(.view.ana-sayfa) body { overflow: hidden; ov
     { id: 'home', label: 'Ana Sayfa', icon: 'home' },
     { id: 'stats', label: 'İstatistikler', icon: 'chart' },
     { id: 'gorunum', label: 'Temalar', icon: 'palette' },
-    { id: 'gecmis', label: 'Geçmiş', icon: 'test' },
-    { id: 'kilavuz', label: 'Kılavuz', icon: 'info' },
+    { id: 'gecmis', label: 'Geçmiş', icon: 'gecmisSaat' },
+    { id: 'kilavuz', label: 'Kılavuz', icon: 'yardim' },
   ];
   ui.bottomNav = function (active) {
     return h(
@@ -7101,7 +7115,7 @@ html:has(.view.ana-sayfa), html:has(.view.ana-sayfa) body { overflow: hidden; ov
     const favN = TL.questions.filter({ fav: true }).length;
     const hataN = TL.hata ? TL.hata.count() : 0;
     // Kartlar: başlığa uygun renkli simge + başlık + alt bilgi
-    const ICO = { 'Konu Testleri': ['layers', 'c-mavi'], 'Denemeler': ['stopwatch', 'c-mor'], 'Özel Testler': ['sliders', 'c-turkuaz'], 'Yanlışlarım': ['xcircle', 'c-kirmizi'], 'Favorilerim': ['star', 'c-sari'], 'Boş Bıraktıklarım': ['bos', 'c-turkuaz'], 'Süreli Karma Test': ['shuffle', 'c-turuncu'], 'Hatalarım': ['alert', 'c-kirmizi'] };
+    const ICO = { 'Konu Testleri': ['acikKitap', 'c-mavi'], 'Denemeler': ['sinavKagidi', 'c-mor'], 'Özel Testler': ['sliders', 'c-turkuaz'], 'Yanlışlarım': ['xcircle', 'c-kirmizi'], 'Favorilerim': ['star', 'c-sari'], 'Boş Bıraktıklarım': ['bos', 'c-turkuaz'], 'Süreli Karma Test': ['shuffle', 'c-turuncu'], 'Hatalarım': ['alert', 'c-kirmizi'] };
     function tileBtn(title, sub, onclick, disabled) {
       const ic = ICO[title];
       return h('button', { class: 'card home-tile as-ana', style: { textAlign: 'left' }, disabled: disabled ? true : null, onclick: onclick },
@@ -12918,7 +12932,7 @@ html:has(.view.ana-sayfa), html:has(.view.ana-sayfa) body { overflow: hidden; ov
       h('div', { class: 'go-kutu' }, h('span', { class: 'go-num' }, String(sessions.length)), h('span', { class: 'go-lbl' }, 'Test')),
       h('div', { class: 'go-kutu' }, h('span', { class: 'go-num' }, String(toplamSoru)), h('span', { class: 'go-lbl' }, 'Soru'))));
     const kap = h('div', { class: 'stack', style: { gap: '8px' } });
-    if (denemeler.length) kap.append(grupKart('Denemeler', denemeler, denemeler.map(testSatiri), null, ['stopwatch', 'c-mor']));
+    if (denemeler.length) kap.append(grupKart('Denemeler', denemeler, denemeler.map(testSatiri), null, ['sinavKagidi', 'c-mor']));
     const konuKartlari = [];
     sira.forEach((id) => {
       const g2 = konular[id];
@@ -12933,7 +12947,7 @@ html:has(.view.ana-sayfa), html:has(.view.ana-sayfa) body { overflow: hidden; ov
     });
     // Konu testleri tek başlık altında toplanır (2026-11-11); içinde konular, konuların içinde alt başlıklar ve testler.
     const konuTestleri = sessions.filter((x) => x.kind === 'topic');
-    if (konuTestleri.length) kap.append(grupKart('Konu Testleri', konuTestleri, konuKartlari, null, ['layers', 'c-mavi']));
+    if (konuTestleri.length) kap.append(grupKart('Konu Testleri', konuTestleri, konuKartlari, null, ['acikKitap', 'c-mavi']));
     root.append(kap, ui.bottomNav('gecmis'));
     return root;
   };
@@ -13534,7 +13548,7 @@ html:has(.view.ana-sayfa), html:has(.view.ana-sayfa) body { overflow: hidden; ov
         M('Konunun İçi', 'Üstte o konudaki başarı oranın, doğru, yanlış ve kalan soru sayın yer alır. Altında konunun testleri sıralanır. Testler konunun içinde tarih sırasını izler ve her testte farklı soru tipleri bulunur.'),
         M('Başla / Tekrar Çözmek İçin Dokun', 'Testi başlatır. Bitirdiğin bir teste yeniden dokunursan aynı testi baştan çözebilirsin.'),
         M('PDF', 'Testi sınav kitapçığı düzeninde PDF olarak indirir: soru sayfaları, optik form ve cevap anahtarı. Kâğıt üzerinde çözmek isteyenler için.'),
-      ], ['layers', 'c-mavi']),
+      ], ['acikKitap', 'c-mavi']),
 
       A('Soru Çözme Ekranı', 'Düğmeler ve İşaretler', [
         M('Soru Sayacı ve Düzey', 'Üstte başlığın yanında kaçıncı soruda olduğun (ör. 3/15) yazar. Sorunun düzeyi de üstte yazar: Kolay, Orta, Zor ya da Çok Zor.'),
@@ -13565,7 +13579,7 @@ html:has(.view.ana-sayfa), html:has(.view.ana-sayfa) body { overflow: hidden; ov
         M('Başla / 0/27 Çözüldü', 'Denemeyi başlatır; altındaki sayı o denemede kaç soru çözdüğünü gösterir.'),
         M('Denemeyi İndir', 'Denemeyi sınav kitapçığı düzeninde PDF olarak indirir: soru sayfaları, optik form ve cevap anahtarı. Yazıcıdan çıkarıp kâğıt üzerinde, kendi süreni tutarak çözebilirsin.'),
         M('Aynı Denemeyi Tekrar Çözersen', 'İstatistiklerde ve Çalışma Geçmişi’nde o denemenin yalnızca en son çözümün sayılır.'),
-      ], ['stopwatch', 'c-mor']),
+      ], ['sinavKagidi', 'c-mor']),
 
       A('Sonuç Ekranı', 'Test Bitince Ne Görürsün?', [
         M('Başarı Yüzdesi', 'Testteki soruların yüzde kaçını doğru yaptığın. Altında doğru, yanlış ve boş sayıların ile testte geçen süre yazar.'),
