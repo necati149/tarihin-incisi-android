@@ -1061,6 +1061,14 @@ button.option.wrong .letter::after { content: '✕'; font-size: .9rem; }
 .ses-kutu:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 
 </style>
+
+  <style id="ti-android-yazi">
+    /* Android uygulaması: dar ekranlarda yazılar biraz küçülür (iPhone/web sürümü bu dosyayı kullanmaz). */
+    html { font-size: 106.25% !important; }
+    @media (max-width: 420px) { html { font-size: 100% !important; } }
+    @media (max-width: 380px) { html { font-size: 95% !important; } }
+    @media (max-width: 340px) { html { font-size: 90% !important; } }
+  </style>
 </head>
 <body>
   <script>window.TL_SINGLE = true;</script>
