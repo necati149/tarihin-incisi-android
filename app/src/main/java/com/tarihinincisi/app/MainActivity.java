@@ -7,6 +7,7 @@ import android.content.ActivityNotFoundException;
 import android.content.ContentResolver;
 import android.content.ContentValues;
 import android.content.Intent;
+import android.content.res.Configuration;
 import android.graphics.Color;
 import android.graphics.Insets;
 import android.net.Uri;
@@ -231,6 +232,13 @@ public class MainActivity extends Activity {
         super.onDestroy();
     }
 
+    /** Telefonun açık/karanlık modu değişince sayfa temasını yeniden uygular. */
+    @Override
+    public void onConfigurationChanged(Configuration yeni) {
+        super.onConfigurationChanged(yeni);
+        if (web != null) web.evaluateJavascript("try{TL.theme.apply()}catch(e){}", null);
+    }
+
     /** Sayfanın çağırdığı köprü: PDF kaydetme, kısa mesaj ve tema rengi. */
     private class Kopru {
 
@@ -263,6 +271,13 @@ public class MainActivity extends Activity {
         @JavascriptInterface
         public void mesaj(String metin) {
             runOnUiThread(() -> Toast.makeText(MainActivity.this, metin, Toast.LENGTH_SHORT).show());
+        }
+
+        /** Telefon karanlık (gece) modunda mı? Sayfa, otomatik tema için sorar. */
+        @JavascriptInterface
+        public boolean geceModu() {
+            int m = getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK;
+            return m == Configuration.UI_MODE_NIGHT_YES;
         }
 
         @JavascriptInterface

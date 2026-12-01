@@ -1069,6 +1069,150 @@ button.option.wrong .letter::after { content: '✕'; font-size: .9rem; }
     @media (max-width: 380px) { html { font-size: 95% !important; } }
     @media (max-width: 340px) { html { font-size: 90% !important; } }
   </style>
+
+  <style id="ti-android-gorsel">
+    /* 1.0.2 görsel düzenlemeler (Android uygulaması) */
+    .logo-mark { width: 38px; height: 38px; border-radius: 50%; flex: none; }
+    .welcome .logo-mark { width: 48px; height: 48px; }
+    .selam-satir { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .selam-satir h1 { margin: 0; }
+    .selam-satir .sayac-etiket { margin-left: 0; flex-direction: row; gap: 6px; align-items: center; padding: 6px 12px; border-radius: 999px; border-width: 1.5px; }
+    .selam-satir .sayac-n { font-size: 0.95rem; }
+    .selam-satir .sayac-y { font-size: 0.72rem; letter-spacing: 0; }
+    .as-davet { margin: 2px 4px 0; font-size: 0.82rem; font-weight: 600; color: var(--muted); grid-column: 1 / -1; width: 100%; }
+    .as-ozet { flex-wrap: wrap; }
+    .as-sayi:disabled { opacity: 1; }
+    .as-sayi:disabled .as-sayi-n { color: color-mix(in srgb, var(--muted) 70%, transparent); }
+    .as-sayi.tk .as-sayi-n { color: var(--accent); }
+    .as-sayi.y:not(:disabled) { background: color-mix(in srgb, var(--bad) 9%, var(--surface)); border-color: color-mix(in srgb, var(--bad) 35%, var(--border)); }
+    .as-sayi.y:not(:disabled) .as-sayi-ad { color: var(--bad); }
+    .as-uclu + .as-uclu .as-sayi { box-shadow: none; padding-block: 10px; }
+    .as-uclu + .as-uclu .as-sayi .as-sayi-n { font-size: 1.3rem; }
+    .qz-ikonlar { gap: 2px !important; }
+    .qz-ikonlar .icon-btn { width: auto; height: auto; min-width: 44px; padding: 3px 4px; flex-direction: column; gap: 1px; }
+    .qz-ikonlar .ik-yazi { font-size: 0.6rem; font-weight: 700; line-height: 1.1; white-space: nowrap; }
+    .option, .card, .btn, .bottom-nav button, .icon-btn { -webkit-tap-highlight-color: transparent; }
+    .option, button.card, .btn { transition: transform .12s ease, background-color .2s ease, border-color .2s ease; }
+    .option:active, button.card:active, .btn:active { transform: scale(.985); }
+    .option:active { background: color-mix(in srgb, var(--accent) 12%, var(--opt, var(--surface))); }
+    @media (prefers-reduced-motion: reduce) { .option, button.card, .btn { transition: none; } .option:active, button.card:active, .btn:active { transform: none; } }
+  </style>
+  <script>
+    try { window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function () { try { TL.theme.apply(); } catch (e) {} }); } catch (e) {}
+    /* Şık seçerken hafif titreşim (yalnızca Temalar > Titreşim açıksa) */
+    document.addEventListener('pointerdown', function (e) {
+      try {
+        var t = e.target && e.target.closest && e.target.closest('.option[role="radio"]');
+        if (t && !t.disabled && window.TL && TL.ses && TL.ses.titresimAcik() && navigator.vibrate) navigator.vibrate(8);
+      } catch (err) {}
+    }, { passive: true, capture: true });
+  </script>
+<style id="ti-android-24">
+/* Konular */
+.konu-kart.kk-ince { padding: 9px 12px; gap: 0; }
+.kk-ince .kk-ad { font-size: 0.94rem; }
+.kk-ince .kh-halka.kucuk { width: 38px; height: 38px; }
+.kk-ince .kh-halka.kucuk > span { width: 30px; height: 30px; font-size: 0.68rem; }
+.kk-ok { flex: none; width: 24px; text-align: center; font-size: 1.3rem; line-height: 1; color: var(--muted); }
+.kk-durum { font-weight: 800; }
+.kk-durum.d0 { color: var(--muted); }
+.kk-durum.d1 { color: var(--gold); }
+.kk-durum.d2 { color: var(--ok); }
+.yol-tek { display: flex; flex-direction: column; gap: 7px; width: 100%; padding: 10px 12px; text-align: left; font: inherit; color: inherit; }
+.yt-ust { display: flex; align-items: center; gap: 8px; }
+.yt-ad { flex: 1; min-width: 0; font-weight: 700; font-size: 0.9rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.yt-ad .muted { font-weight: 600; }
+.yt-say { flex: none; font-size: 0.72rem; font-weight: 800; color: var(--muted); }
+.yt-cubuk { height: 4px; }
+.kc-serit { gap: 6px; margin: 0 -2px; padding: 2px; }
+.chip.kc { min-height: 34px; padding: 0 12px; font-size: 0.82rem; }
+.yol-donem.donem-bas { display: flex; align-items: center; gap: 8px; width: calc(100% + 30px); border: 0; background: none; font: inherit; color: inherit; text-align: left; padding-top: 4px; padding-bottom: 4px; padding-right: 0; cursor: pointer; }
+.donem-bas > span { flex: none; max-width: 62%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.donem-say { flex: 1; min-width: 0; font-style: normal; font-size: 0.7rem; font-weight: 700; color: var(--muted); text-align: right; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.donem-ok { flex: none; font-style: normal; font-size: 1.2rem; line-height: 1; color: var(--muted); transform: rotate(90deg); transition: transform .15s; }
+.donem-bas.kapali .donem-ok { transform: none; }
+.test-satir { display: flex; align-items: center; gap: 8px; padding: 9px 10px 9px 14px; }
+.ts-sol { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.btn.ts-btn { flex: none; min-height: 38px; min-width: 88px; padding: 0 12px; font-size: 0.84rem; border-radius: 999px; }
+.pdf-ikon { flex: none; }
+.pdf-ikon button { font-size: 0 !important; padding: 9px !important; gap: 0 !important; border-radius: 50% !important; }
+.pdf-ikon button svg { width: 19px; height: 19px; }
+.yanlis-satir { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; min-height: 42px; padding: 8px 14px; border: 0; border-radius: 12px; background: var(--bad); color: #fff; font: inherit; font-weight: 800; font-size: 0.9rem; cursor: pointer; }
+.yanlis-satir span:last-child { font-size: 1.3rem; line-height: 1; }
+/* Konular: kartlar biraz küçük */
+.konu-kart { padding: 9px 12px; gap: 6px; }
+.konu-kart .kk-ust { gap: 10px; }
+.konu-kart .kk-ad { font-size: 0.9rem; line-height: 1.2; }
+.konu-kart .kk-sayi, .konu-kart .kk-alt { font-size: 0.7rem; }
+.konu-kart .kh-halka { width: 42px; height: 42px; }
+.konu-kart .kh-halka > span { width: 33px; height: 33px; font-size: 0.72rem; }
+.konu-kart .kh-halka.bos { font-size: 0.66rem; }
+.konu-kart .kk-cubuk { height: 5px; }
+.yol { gap: 6px; }
+/* Konular: konu numarası zaman çizgisindeki halkanın içinde */
+.yol { padding-left: 34px; }
+.yol::before { left: 12px; }
+.yol-dugum.yol-no { width: 26px; height: 26px; left: -34px; margin-top: -13px; font-size: 0.72rem; font-weight: 800; color: var(--gold); box-shadow: inset 0 0 0 2px var(--gold); }
+.yol-satir.basladi .yol-dugum.yol-no { color: var(--yr, var(--gold)); box-shadow: inset 0 0 0 3px var(--yr, var(--gold)); }
+.yol-satir.bitti .yol-dugum.yol-no { color: #fff; box-shadow: none; }
+.yol-donem { margin-left: -34px; padding-left: 34px; }
+.yol-donem span { margin-left: -34px; }
+/* Özel Testler */
+.section-title.bolum-ust { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--border); }
+.section-title.bolum-alt { margin: -4px 0 -8px; align-items: center; }
+.dz-baslik { font-size: 0.82rem; font-weight: 800; color: var(--muted); margin: 0; }
+.dz-satir { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.dz-dugme { display: flex; flex-direction: column; align-items: stretch; gap: 2px; padding: 10px 8px; text-align: center; min-width: 0; }
+.dz-dugme .ot-basamak { gap: 3px; margin-bottom: 5px; }
+.dz-dugme .ot-basamak i { height: 4px; }
+.dz-ad { font-weight: 800; font-size: 0.84rem; white-space: nowrap; }
+.dz-alt { font-size: 0.7rem; font-weight: 700; color: var(--muted); }
+.kc-grup { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+.kc-etiket { font-size: 0.76rem; font-weight: 800; color: var(--muted); }
+.kur-sar { gap: 10px; }
+.kur-alt { position: sticky; bottom: calc(var(--nav-h, 64px) + env(safe-area-inset-bottom, 0px) + 6px); z-index: 5; padding: 8px 0 2px; background: linear-gradient(to bottom, transparent, var(--bg) 35%); }
+.kur-alt .btn { box-shadow: 0 6px 18px rgba(0,0,0,.22); }
+.kur-alt .btn:disabled { opacity: 1; background: var(--surface2); color: var(--muted); box-shadow: none; }
+.son-ayar { border-color: var(--gold); }
+/* Soru Ekranı */
+.quiz-top.qt-ince { padding-bottom: 6px; }
+.qt-satir { display: flex; align-items: center; gap: 6px; }
+.qt-satir .icon-btn { flex: none; }
+.qt-orta { flex: 1; min-width: 0; text-align: center; line-height: 1.2; }
+.qt-baslik { display: flex; justify-content: center; gap: 5px; font-weight: 700; font-size: 0.92rem; min-width: 0; }
+.qt-baslik > span:first-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.qt-baslik > b { flex: none; color: var(--gold); font-weight: 800; }
+.qt-sure { font-size: 0.78rem; font-weight: 800; }
+.qt-sure:empty { display: none; }
+.qt-sure.son5 { color: var(--bad); animation: tiSon5 1s ease-in-out infinite; }
+@keyframes tiSon5 { 50% { opacity: .45; } }
+.btn.qt-bitir { flex: none; min-height: 32px; padding: 0 11px; font-size: 0.78rem; border-radius: 999px; }
+.q-harita { display: flex; gap: 0; overflow-x: auto; scrollbar-width: none; margin: 2px -4px 0; padding: 0 2px; }
+.q-harita::-webkit-scrollbar { display: none; }
+.q-harita.sigar { justify-content: center; }
+.q-harita .qh { flex: none; width: 20px; height: 24px; padding: 0; border: 0; background: none; display: grid; place-items: center; position: relative; cursor: pointer; }
+.q-harita .qh i { display: block; width: 10px; height: 10px; border-radius: 50%; box-sizing: border-box; border: 2px solid var(--border); background: transparent; }
+.q-harita .qh.ans i { background: var(--gold); border-color: var(--gold); }
+.q-harita .qh.ok i { background: var(--ok); border-color: var(--ok); }
+.q-harita .qh.bad i { background: var(--bad); border-color: var(--bad); }
+.q-harita .qh.gec i { background: var(--muted); border-color: var(--muted); }
+.q-harita .qh.cur i { width: 14px; height: 14px; box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--ink); }
+.q-harita .qh.flag::after { content: ''; position: absolute; top: 1px; right: 2px; width: 7px; height: 7px; border-radius: 50%; background: var(--bad); box-shadow: 0 0 0 1.5px var(--bg); }
+.oncul-kutu { gap: 10px; }
+.oncul-satir { line-height: 1.45; }
+.oncul-satir.no b { font-weight: 800; }
+.quiz-body .diyalog-satir { margin-bottom: 10px; }
+.quiz-body .diyalog-satir:last-child { margin-bottom: 0; }
+.quiz-body .konusmaci { font-weight: 800; }
+.quiz-body .qkok u.neg { font-weight: 800; text-decoration-thickness: 2.5px; text-underline-offset: 3px; text-decoration-color: var(--bad); background: linear-gradient(transparent 58%, rgba(214, 69, 69, .22) 58%); border-radius: 2px; padding: 0 1px; }
+.fb-ozet { font-weight: 800; }
+.fb-ozet .d { color: var(--ok); }
+.fb-ozet .y { color: var(--bad); }
+.quiz-foot.qf-yeni { grid-template-columns: auto auto 1fr; }
+.quiz-foot.qf-yeni .btn.kucuk { min-height: 46px; padding: 0 12px; font-size: 0.84rem; }
+.quiz-foot.qf-yeni .btn.primary { min-height: 46px; font-size: 1rem; font-weight: 800; }
+@media (prefers-reduced-motion: reduce) { .qt-sure.son5 { animation: none; } }
+</style>
 </head>
 <body>
   <script>window.TL_SINGLE = true;</script>
@@ -3971,7 +4115,7 @@ button.option.wrong .letter::after { content: '✕'; font-size: .9rem; }
     if (mem) return mem;
     let s = null;
     try { s = JSON.parse(g.localStorage.getItem(LS_KEY) || 'null'); } catch (e) { s = null; }
-    mem = Object.assign({ themeId: DEFAULT_ID, custom: [], photo: Object.assign({}, DEF_PHOTO) }, s || {});
+    mem = Object.assign({ themeId: DEFAULT_ID, custom: [], photo: Object.assign({}, DEF_PHOTO), oto: !s }, s || {});
     if (!Array.isArray(mem.custom)) mem.custom = [];
     mem.custom = mem.custom.filter((c) => c && c.id && FIELDS.every(([k]) => isHex(c[k]))).slice(0, MAX_CUSTOM);
     mem.photo = Object.assign({}, DEF_PHOTO, mem.photo || {});
@@ -4046,7 +4190,8 @@ button.option.wrong .letter::after { content: '✕'; font-size: .9rem; }
     const s = load();
     return PRESETS.find((p) => p.id === id) || s.custom.find((c) => c.id === id) || null;
   }
-  function current() { return previewing || byId(load().themeId) || byId(DEFAULT_ID); }
+  function geceMi() { try { if (g.TIAndroid && g.TIAndroid.geceModu) return !!g.TIAndroid.geceModu(); } catch (e) {} return !!(g.matchMedia && g.matchMedia('(prefers-color-scheme: dark)').matches); }
+  function current() { if (previewing) return previewing; const st = load(); if (st.oto && geceMi()) return byId('gece'); return byId(st.themeId) || byId(DEFAULT_ID); }
 
   function paint(t) {
     const root = document.documentElement;
@@ -4136,6 +4281,9 @@ button.option.wrong .letter::after { content: '✕'; font-size: .9rem; }
     current,
     isPreviewing: () => !!previewing,
     apply() { paint(current()); paintPhoto(); TL.yaziTipi.uygula(); },
+    otoAcik: () => !!load().oto,
+    otoAyarla(v) { const st = load(); st.oto = !!v; save(); paint(current()); },
+    geceMi,
     preview(t) { previewing = t; paint(t); },
     cancelPreview() { previewing = null; paint(current()); },
     select(id) { const s = load(); if (!byId(id)) return false; s.themeId = id; previewing = null; save(); paint(current()); return true; },
@@ -6049,6 +6197,12 @@ button.option.wrong .letter::after { content: '✕'; font-size: .9rem; }
     else location.hash = path;
   };
 
+  // Geçmişte yeni kayıt açmadan sayfa değiştirir (test ekranı geçmişte kalmasın; telefonun geri tuşu doğru sayfaya dönsün).
+  ui.replace = function (path) {
+    if (location.hash === '#' + path) g.dispatchEvent(new HashChangeEvent('hashchange'));
+    else location.replace('#' + path);
+  };
+
   ui.onLeave = function (fn) {
     ui.cleanups.push(fn);
   };
@@ -6088,14 +6242,7 @@ button.option.wrong .letter::after { content: '✕'; font-size: .9rem; }
   };
 
   ui.logo = function () {
-    return svg(
-      'svg',
-      { class: 'logo-mark', viewBox: '0 0 48 48', 'aria-hidden': 'true' },
-      svg('rect', { x: 2, y: 2, width: 44, height: 44, rx: 12, fill: '#14213d' }),
-      svg('circle', { cx: 24, cy: 24, r: 15, fill: 'none', stroke: '#d9b866', 'stroke-width': 1.6 }),
-      svg('path', { d: 'M24 9v30M9 24h30', stroke: '#d9b866', 'stroke-width': 0.8, opacity: 0.6 }),
-      svg('path', { d: 'M17 17h14M24 17v15', stroke: '#f4f0e6', 'stroke-width': 3.2, 'stroke-linecap': 'round' })
-    );
+    return h('img', { class: 'logo-mark', src: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAYAAADDPmHLAABLZElEQVR42u29Z3Rc15Um+p1zbqiEAgo5B5IASQAkwQDmIFFZlixZktWyLVttt91pumfcMz3zZtbM6lm95s28N7F7vfF0O7XdtizLtixZDhQpMUjMOYIgApEzCkAhVLzhnPN+3KoiwCRQAmnJrbsWCC4SdVF19z47fvvbZLL/BD6mFwUkTf6dA0SCUOefCQFAACmyAKFKYa2EsBgkV6SwNkthK4AApHBenXwdoYpNqHoMhNmgKidUvQRQC4ROARKQEtdeJwkAlryBcP7j43cpH1OhC4AIECZAkjIQdqm0Y8ulFVkn7OhiaUcWQcSXgcc1SDOHwAaBAIEAJTfeWCb/EKCQYJBgANEmwNwmqLuVqL4uyrydRPWdIczdAqoOALAheUohUtr3sVIG8jGwAASQ7NopZwBhSYFH1gtzcrswxrdIa6qOiJibUQs0aQSkAISQsCwhTdOGbXOYhi0s04YQEpw7cmKMgjICVVWg6SpVFApNU6CqlFBKQKhz+IUAuFAhqSdO1KxmqucepXr2IcK8p0CVAUgBSHuWdSA8pVufKMAHP+02iJIUulkrzMmHeXz0PmkEd1IRyWDUBmUEgkvE47aYno6JyYkZjAenyeTEDI1G4ojHDGIkTJimBcu0IaWElICUjmwIISDE+a5qCjRNhe7S4Pbo0utzI5DjF7n5mTKQ40dmpoe63CplDBBcggsFgvrCVM8/QN2F71Et6x1Q7YpjGeyklf3oWoWPogIw59AQDqoCUhQIc+pxHh/8nIwP389kRFEUCSkJIhGDjwVn5GBfkAwPjNOJsSkSnonBNC0ILkEoASEE9Lrv6Q+f/KucdUallBBCzvkuhQRlBJqmIsPvRU5epiwqzRUl5fkyL99PfD6dESJh2wSc+GziLn6XuUtepVrmWyB0FMKCY8VIMl75RAFuJXgBUAmqANyo5/Hhl3i054uEhwo0RUJIgqlQzO7tHiVdVwfo8MA4mZmOwrY4KCVgCgNjFIyxZAwobhDuvB7KLZRESsdtcC4ghICiMPgzvSgqzZWLa0pFeWWBzMr2KJRImDaFZIFR5q16mbkLfwCmX4awAQiSjDr5JwpwzdQDhAoQFeDRh+xIz5/xaO+jCqKaojJEwibv6RxBa3M37e8eJZFwHCCAqjAwhTn+PilbIQSMRAKEEOgu18I+LEIgpQQhAKUUQghwW8CyOSABX4YbZZWFcll9pahcUgCfT2e2xcHhNam3co/iq/wGmGevYxEETVoE8U9VAZLBHbFBNcCOPmRHOv+1iPY8pDIDhDKMjszYzRc6WevlHhKamAEBoGoKGKPJqF3ecMJVTcPWRx5CIhbD8X0HQCi99gspAQGBhGMdrv07BUm+/nZWQggBxhgIITBNE6qqQkI6MQQAzgUs0wYABHL8WFZfKesaFvOCQr8iBYfFdVBv1V7Ft+i/Q/HuhTABSOW3GSz+lhQgGdVTDRBmvR3u+vc83P6CppggRBH9vWPy7MlW2tHaT+IxA6qmQFGddE+Kmz8nSinisRiWNazEV//TXyMyOIj/9W//PeKxOBhjkFLCNAwIIUAphebS04889e+qpoEpytygYJZyKYqCz/3pH8EfCODHf/dNTIyMQlHVOUpDkjmmbXFYpg23R8OSZeVy7cZloqw8j0hpUZPrYBk1P1F8i/8zqHrZUYR01nBv/e6//ZdfvdennoIwAapkitjAfzDHT/5QsQZWqRoVfT3jYt+uU+zQ3nN0ZHCCMIVC0xVQSp2HLG80yTR5wqWUYIwhMjODqaFhXDl7HsN9/Wl/LqXEQ888jR2fegzZubnoamkDYwyUUjz2wmex9eGHMDM1hbGRESiKcmNMICUAgvX3bUdRRTkunzmLUHAMiqpeF0U6X4w5qaSUwPDAOLlyqYuODIWIz+/nObkeIDG8wowMfJUyl060wDmAxGe5hd/FQlD61EtphR+zppr+lhgDNW6XhpHhGD9+8BJraeqBbXO4XCoUlUEIJxK/1WUkDAhuQ9N10KRpti0bWTk5WP7gKkghcO7Ycbg9HnDbRnVdLSpqqlFdX4uhvj5cOXcBPr8fNSvqUVi9BJfPnIWwbRCX6wZXwLlAfmEBzh05irdfex29Vzug6XralcxWNKTdifNat0eDkBKtzb3oaBtgy1dUYdOOFbywSNWM0PH/YEdLn9cCK74OJWP3vbYG90gBpAJCbYBl8nDn/7CnLn1V1wQSgtrvvn2BnTl2hcXjBlxuHZqugtt8rgAIAU0GYLMfcMWSRVi9ZTOuXm5G89lzcHk8MBMJlFRVoLCmGvklRY6AkocqEY8jFomAAHj42c+gp+0quG3DiMfBI1Fw274W9l9nASzTwIb778OWJx7D8bfeRldrGxRFSb+fVOCp6voNLiSlxG63Biklms5dRUdLH1u3uVZu2FbPXWK4xhgefUvJWvld5lv0lwCfhhQKQOx7EIHfg0CPqrYU5hZz7NgpMX3mqy4XFe2tI+KH39qlHNp/nggh4fa4wDlHLBy9QfjCthGNRGBbVjpos0wTWx99GFuefRqrNm5IC8q2bQx29UAaJnLy88EUxwzLpH9mjCEei6GkogLbHnsERjwOmnQFhJBbBn8ujwcFpcWAZWNyfBy2bYMyBiMex45PPYYv/PmforiiHILzOXHJ7Hs6dQXA7dEhhMShfefJy996S2lvGxEuFxVi+sxXzbFjpyDMLSCqnbSa5OOqAAyQElTnMhH8ujG8/z1VDNfYnPHdbx6nP395H50Ym4bH4wKhjuA8Ph9q166GqmnJdItAcA5fph+PPPcZ/N4ffw2qpgFCQEqJ5rPnYYUmUb5kEXLy89MKMjE2BnCOQF4eNJcLUggnyhcSiqqi5dwFhMbGsPXRh1BevQSJeMIJ3m5x+m3LRiA3F3lFRTBiMfR2dIIpCmzLQmZONlZv2YSGLZvx3B982QkikxYqFo3Ctu2bKJQECODxujA+NoWf/3Af3f3LE5QLxlUxXGMM739PGsGvg+o8aU7Yx0wBkv6eqNl8pvWnZvDQ33hcQhnomxIvf3sXO32sBZquQlUViKQP5baNp770BXzlP/81Vm/eiHg0BsoYuM3h8/ux89NPYNXGDSitqoRpmlAUBc3nziE4OIRAXi4W1y6DaRhgioKJ0SBMIwF/IAs+vx+cc4AQSCHAdB0D3T04vv9deLKzcd+nHgOlJGm1b6EAtoXiijJkZPoxOTGBsaFhaJoOI5HAisZ1yMrJwfT4ONw+Lzw+LyzTgtfnw+YHdyIjM/OWqaUQItV/wOmjV/Dyt3axgf4p4XYJxQwe+hs+0/pTEDXbKRpJ9jFRAMlAKAeh1VbozB4+ff553a3bp461yle/v4dOBKfg8bpumnOP9A+g+9RpBIeG4cnwgds2NF3DUG8fWi82gSgMy1atRCIWR2ZONlasW+c8SC6wfPUqMOZkDNMTIcTCEXgzMpCVk+349vTbE3B53DiyZy+GOzpRvaIeuQUFsC0TlN7a2pYtWgSqaRjpH0RkZgaEAG6PB6s3bwK3bTBFgcvtRlYgG4lYFMtXr8Kzf/KH+NK/+DPoKSt0EwuTeg4erwvjwSm8+r099PSxNqm7dZtPn3/eCp3ZA0KrQehdUQK68MEe4xC80QweOUESXY2EavZvXj+i7HnzGHGaLWr61M9+CJquYe8bb+LdN3+NR3/vOTz8zNOIx2JgjMG2LFy93Axpcyypr8WX/uLP8cf/4d/hc//8n6GwtARGPI7yxYuRV1QAKQQi4TDCU9PQXDpy8vMgkg9fCAFh83S6uPf1N9MppuDipidVCAGX243iygpACPR3d0EKAdMwULOiHiVVFQhPT2O4tw8urxe+TD9UXcfqLZshDRP93d2ITE8nY5HZzSdyozXQVBBCsPvNo2TX60cUQnWbJLoazeCRE5C8EYRxp3D0kVQAqYAoNoTZaAQPvq2IYHbCIPxnP9ynnDvZCrdHT5Zs5U3r7oRQSCFRWlWJ8ppqNGzagNLKSiQSCWi6jo7mK5iZmoI/KwsNmzYAUuLk3n34yTe/jamJEDKysrCkrhbctmEaBkJjY5CUIqegIK1kutsN6veDKQrcHjcunzmLiydOIisvF7rPC0XV5hZ1ZqWVOfn5MKIxDHb3glAKyhjWbN0MRXehq6UNrRcvgXk9cHs9qK6vQ9miKkTDYZw5eNj5bMmgEAAsy4Jt2zcoQqrM7PboOHeyFa/9cK+SMAhXRDDbGD34NoTZCKLYC6kEdCGFL3l8szH63tsaDQcmJw3+ynffYt0dQ/D63OkIeE75lRDHPycvTddxeM876G1tgz8QwLbHHoawbaiahvGRUfRe7YDL68XVpmb877/6a7z+vR/g+P530dXSClCCmhX10FwumIaB6VAI1OdDQUkxGFNACEHLuQs4u+cdDPf1gykKGGPY/+avcHTPXpze9y7GhofnpHaEEFiWhcqaamQV5GFqIoTx4RFwm6OsqhKLli2FlYjj3JGjmBgNAlIikJeLNVs2QXG70NnSioHunmTVUSIei0FKiey8PPizsmBbFkzTTCtGqukkhITH50ZXxxB+/N3dbHLS4BoNB4zR994Gj29eSCVQFuzk8/hGc/Tgfl2Ju8aCUfGzH+5l05MRuN06BJ9r8gmlMGIxMEWBNyMD8VgMRiIBl9uNaDiC43sPoLi8HHVr12Bx7XJ0t7VDCInWCxedoCs3B1ICmqaB+HxouXAR2x57BIuWLUV+cRH6O7vQcuEipkKT6Glrh6I6H/Pgrt3g3FEoRXXM7fTkFF7/3j8CEtB0zSnupGoNABhjsEwDY4ODGOrrQ3h6GkxVsPGB++HJ8KGrpQ1drW1YvHwZzJkZLFu1Ei6PB1Y8gXNHjjnuh1IkYnE0bNqATQ8+gLzCAnDOMdzXj71v/BIDXV3QPZ45/QnBBdxuHePBKfzk+2+z5196SOTlIWAED+7X83fcD+Y+AWl/6FrBhywFS+b4fLPRCB7arSmxjOBoRPz0B+/Q8HQUukudU8lLmbtELIbatavx5Iufx/bHHkV941qExsYRHBqGy+vBcH8/KmuWoLCsFG6vF5dOnQFTGGKRCGpXNyCnIB/BoSH0dXRCc7kQC0fAuY3j+w5guLcPlDGExsbR1dKGaDgCpjixk6Jp0Fw6KGVzcnVN16Hp2rWS86zjqKgKhnr7cObgEXS1tsG2nMpj7drVKCorw3u/3oXOlla4PR6sWN8In98P3ePBUE8P9r7xS2i6jng0hm2PPIRnvvwSsvPywDmHBFBWvRjLG1agv7MLE8HgDSVoKSVUlSEWTeBqSz+prC4T/gyqmpHhZxRv6bsOLE0wgMjfggIko33JG43g4bc1GsmeGI+Jn/3jOzQ8E4euazcI3zItCCnwyHPP4DO//yXkFhaCMYacggIsXVmPq03NCE9Pg9s2YuEIlq9uQE5BAcaGBjHcP4BEPI6yxYtQUleLaCiElvMXoagquG2j9cJFBIeG036VMQZN1x1swCyByls0em7XBWSKk66ahgnGGATnuHz6LLqutKKn/SqkEBBComHTBiiaBlVVcHDXbvS2dwAASqoq8OxXnRpBe1MTXvv293B8334I20Z1fR2KK8px8eQpcM6vwyIkP4vKEIsa6GjtJ4uXVooMr/SY0dHnFG/5ARA6kOyqynupAA74kdAqc/z4YUVMBKanTfGzf3yHTk9HoOtzTz4IgeQcWTnZePYPXsKGnfcjODyMX738Cg7vfhuFJSUoKC9DIhpF28UmeHw+jPYPoriiHCWV5fBl+nH59FnYloVENIae5is4/e6hpGuR6fhBVdUbBEsIAaFOKZkk0cKEkLkpP7n2sNOoIeK0jq9vPKXuSSnF2PAIBBdgqgojHseiZctQvrQGk6NB7Hr1p0CyMvnY88+hsqYGPW3t+NH/938wOT6ORDyBrpZWVNfVoqSqCj3tVzE6MAhtVhHMtm0k4nEwSqHqKmLRBLraB0h1bZVwa5bHTkw/x7zlPwMQSsZz8l4EgQSQAFUDduj8z6g5HDBN8Ndf2U9DoZkbTj4AUEJgGAbWbd+KlRs3wojHcXDXHpw48B7aLl3G1StXQDTViQWMhCMsSnDorT2IRSJYvGIFGjZthJQCPVc7cHzvAYRnZuYIUQiRTvccIKdT3LEsG0bcRCxmIB4z0rhAbvH0a3iydWuaFmIxA7GYASNuwrLsJFaF3LRGoLvdzu8RAkxR8Pr3/hG//P4PcGj324hMh0EA+PwZKF20CLZt4fCedxCLRuH2eqFpGhRFcYJRl+7UCmYFn4JzZOflYuPO+6C5XLAtGy6XhtDEDF5/ZT81LcKpORSwJy/8DFQJJGVP7kEQKBmobvNw63dEtGMdVV32r17dp4wMjsPtcd2Q4wOAkBK6y4WDu3ajfMkSLFq+FDs+9Ri6W9uQlZuDddu2wZieQUlVJZYsX46B7h4QStDf2YUzh49C0zS0NzVB1XQoigLFp8wx2ylQp5QSluWgfwkhcLk0ZGVnIivgQyA7A9m5mfBneaGqChRVgZrEGFgWh23ZsCwbM1NRhManMTkRxtRUBNNTESTiZhIPwKCqLIkMug5UQggs08Sht/ZAURTobh3cssEog6IqMA0TE6NBKIqadkVCCLz76114WNMQCgbTYBPOOcLTM3jqSy9iw3OfxTvf+Tb2vPY6FMUHl0vH8MA4fvWzg+zZFx+wReTqOq5mfIdlLH0OwrjjoPAOASFSAVFtaQS/bgQP/o3b47Z2v3lMPX2kGR6f+6bCn/2ATMNAbmEhvvpv/hUysjIxOjgIfyAATddhJhLw5+YgNjWNjpZWnHr3IDqutIAxBtMwQCmFomlzOm2EOsYoJXRVUZCT50dZZQFKKvJRXJqH7Bw/dLcGSIBzjkTcBLd5EtvHk7DwJJZQYXC5tXTckEiYCI3PYHhwDIO9QfR1jyI0PgPLtpPKoCSxh/LmXUtCwG0bX/5X/wI1K1di3xtvYvdPfw7KKFxuN4x4HFJK+AMBmKYBAoJ4NIrSRVVovG87elrb0bjzPhx5aw9aL15KZyiUUsSicazfUo9Hn95oxWOGqufv+Aui5/0tpHVHSnAHCpAEcghjozG8/4jbJXD2ZDvd9cYR4nbrN5r9pL+cHVxRxhALR7Bi/Tq88Mdfg0yicV79u28hHo1hy8MPor5xDQCC1//hH3H5zFnHrxMkB3Nk8t4EQkiYhgVCCQqKslG1uBhLlpWhtDIfbo8LRsLE5Pg0RgbHERqbxsx0FJHpGBIJA8IW4OI6BaAUVKFwuXT4Mj3wZ3qRnZeJwpJcBHIzobs0xKMJ9PcG0dHaj57OQYwOTSarmGr6PV3/DBLxOGpWrsBLX/9zEELQfPYcJscnULW0Bsf3HUDz2XMQnIMpSrpL+cKf/CGKqpfg9Dv78JO/+xZUXQO7DnhCKUE8buCJZ7fJ1eurRcKg0Aof2EqodgIyNTyzcC4g6Vuo1wydf0VTDNbfNy327TpFNE29MYImBPGok+erupbG2wnO4fF5cenUaRSVl+GBp56EbVnwZmTg8umzGOrtxemDhxGPRTHY0wuvzzcHCZSKkONxE4rCsKimBKvXL8XS2gq4vToi0zH0dAyhp30AweEQwtNRmIaVPDXEqeClAjyCdJBnCxuWdLKEyEwMYyMTEMIJxDRdRUamF/lF2aiqKUVZZSGW1lUgFo3j6pV+nD/Vip6uERgGh8ulzQGFCCGgu1xov9SEn37zO3jshc+iYesWgFJnygQSVy9fhmlaiEdjqKhZgs/9yR8hkJuD8d5eXDh+AppLh6Leonyuqdj7m5MkryCbFJf4qRU6/4qWu2UlYMaTrU25QBZAMlCN80jn98TkmS8LKPzlb+9iwZHJGyL+1KmvW7sGowMDGO4fSJ4SPZ3nSilhmSY+/2d/gvp1axGLRPDj//NNdLe2pU2npmnXPjRxAknTsCABLK0tx/otdaiqLgEA9HYOof1yD4b6gpieikAKmTbp1+KDa5it1BjY9SpOZul66jVSyrTLIJQgM8uH4ooC1NRVoGJxMQCg6+ogTh9tRltzHwgBNF2FuE5xE/E4Arm5WFJXi4xMP6YmJtBy4RIE50jE41hSV4sX/vhryMjKQigYxI//z7fQ39kJj883J9Cda2EIDMNCQWE2XvzDxzmBzVig8fvMt+grEOa8UEXzUACn2CPt2EPmyL53XG7G3/nVSXbi8GV4vHNNP6EU8WgU933qMTzx4ucwE5pE55VWXDl/Hl0trZgOTYEyCt3lBItujwdf+7d/iez8fPzs29/FxROn4PZ4IMS1xgyhBIILmIaF4rI8bN3ZgLpVi2BZNjqu9OHKhQ4M94/BsmyoquIUfa5zGQsBB0/dk9s8/buKyvJQu3oJliwvh6oqaL7YiSMHLmKof8xxC4ym4wNKqVP6NUxI6VQHXW434rEYatc04LNf+wN4MzIQHBrCj7/x9xgZGITX54NhGDATBgh1YO7XF6soJYhFDWzcXo+Hn9zAE3HOtKIHHybMsxeSv68SvJ8CEEASUNVnjR0/p4rhqo6ro3jtB3upmgQ8zi3vxlG7pgEv/vN/hmgkAkIIMvPzwBMGxoaHcbXJgW71dXXDiMchuED1ijowxtB+qQlur/e6D0dhJEzoLg1b71+Jxi110N0aWi924dyJFowNhwA4UHGnpy8h7zK4OjVCJoRMQ8DzirKxZuNyLFu1CEbcxKmjzTj67iUYhplMi8WNXUBCYBkGatesxme+/CV4vF4M9fbhlW/8PSaCY3B7PUjEYsjKzcHyhlWIhiNou9QEM2FA1bXrMhDAMm08/9LDYnF1Pkxa3K3lbVoDYUaSBSL5AQtBkoGqQsQG/0pEmp+yOBW/+ulBFosZcytsScMppYSqa6hbuxpurxcn3z2IK2fOIqcgH5mBAMqWLMLK9Y1YUleLQE42jHgcA53dmJqYcGrh6bTOeVjxmIHS8jw88/n7sXrDUowOhfDuWydx9mgzYpEENF1Nl3nlPUTVp36XkhxMiUzH0Nnah+BwCNl5WVi1rgallfkYHQphYmwaqqbMcSkObNxCVm4uvvT1P0dGph897R340f/+O0yFQnC73TANA0XlZfj9f/l1rN22BSs3bUBVzRJ0tbYhOjOTRh5dqxtIBEdCpG51jSB8KocomZJoWfuTVuADKYBT7ZOi2hw/+SOXJnHsvSZ6+UIncbn1m5pXRVUwNjwMpihYvroBGZl+/PqVV3HorT0oX7IYWTk5IIQgv7QE5YsX4eKJU4hMT6dhW+kPIwDbstG4uRZPfe4+ZOVk4Pi7F/HeW6cwPjIJTdec4RD50Ri8dUbSGMZGJnH1Si8s08bylYscV2XaGOgdBSF0TjEphUlIxGJQVA2vfOPvEZ2ZgaqqyTQvhkeeewZLG1ait6MDA52dWLpqJYrLy9F06nS66DX72U9OzEBVVbK4pliYsdAmxVv5U4CM365KeBsFkBRUkzzc8U1q9q0cH4/J3W8eobNbl3Nq1pRCCgFVVTHQ3YPKpTUoXbIY/sxMGPEEtj/xGEKjQfzq5VdAABz45a/Rcv4CXEmfn7oP5wKQEo8+vRk7H29EeDqKvW8eQ9OZq6CMwnE9H82Ja0VTIIREb8cQxkZCKK0sQMP6pXB7XOho7YeUmNP6pZRisKfX6QNYNji3sXJDIx5/4XlcPHESyxpWonRpDQ79Zhd++s3vIjs/Dys2b8T40BB6Ozrndi6lBFMYhgfGyZLaCul1c1XCVUhdBa9B2vRWVuBWCsAAyiGM+6zQ6f+maZTv232GDfYGoenqDebWNAzYlgVFUUAZQyIeR3hqCnVrViMrOxsrNzRCcIFX/+5baD5zDlfOX8T4yCh099zyZ6oZ8unPbsf6rXXobBvAnp8fwsjgOFwebRaTw0f0chIYqJqC8dFJdLcPIJDjx8p11fBnetHe0peeTEp95pQrpZRCURQ89aUXsahhFUZ7+zA6OIQ1WzcjNhPGheMn4fP7Ube+EZHJKVw5dz4Nnr1mVSjiMQO2zenyFYu4GQ/VK96ygyBKdxJYKufZC5ASVIEd7vyPGkvIvp4xtFzsgsut3ZDyUcbwzJdfQsPGDenyptvjQdvFJlw8fgK6xwWmKPjNKz9BR/MVZOXmQNM1KKpynfCdadtnP38/1mxYhsvnrmLPzw8hPBODy63dciTsI6kHQsLl1hCeiWH3zw/h8rkOrNmwDM9+/n4oCnNSylmDJCRZMXR7PMjIysTMyCiGenrR034Vwb4+LG9YhaLyMhSVlYG6XIiGwzc9CEJI6C4NVy52oa9nDCpNSDvc+R9BlVtGSfQWp1/Cju3k0e77CFXlqaPNzLLntioppTDiCSxvWIVNTz6OzQ8/mPbjUjrw6wO/+g1mJqdAKUV59WJ4vD7Ytn1DHV8kiyKffn476lYvxsnDTdj3y+OwbZFEDn98hD9bGKqqwLYF9v7yGE4dbkL96sX49PPbAcg5Pjx1kMIzM5gYDcKd4UNWbjaG+/rRevESXIEAalbU48T+A+i71ITzx47PmUm8NrXsNK0si+P0sWZGmSp5tPs+8PhOgN4UXn4TFyApqCrs8NVvqHykerAvJA7uPUc1jc3RIafKpeOZL38Juqri59/5HiaC49CSaY+iKpgKTUIIgfr1jdB0DRePn4RlmjcAIm2b41PPbMHajctx+vBlHH7nDBRVuRGg8TG8UsMhXe0DUFQFazYth9ujo7W594Z4wDQMWKaJhs2bUFRWCiORwKLlS5FfXIyJkRGcPXwULefOIzw97fRFkqkF5xxKck6BEApFYZgYm0bl4hKRlcUol1oedRe8AslviAWuVwAKUAlpL7cnz/8/CpPKgbfPkpHBCTI776dJiNP6+3egccd2TI6N4fLps5gcG4eUIq2diqpiqLcPRWWl2P/mrzHY0wtN0+Y0c8yEhQcea8TWnQ24dKYdB/echqoqaa3+XbgcX0/R2zEEj8+DtZuWA1Kio3UAqefqoH9UDPX1QVVVrNq8Eas3bUBOQSGIEDj01tsYHxl1BloVBZZhwracw1RWVYUv/+t/CUIJelrboblUGHELnAuyvL4SthEpY96KNwAydn1GcJ0CSAaiCBEb/HfE7Nk+Hgzz994+wygj1w1Kcnh8Pjz90otweb1wezyob1yH3MIChMbHERobBwHSk7PNZ89hYjQ4B7BBKUU8amD1+qV47OnNuNrSi32/Oj4HePG7dKWqiT0dQ8jO9WPNhuWYDIXR1zOKVD+FJNFHHZebEZ0JQ1VVhIJjeOf1N3H57DnoLhdMw4SRSCCnoAA7n3oCmx7YicjMDDY8/igI5zh39Fhy1I1gKjRDqpdVcK8HumR+g2qBtwHOkpxFN1QCnd4qUXLN4OHLLhrK27/nAo68e4F4PNdKvpRSRCMR3PfE43jyi59H+4VLEEKgZmU9GFMwHQrh4olTOLH/XYwMDqbLl7ML8g7BgoX8ggBe+uMnYBgm3vjhXsSiCSgK+50T/twpIw6P14VnvvQQNJeKH/79LgRHJ3F9U81IJNIHxulaOllScUUZGrdvQ33jWmTl5IC63Xjjm9/GxOgoItNhjA4OQVGdwlMsZmDrzga585EGGCJ7TMvfVg9pjyf7HfI6CyAVECakOfOcjLa8GI+ZYt9bp6jDv0PnpGqZgSw8/4d/AEVV8erffwsHd+3G1PgEfH4/8goLUbW0BsvXNMCflYWRgUFYpul04WalS4pC8ZnP34+c/Ey8/YsjCA6HoOva76zw07UChSEWjWN6Ioz6NdXIKwig5VJ3in4gfamalu4fAEBpVRUeeuYppzi0cgU0lwvBwSEc/s0uNJ89j96OzmRRKaVITtk5MhMly1cuFgo1M6ir6DJhnouASDGXXecCqAY73PG/VIxXXm0dkhdOtVFdv77d6yiBZRgIDgzi/NHj0HQdvVc7cfn0GUxNTMCflYWCshLkF5fgzOHDiMdiaSWilCCeMLFtZwMat9Ti6P7zaD7X6czQi99t4V9D+ioYH50CCLB64zIYhomOtgFo+rU4iwCwOUf54kV49Pln8eBnPo3Fy5dDURUM9vTivV27sfsnr+HK+QuwLQsuj/sG16koFOGZGApL8mRhUQbhQsuk7oKXITlSwaAyp+wrzGUyMbhdUoK2yz3sZl0EQgDBOQ7vfgdMVdIa5/F5ITjHsb37cfHEKWx55CFEpmcwNjTi/F8y7bFMG4VF2di4YwX6Oodx/kTLDfDx9zWl1GFuvB0C6d5G+tdYyeabImouFeePt6BiSTE2bV+JlqYehMam0/URQgisRAJLapdj7cMPwQiF0N3WhjOHjuDy6bMIz8xAd7nSmInrZy9mE5a0Nfew2hVlUsSHtsO/dClAWpPBoFCuoX1UIYyxR5mMKpOTMbuve0TRVOWmBRhCCNxez5x8XggBEAKPzwfLsvDO67+Aqqpwez1zBMWFwNadDXC7dbx9qAm2xaG51HkXegihMGIRUMqgutxJUIfEvaZWSf1OCQkrEXPSYrcPUop5KrGTAZ061ISnv/AAtu5chV+8+h6UWa1sVdNw+tARFJWXo/nsOVw+cxaJWBy6e5bgb6N0qVpEX/cIpiZjPMMPRZhTj1I9txXSogBJKQAECAWPjzygKRL93aMkEonftgJ3q1+cYtLyJFu7s/v6RtzEkmVlWLG2GlcudqK3c8gpLYv58/cZ8QiWrX8Aax78LPzZ+SCU/RbrwwRScEyHRnFu72toO30Auts7rzhGCgdK1tsxhCsXO7FqbQ2aznWgo3UAevK5M0VBPBrFK9/4e3DbguZypa3pfK0fUygi4Tj6eoKkYU0FrPjIA9SV/7eQDmRMSWJhBKRdLI2xHZIQdLUP0nSL9wP6uRseQrIRsn5rHWzLxvnjLbdk5LiV2TdiEWz81BfxwO//Xw5JhG3f+4N/E0OQU7YEixq2Yt8//lecfOtH0D2+ebsDQggunGhBdW0FGjfXoqt96IaHrmpqusB2p24v9Xi62wfpqtWVEEZwB6RdDJAhAERJIn5saUU2UhnJiEQNPjQwxtQFTMcIcaBLFVUFWLK0FK2XujE+OplsLMl5mX0rEUNJ9Qrc//mvw45HIDgHIRQfhUsacVBFwc4v/AUG2i9iuKsZqu55X3fgmHkl3UZetqIKZZX56O0exezg+/0ml97vdygKw9DAGIlETO7yRDKkFd1IVO8bkJxRJ19gEGZoO6M2xkan5cx0FExhCwqyIADWbFjmIGPPd9zRyXXGtE0sa9wJqrkgbBuUsjTC5rf9RRmDsC1QzYWljTvTFbo7QRldOd8BQghWr1+2oC5NSif1nJmKYCw4JRmxIczQ9iTNfpqzlgpjYiulBP29QeoMVixc8cOybOQVZGHZikp0Xx3EyMAYboomfp/7+LLy0qDRj2CVB1JKZATy7kj4KSsw3D+OnquDWLaiEnkFAViWfUf3eT8Fs2yOgd4gpYxAGONbk1kAT6Z/vBj29HLOJUYGxwklZMF0kBCHNXNxTSk8XhfaL/c4oA9y56ZsZjLokC18BItFTupGMRMavfP3lyywtV3ugdfnwuKaUtjWwh1CmRzPGx4cJ5xLSHt6OQQvBoigAIXk8Toiop54zBLjY9OEKWzBQHZCOBpeU1eOmakohvpGnXLvHeT9Ugoomo6WE3thx8NQVB2C20k2cHHt++2+hJhfdC7lHdzP+S64DUXTYcfDaDmxF4qmzzsdnOOn+4KYmYpiaW05VG0B2+BJtNBEcJrE45agIuqRPF4HUFAQCmFHVlBiY2oyKiIz0STeboFq3xZHfmEApRUF6OsaRng6lgZy3pGZ1N0Y6WrBnu/9FxBKoWUEoLq9UF0eqG6P8/12X26HAub2/lVCUbVr973t/a7dV8sIgBCKPf/wXzDS3QJNd9+ZFZAOrjA8HUVf1zBKKwqQXxBIWgGyIHEAYxThmSimJ6OCEhvSjq4AoVBAKKQVWcaoxFQoDMu003nogph/m6OsogAul4bejqGkD7/zOEcKAd3jxcX3foWJoV7Ub30ceaWLoKj6vApBQnB4MrKQmVcCKeyb/LwEoQomR/sRC0/NIZG4Hf7LNg2MDXSi+chb6G+/CN2T8cEqlMnh1r7OIdSvXoLSynwM9o/NKQ9/2MNoGhYmQ2GUlGbBssPLKClw6gDSDtcQQhAanyFCyA+c/9/U91CCkvJ8JBImxkcnwRj9wDeXUkL3eDHYcQn9rWcd4c/jhFDKEItMYc2Dz+HTf/5fYUZuFLAQAprHgyNvfhfn9v0cHl8WhODzek/cMkAV9Y7y/5taAUYxNjoJI2GipDwflF5Z0FhMCInQeJiAEEgrXAMQokCKTPDYEikkpibDdCEDbMEF3B4dRaW5mByfRng6Aso+XH1BCgHN5XF4/6VIn335PgqgqBooVeahLAoUVQNTNZDbKMDsAnTK5MsP0ZtIw8KmIpgcn0FxaS5cbj2JH1w4JZgKzVDHuseXQIpMCik08IQuhER4JpbsKC2MyeE2R2bAh0BOBkaHJmAkrNuSMd6JEgiRJJROFUne58tROjmvozjv+6Xn/PkdBX23Vj4CI2FhdHgCgWw/MgM+cHvh4gBCne6gEBJSJHRAaFRKcwVgZZkWl7FInBBKFqzyI4SEP9MLXVcRGp9J8+B9ct36hEopERqfhuZS4c/0JptsWKCuJUEsmiCWxSWRZpYU1goKbjECm5qGjUT6hMoFqfwJKZEV8EECiExH0rQtn1y3O6UE4akoACAr4INIQsUWIiKjlCARN2EYNghsCmEyKiVXCDhsW8AyrTT9yQ2q+QEDm6wcP7gtMDMdBf3k+L//KSUE4ekoBBcI5GR88LN43bN2CqgOU5ttOxtUpeQKhbQ3E0iYhi3sm/ibFGFRCqRwp7lnht8DI2EgETPmLHD65MJtdh8ZSMQNZPi9YOzOrGYKTS34zWVp2xyWaQsCAQhrM5XCUglxeHZulvubhgGX2w1FUWAaxh03OTRNhW1z2MlpGIlPfMBtws90WZjbIjlVTO4w1zegJJnLTcO4abZhmnZyta6tpldkCS6cFWhphgznZhvu34EdTzwOM5FwxruutMwZSny/QomqKc6ixVQ684n833e2UCQJrFRNmS/TS1peS2qX44kvvADN5cLB37yFk+8evG6IdPbmNSlpaoU6T27ZTM3m27azJePBZ56G1+dDfnExHnzm6Tm05+/nAigh0DTFoVix+RzixU+uW4fPnAvYNoeWpI+fjwtwpoMVPPjM08gvLobX58ODzzyNQG7uLGbya9tPU7sT6PXIkdkSJLN27cqb7MCZbzUw7Zs+ke4HyqbuxAVQSuc8c4dKT95CKnCaQQ6FG53DYqGoKkJj49j3izcRjUQwNjSEvW/8Ijl/RuZXepQSpuFw6jFGP7H/8zwyjDnzfaZpOWkgmW/jzcLeN36BsaEhRCMR7H3jTYTGxtPI7VQmkGZ3IRQK4FR+KKVzTHRqVu3EvvfQdOoseJK3dn7+P93dgGVaYIw6hElmEoLyiR7c+pEJCZpcgG2ZNq5NjMj3dQGaruPq5Sv45v/9/4IpijNepl+/BOPadlOAEoVQxZISzkDmTaqAmltHIh5Pcubpd1THT3H1MiXJ3iUlCOgnmcAt5U+SU1MMiuIowJ09b0cJbNuGZVnQXPpNN7SkBlIJVSwKohyToNB0hd5sLs/RSHbH07qEONs2w9MOwYPDJio+kTLeD0Aj4PLo0N0awjNRcH5n5fM0T8BNmm6Oa2fQNIVKUIAqxyihzJagUBQKNTWlSm5Bi/UBTNpUaAaUUWRkehzyxE+u2yuAlMjwe0EZxWQo/MH7ADec/GvsoopCIUFBCLMpiMolmNB0Ba70iBZZMBza1GQkSZvuhRSfNIPetxkkJHyZHgDAVCiChcNnkjSFjK4rkGACVOOUULVJQpvSVIV4fG65YFw80uk+zUxHYRgWArmZ885p/0k3gwhBICcTpmE5/ZMkI/pC4TM9XpdUVYVIaFOEKE0UhJmE6QalgM/vSZIkLwxKlikMU5MRTIbCKCjJuaMxsH+SCpAcFyssycHkxAymJyPzLrzNz7oIZPg9oBQgzGWAMJOC0GkwTwehBIHsDLGQkGvKKBIxA0P9Y8jO8SMj03vDXpxPLszhXsjI8iKQk4mh/jEk4gauZ2f5sBYmK9svCCUA83SA0GkKQBIlox1SIjs3U9IF7NmTpNkZ7A1Cd+vIK8z+QDMB/1RqAJwL5Bdmw+XWMNAbXEAsQLI0Twlycv1SSgmiZLQ7Y+FSgKoZrVwQBLIzFpSJMzWW1N87ikTcRGV1SXrLxyfXTRpBlKCyugTxuIGB3mCSLmfhBlc0XUUgJwNCEFDV1+r0AqQAUXxNQirIDHhoht+7YEDEVN45PjqFgd5RlFUVwp/pBbf5J1bg+tNvc/gzvSirKsJAzyjGglMLxpeUqslk+D3IzPJQLhUQxdeUbAYJEOZqFsQTc7tVmpOfJR0BkQXDoZmmjfYrvfBneVFUnp/uTn1yzQZq2Cguz0dGpgftV/pgmfaCAGjTo2c2R05elnS7VSqJN0aYqxkQoA4xpDJE1MwWxgiKSnLlQvseRWXoah9ELJJATV2l04z4xA1cNxPAUF1XiWgkga6rg1BUtrCxmJQoLMmVlBEQNbMFVBkCJKVw6EMF1XOPCC5RWp4nFtr3qKqC4OgUWpt7UVVdgsKyvDT+8JPT7+D0isryUFVdgrbLvRgbnYKqLmwspioMpRX5QnAJouccSS6VSvZoJQfVsg9xqSCvIIuk/PTCykfi/MlWZ59Qw5JPCkLXCah29RJIKXH+VOuCNstS43n+LB/y8jMJlwqYln3IYQqDpADhkAJE9Z0QxBf2+TRWXJonLXvh8nUpJXRdQ1/PKDrbB1BdV4G8omxY5r2LBRzWrThwu3EvzmEl4vf2PZk28ouyUV1bgc62AfT1jC4oX2IKCFpUmit9Po0J4gsT1XfCQYIRnuzOSwqiDBE97yAhEotqSsSCU/MnsW6nj7ZA1RSs2Vx7z4ABUgqoqgvD3S0wwlNgigo5SxGk4GCKikRkEsNdV6CqrgWZ9JmvZVyzuRaqquD0sSsO3RtZWC4zAFhUUyoIkSB63kEQx/8nLUASGSQFmLtov20TlFcVSJ/PDWGLBS1z6i4NV1v7cPl8B5atqEJldSlMw8SCTSPdLh3VNEyO9uHwG98Gc/mhaO70mJeiucFcfhx+/duYDPZD0e4+YymhBIZhoqqmFEtXVKHpfAeutvRDdy3sbgRuC/gy3CivzJe2TcDcRfuTOFCKa/sCiIC0QbWsPZz47KyAh5VXFTo0JQssHAKCIwcuIhE30bit3tmxx+U96bPrbh9O7f4x3v72X2EyOABCGQilCAX7sefbf4XTe16F7vbdE9yC4AK6rmLd1nokYiaOHri44K7H2R1go7yqEIGAh3His6mWtQfSRooq9hpPoLMjqI24ig9Rq+3+pfWVvKWpmy0kktupRikYGhjHycNNeODx9Vi9qRYnDlyE6x5QxUopobncOP3OT3H52B7kllQBUmJ8qBuJyIwz3n0PolNnRMvCxvtXoayqEPvfOoWhwXHMJuVeSFDpsrpKToikxF18CFRtgzBpSgFmj+pQSC4Vb/EPTJuSysWFCOT6YVkL27wRQkLXVRw/2ITO9kGs37YCVTUlSCRM0HswOSSlhMubAW5bGLzahMHOy+C2Dd2bcY+ET5GIm6haWor121aiq20Qxw823bCBdWHIuTiyc/2oWFwI06ZE8ZT8IOlf6E1WxhAOyQlRs3ZLlh3M8Gl0eX2VdNiqFvghMArDsLDnzWNIJExsf3Qd/Jnee5YVSCFACIXm8kDTPQ7x1D0w+6mo35/lw45HGpGIG9j9y6PO2DyjCw4usSwby+qrZIZPo5JlB4mauRvSJrO3idLrAkYGkDHmq/qRZXFS17CIe9w6+AL7aJm0AoN9Y9i/6xRy8gO47/ENYAq9YR/eXR3EShI+3YtsJLUbiSkU9z2+Htm5mdi36xQG+8YXPPBzMloBj0dHfcMiblmcKL6qH4GQseu3h12ndkRA2oS5C7/L4Y3nF/jZ4mVl0jSshatLz3IFbo+OcyfbcPzgJdTUVeK+x5z1cnc6iPpxqPaliJ3ve3w9auoqcPzgJZw/1Qa3Z+HBspQSmIaNxUvLZF6Bn3H44tRd9F0Im8zeFnKzrWGpYLCFeqvelYKTtRuXCVW9O1s8JBwKuXd+fRJnj1/Bysal2PzA6vTK998FJUgJ3zQtbH5gNVauq8GZ4y1459cn7toSTJmk5lu7abmQghPmrXwXVG1Jpv3ifdbGEUDYRPFV/E+T6yityCOLl5UuGL3LjcOQBJQQ/Ob1I7h8vgPrt6/EtofXgts8OVBKPtbCF1yA2xzbHlqL9dtWoOlcB3a9fiQ5iUXuToZhWFiytBRl5TnE5C4wX8X/TJ7+ee0N5IAgYO4DzLvoPQibrN9cz9ld2uXjkCM57J+/+MlBNJ29ig07VmLnkxtBqFPGpJR8DOf8nfdOKMEDT27Chh0r0XS2A2/+5KDzme/SYiwpJVSFoXFLHZfCJsxX9R6Y+wAgSJIWeD6bQwmBsKFkLPprk+ukvCoftSuqkIibd0UYUkowxsBtgTdefRcnDjVhVeNSPPLMVrjcejJFJB8r4ScSJtweHY8+sxUrG2tw4lAT3nj1PXDu7FO4G8JPUcAsX1mF8qo8mNxNFN+iv4bDi0juZHewBCQDc3UTkDqZGKzPyc/mzRe7qExuBrlbOTIAtDX3AlJizcblqKwuweT4DMaTCJmPMqQs9d4ScRMVi4vx2HPbUVJRgHf3nMHeX58EY/Subj2XQkLVVTzx3Dbu0gmjGXWvUXfhf4e02ezUb57bwwmBFJJqgQtWZOiPsjIVaho26bo6RBaKvfJWSkApRUfrAMaDU1hWV4EV62ogpcRw/xhskzuK8BGKDVK08abhYBwat9bjwU9vghASv/rZIZw60gxNV+/qPkRKCeJxA5u2r5D1qyqlKby2mr3mOUgRuh3LxG0UIGkFqDpOmdttR3p2lJQXiq72ARoOx6+NGN+lS9UUDPSOoaO1H3kFAazdVIui0jyEp6NpyjmmsN8q6URq/t6ybHCbo2xRIR58chNWrV+KzrZB/PxH+9HdPgS3R7+r+IcUJX9+YQCfenarEMJmamDtfyVa4DXIuYsib3jtrMWRtxpYJqCazxw7fk4TQ1VX20bw2g/30flu+/iw1sAwLKgKRePmWmzZuQoerxuXz3fgwokWTASd1WuqpjgjVMkZ+Ls9vuUUdSQsy3ZWxhRkYfWG5ahbvQTRaBxHD1zE6WNXYNsiWeIVd10RTdPCZ7/4kKheWgCTFndreRvXQFiR5Ho4+UEVwNkmTiiXduwhc2T/Oy4X4bt/eYKdPnoFHq9+1xs4qTw6ETeRV5CFrTsb0NBYA9vmuNrciysXOjE8MAbbsqGqyTH0WZu3FnLtK6SD3rUsDkVlKCrNQ23DYlTXVUBRGM6fasORdy9ifHQKLrd2T/YfO+SPBtZvqcWjT23kiYRkWtGDDxPm3gsp2M0i/ztVAGenMNU4j3R9T0yd/jIXjL/8rV1sPDgF9R6Ne1Hq1NG5EKhaXIzGLXVYWlcBSgl6OgZxtbkXQ31BTE9FnI1bjKZ36JIbWFJutBROSEGum6Z1KpaCcwcqTwkys3worshHTW0lKpYUQwiJtuYenDp6BT0dQ2CMLizX//sEnZZhI7cgC1/8w8c5o5zRrPXfZ76qr0CYtwz8PoACJF0BUd3m+PFLKh9aNDgwJV79hz0U5GYP+C4uYAZgGCYICMoqC7Bu03Isq6+E2+tCeDqK/q5h9HQMYmwkhPB0DIZhJqeSHX9NkwFb6n2nJ6lTvL9SQgrn74QS6LqGjEwv8goDqKwuQVlVETIyvYhHE2hp6sbZEy3o7wlCwoG9pdLae0Mr61RTP/+Vx0RJaSa1WEmXlrtxJaQVfz/Tf6cKkOQTIgLC2miM7D/i1jlOH2+ju39xlLg9Ou7l2teUIpiGs1e3oDgbi5eWomZ5OUrK86HrKhJxA5OhMIJDExgbnUQ0HEcsEocRN2HbtsNdaDkHRFFZmpVDd+vw+NzwZriRVxBAQXEOsnL8cLk0GIaFwb4g2q/0obNtAKPDEwAINF29Z4KfE/XHDDz+zFa5bmONiBsMeuEDW0HVE5A3lnwXQgGSC6ZVW5pjXzdGD/6N261bu944qp490QKP172gwc58/GdKESzTEaiuq8gvzkZFVSFKyvJRUJyNQE5GmvhCCAHLsNNR+2wFYAqDqipQdSXNhmaZFiYnwhgZmsBQ/xh6u0YQHA7BMCwoqvPz91rwqeA4Folj7ebl+NRntljxhKHq+ff9BdFy/xbSUgBiz/s535kCJJWA6jYPt/2cT517ljDdfu2H+5Su9sEF7Wxx2+EWmn8ejnRkzm0BxijcHh2BHD8CORnwZ3mRlZUBb4YbqqqkqFIcS2LasC1HMaLhOKamIpiZimJyIozJiRnEYgYEd1q5qqogNUD7voInWHCsQYpKdnFNCZ770oO2tA2FBda+zjJqnoMw7kj4H1ABUqmhmmlPnHsHiY51hkn4j7+7mwVHJ+FyfXglIIQgMzuA6dAkJCRoclPY/JZMklkBnEO46LSYHb+ZasIQXGPLksJB4qeWMM/+WUVhSYuAWwr9ptaKEIgkWZPuci0cmihhIL8ggM9/9TGua5LBveSMkr32YQhzer5+fx69gPft4QHCnlSyG54XavGk20XYsy8+KLICGTCND163p5TCNAwUl5fhC3/2p8gpyIcRiyMei6X5Cd+vAuiYepluJ2uaCrdHh8erw+3RoWmqky6qLF11ZElzfrOfvdbLv7UCmoZxbUcyISCUQtg2/IEs7PjUY9A07UNbAZpEEQcCGXj2xQeF20WYUIsnlcDq5yGsyWQGc8e+6IPikAQgGSC7tdz1j1jInAwEXPT5lx4SPr8HpmF/IHxfam3K5ocfRE/7VfR3diOvqAhrtmxCdn4+bMsGt+07YixNCS/1lbYk8rqaZ3r7x9yfnc9O47JFVXC5nbUxRiIB27KSsYWKTQ/sxLLVq2AYxgfGPDoFMRv+TC+ef+lhEch2UQtZk1ru+kcA0e3IAh9Iwz4EEI1wSMFAlNN6/tZHTOEN5eZ56e+99LDI8HtgGHcG8nTAknHUrKhDYVkpRgcH8fTvfxFf+LM/werNm5CTnwfd7UJGIAvRSASWaf5W+wGUOvA1t8eDh597Bl5/BoxEAht33oflDasghMBAdw/e2/UW1t+3AxmZfti2fceNtNTJ92d68PxLD4ucPA81uTek5299BEQ57RR73j/fv2WV7za9gPkogQSEAqoNKJ7iQ2Z48EW/n6qLl1aIrvYBEp6JpSPw+eD2maLg0eeegcvtQXF5OQgB3vrZz3F83wH0d3Wjccd2PPni55BXVIjITBhTEyEoijJ3ly+ld60okeLiFUIkXRKFaRoIjY2jfPEi9Hd2oX7dWqzbugUXT55CYVkp6teuRUllBYxEAt1t7Y47mOf7SyGIs3My8cLvPyJy8zzU5O6Enr/9YTDXKUiufBjhf0gLkH4sNqStgLlP6AU7HjC5dzInx0Nf+MqjvKgkB/FY4n0tAUn6/nXbtqKgtBSvfecf0NZ0GeOjQXQ0X3H2Bvv9qFuzGl0tbYhMz+DZr7yEmpX1MA0DlmnCMk2YhgEjHk+fspTA5uUyZinRbAGQWfeyLQvxaBSMMRSWlSIzJ4BELAYCgm2PPoLiinK895u3YFk2nv/aH+Dpl76IiWAQB3e9hbXbtiInPx/WPLmWnWg/gaLSXHzuK4/y7Bw3Nbl3Us/f8QCY+wSkfccR/12wALPApBAKqN6reEsPWNHR59ya5aldVc0nxqbo8OA4dF29Jf8gSVqAovIyjPT348SB91C1tAa5Bfm4erkZtmWhYsliNGzeiF+/8ire+/UuVFQvwaJlNTh35BhWrm/Eo599FstXN8C2bYwNDYOpKjjnSMTiMA3T+bA3SSvnbP/iHEIIp20rBBLxOKQQUBQFtm0jp7AAmx64H1sfeQh1a9dg9aaNmJmaQuulS6iur0VWTg7OHTkG3eXCqk0b8eYPXsbJAwcxNjKCVRsa4XK7cPVy822tQKpiGYsmsLSuAs+++CD3uCmzkDmpF2x/BMx1cqGEv4AKMFsJ1AHmLT9gJ6afVeSMd/mqats0LNrbPeycxlssjmSMob+rG0O9fWCKgqKyMlRUL8GF4ydg2zY2PXA/CktLkFtYgPLFi7C8YRVaL1zCzNQUnv/DP0DTqTMY7uvHY7/3WUxNTGCguweZgQDWbduC6rrlSMTjmJ6chDJbCZLM2aqmQtddyMjKhNvrQzwahcfrxcad9yE7Lw/D/QMQnKO0shIPPfsZHHtnH3b/9GfIzM5G/bo1OH3wMBRVwerNm3C1uRn9Xd1YuqIehFL0d3WDEILBnl4M9w3ATCSAW1hESh3ouGGY2LC1Hp96ZptNYSlCLQrp+VseBVVPJ82+vVBuTVlgL2lDcgZCT2t5Wzbak+df4ZH2xkef2mQXFuewvb85SUzDgu7SnCnY6y5N1wEAqqah7VITVE0DYwpy8jOxbNVKHH77HViGiZoVdWg6cxanDh6Cx+t1om4CHN27D7rbDX9WJiilePILL4ApCkLBMbzwJ3+Ed17/BZrPnofb40YiHsei5cvw4NNPgdsWKGNQVBUTo0H89JvfQUl9BbY8/BCi4TCG+voQHBxCf2c3QmNBWKYJI2FAd7kQGhuHputob2rG5oceRN3aNTjwy1/j9MHD2P6px3D60GFEZ8IY6R+4ZoVucvopozASJjRNxZPP7ZANjdXciEUU6qs5rQVWfwEQV5O9fXshJbaAFmB2YCgZIMepu/R1QvUqIzy4orwyj1QsLhHDg+MkND4NNZlj3zL4icXQ19HlcOdUlKOgtATv/moXOltacOXchXRAZds2hvv6sfGB+7Hxgftx5vARXD5zDjn5+djx+KM4tm8/fvH9H8Ll9SC/uAidV1ocMAsh4LaNvo4OWKaFksoK/OL7P0TrxYuIRaOoW7sWlmlgenISldVLcOX8BdiWhfziYqzauAG1a1ZjSe1yNJ89h562dliWBX8ggBXr1qL5/HlMBMfQdaUFM5NTaY5+ehMQTSruiEcNFJfm4jOfu18srS2h8ZhBlazVP1MyV3wO0h50numHC/jukQKklAAM4DHqKvg503OnjfDwg1mZlNU11HDBJe3vHYXgHMotqFAoY8mHRjEdCqUFoLtcDv286kCsPvenf4Se9na8+YNXkF9UiO2PPYq2S00IBYOwLAvbHn0E9Y1r0dHcjHNHj0HT9HSRyDRNjAwMwOPzobq2Fqfeew/RcARSSjRu34LJ8Qkc3v02dn76SQSHhjAyMACXx4O6NQ146yevobutHQ9+5ikQQjDQ2eVkJpMhTIwEwTlHeGbmtgEwpRSWaUFwiQ3bVuDJz27jmX6NGbZm6/lb/hX1VvwlpBkHyF0R/l1UgFkrkKTNiJJxXPGWH7CN2FbYk3k1dZWiuCxfjo1OkdD4DJhCb7uyPrW6bnbJlRACI5FAUXk51t+3A7ZpIjsvD1k52Thz+AhKq6oQDUdwbO9+uH1e3PfE45iZnMJwfz/UZBBGqZM2ZmUHsHTVClw5fwGJeAKKoqJh8yYEcnOQX1yM7IJ8ZAYCaL14CfFoDKs2bcBI/wBOvXcIlmHA4/ViZHAQsXAEgz296ezhVrA5x9c7IJfCklw88dltonHTMmlbJpNaWbuWt/kzRMl8DdJMoltw1yBFd1MBZlkDroAqvcxb/jKYN9cID6/NzfOQutXVtqarZGhgnMRjRrLufnOm0pu5C0opultaYVkmalc3OJuy3tqNod4+1K5ZjSe+8AJaL1xEZ0srVm1Yj1gkgq6WtrQCEDhuwOfPwLJVK3Hl3AVEpqfh82dg7bYtCI2NoaulDe2XmtC4YxuMRAJXL1+BNyMD0XAEUxMTGB0YRHdre9piKZp226KOTKKGdZeGbTsb5GOf2cxzcr0sYRKiZK/9rpJV/1kQcnUhcvzfQhB4u+BQMEgxzXxVX6OuvDfsyaa/JbK/ZvvOFVhWX8lPHGpizRc7YRhOWzd1SubTDj598DDOHj6WXI9K4cvMxIXjJ5AZCOCpL70IEIJQMIjzx07cZIuGw9Hr9nig6U5M4c8OwO3x4PCedzDQ1QO31wP5I4noTBgujxsHd+1OB6sAoOoEUohrS6dvceLjMROapqBh/VJs3LaC5+dnsETCVGxa1q4Xrvg6UXy7IUwkh3TteyKZD9AN/LBbcQgIEyAsU8QG/tKauvxvFMxoiqqJ/t5xeepoM+to7YdpWNB0Ne0ablc9ux5unarrW6YFf1YmNF3H9OQkRDKnn/2zqXJuZU01eq92IBoOw+f3w+31YnJiIg0ZMhIJEEqhqteC19u9p1RXknOR/izVy8rQuKWel1XkEtsyqA2/qWbV/zfqKf0fkHwaktMP0tH7OCnANYwhwEE1QFj1dqT73/Nw2wsaTYAwVQz2T8hzJ1vp1ZY+Eo0m0v37VOv2TlfYS+mUmW8FMpFSwjQMaJoGyhg458kAVZ1TrcQ8WtKpFrNtcVimDa/PhZraCrl6/VJRUpZDJLeoKVxgGUt/oviq/jOochnCSp16fq8l8VtSgLQ1cEwd1QA79pAd6frXPNr9kErjYIqKsWDYvny+g1251E0mJ2YgAWiaklxBh3nBwOdzWmc3d+4EkTQbJi6TvD+maYMACOT4UbtqkaxvWMzz8jIUzi1Ywg3mq9qr+Bb9dzDPXsfcy5Sv/63MO/02FWBWP0ICoAJUBXjsITva+2c80v2ogqimqAyRsMl7OkfQ2txD+7tHSCQcd+YBFAfKNRuUetfZvdK9Aed3cpvDsp2D68two6yyUC6rqxSVSwrh82nMtjhseE3mq9qjeCu+4QjeAiDo3Y7wPy4KcG3+AFIAVIIqgDDreXz4JR7p/iKxQwWaKiEkwdRkzO7rCZKutgE6NDBGZqajsC0Oypy0izHqbDy9ye6k+SrH7IwjjRxOuh+e3OsruMOE7s/0orgsXy6qKRHllQUyK+BWKJEwLQKp5IwyX+XLzF30A1DtsjOkKUhyeyL/KDz0j5ICzFYEB29AVUCKAmFOPc5jg5+TiaH7mYwqiiIhJUEkYvLg6JQc6AmSoYExGpqYJpGZGCzTdlbfJFff0uu+3yBceXNEURpAIpyagaop8Pk9yMnNlEWleaKsIl/mFWQRn09jhEjYNgEnXpu4it9lnpJXqZb1FggddU68TOX0/KP0sD+KCjDbNVAANojiFMOEUSvMqYd5fOQ+aQR3UhHJYMzhD+BcIh6zxNRkVIQmwgiNT5OpUJhGI3HEYwYxEiZMw4Jl2enYYQ6MK7lRMwUN010a3B5den1uZGVniJzcTBnIzUBWlpe6PSpljEBwCS4YBPWFiZ5/gLkL36Na1jug+hVIDoePD0pyNu8juTTxo6wA1wWL4ACRTlWUAcIqlXZ0vTBD20VibIu0p+uojLspscGoTM/vCQFYFpdmEjpuGrZIWYjUFm1nisg54ZqmUkWh0DQFqsoIpakCjgQXBEIqEMQdJ0pmM3XlHaVa9iGieE+BqgOO0DkASWZF9R9pWuyPgwLczCoIgAgQ6igDAAi7VPL4cmlF1gk7vFhaM4skjy2DMDUCO4eAw/lyuHjJzTh1JSBBIcGSX8oEqGYS5mklqr+LKhmdRPWdIczdAqo47T3JndDFeV/0o3zafxcU4GbKgGvWISWDFAe2yIIUqpT2SgiLQXJFCmuzFLbi4FpFeou2s0hdsQlVj4EwG1TlhCiXQKgFQqeSm51x7XWpU57CQuBjuRf3/wexZOlqGrAzhQAAAABJRU5ErkJggg==', alt: '', 'aria-hidden': 'true', draggable: 'false' });
   };
 
   /* ---- alt gezinme ---- */
@@ -6103,8 +6250,8 @@ button.option.wrong .letter::after { content: '✕'; font-size: .9rem; }
     { id: 'home', label: 'Ana Sayfa', icon: 'home' },
     { id: 'stats', label: 'İstatistikler', icon: 'chart' },
     { id: 'gorunum', label: 'Temalar', icon: 'palette' },
-    { id: 'gecmis', label: 'Çalışma Geçmişi', icon: 'test' },
-    { id: 'kilavuz', label: 'Kullanım Kılavuzu', icon: 'info' },
+    { id: 'gecmis', label: 'Geçmiş', icon: 'test' },
+    { id: 'kilavuz', label: 'Kılavuz', icon: 'info' },
   ];
   ui.bottomNav = function (active) {
     return h(
@@ -6839,10 +6986,10 @@ button.option.wrong .letter::after { content: '✕'; font-size: .9rem; }
       h(
         'div',
         { class: 'topbar' },
-        h('div', { class: 'brand' }, ui.logo(), h('span', { class: 'brand-yazi' }, h('span', null, 'TARİHİN İNCİSİ'), TL.exam.hasContent() ? h('small', null, TL.exam.panelTitle()) : null), TL.ekstra ? TL.ekstra.sayacEtiketi(() => { try { const app = document.getElementById('app'); TL.clear(app); app.append(TL.pages.home([])); } catch (e) {} }) : null),
+        h('div', { class: 'brand' }, ui.logo(), h('span', { class: 'brand-yazi' }, h('span', null, 'TARİHİN İNCİSİ'), TL.exam.hasContent() ? h('small', null, TL.exam.panelTitle()) : null)),
         null
       ),
-      h('div', null, h('h1', null, greeting(settings.name ? settings.name.trim() : '')))
+      h('div', { class: 'selam-satir' }, h('h1', null, greeting(settings.name ? settings.name.trim() : '')), TL.ekstra ? TL.ekstra.sayacEtiketi(() => { try { const app = document.getElementById('app'); TL.clear(app); app.append(TL.pages.home([])); } catch (e) {} }) : null)
     );
 
     if (!TL.exam.hasContent()) {
@@ -6871,7 +7018,8 @@ button.option.wrong .letter::after { content: '✕'; font-size: .9rem; }
       h('div', { class: 'as-hucre' },
         tp == null ? h('span', { class: 'home-ico c-yesil', 'aria-hidden': 'true' }, ui.icon('target', { size: 22 }))
           : h('span', { class: 'kh-halka', style: { background: 'conic-gradient(' + tRenk + ' ' + tp * 3.6 + 'deg, var(--surface2) 0)' }, 'aria-hidden': 'true' }, h('span', { style: { color: tRenk } }, '%' + tp)),
-        h('div', null, h('div', { class: 'as-num' }, tp == null ? '—' : tot.solved + ' Soru'), h('div', { class: 'as-lbl' }, tp == null ? 'Toplam Başarı (Henüz Veri Yok)' : 'Toplam Başarı')))));
+        h('div', null, h('div', { class: 'as-num' }, tp == null ? '—' : tot.solved + ' Soru'), h('div', { class: 'as-lbl' }, 'Toplam Başarı')))),
+      tp == null ? h('p', { class: 'as-davet' }, 'İlk Testini Çöz, Başarın Burada Görünsün.') : null);
 
     // KPSS çalışma paneli
     const cs = TL.questions.contentSummary();
@@ -7063,18 +7211,6 @@ button.option.wrong .letter::after { content: '✕'; font-size: .9rem; }
       instant: false,
     };
     const root = h('div', { class: 'view' });
-    const wrongN = TL.stats.wrongQids().length;
-    const favN = TL.questions.filter({ fav: true }).length;
-    const dueN = TL.stats.dueQids().length;
-
-    function quickCard(title, sub, n, kind) {
-      return h(
-        'button',
-        { class: 'card', style: { textAlign: 'left', minHeight: '88px' }, disabled: n === 0, 'aria-disabled': n === 0 ? 'true' : null, onclick: () => (kind.indexOf('level:') === 0 ? TL.actions.quick('level', { level: kind.slice(6) }) : TL.actions.quick(kind)) },
-        h('div', { class: 'bold' }, title),
-        h('div', { class: 'tiny muted', style: { marginTop: '4px' } }, sub)
-      );
-    }
 
     // Kronoloji testleri: sıralama / önce-sonra soruları 26 konuya göre bölünür; 15'ten fazla soru olan konu birden çok teste ayrılır.
     function kronoSection() {
@@ -7135,53 +7271,58 @@ button.option.wrong .letter::after { content: '✕'; font-size: .9rem; }
       ));
     })();
 
+    // Düzey testleri: dört küçük düğme tek satırda.
+    const duzeyler = (function () {
+      const st = TL.questions.statusMap();
+      const RENK = ['var(--ok)', '#c9a227', '#d4572a', 'var(--bad)'];
+      const bh = (t) => (TL.bh ? TL.bh(t) : t);
+      return h('div', { class: 'dz-satir' }, TL.LEVELS.map((l, i) => {
+        const qs = TL.questions.filter({ level: l.id }); const n = qs.length;
+        let coz = 0, dogru = 0; qs.forEach((q) => { if (st[q.id]) { coz++; if (st[q.id] === 'correct') dogru++; } });
+        const renk = RENK[Math.min(i, RENK.length - 1)];
+        return h('button', { class: 'card dz-dugme', disabled: n === 0, 'aria-disabled': n === 0 ? 'true' : null, 'aria-label': bh(l.name) + ' Test, 15 Soru', onclick: () => TL.actions.quick('level', { level: l.id }) },
+          h('span', { class: 'ot-basamak', 'aria-hidden': 'true' }, TL.LEVELS.map((_, j) => h('i', { style: j <= i ? { background: renk } : null }))),
+          h('span', { class: 'dz-ad' }, bh(l.name)),
+          coz ? h('span', { class: 'dz-alt', style: { color: renk } }, '%' + Math.round((dogru / coz) * 100)) : h('span', { class: 'dz-alt' }, n + ' Soru'));
+      }));
+    })();
+
     root.append(
       ui.pageTop('Özel Testler'),
-      tcard,
+      h('div', { class: 'section-title' }, h('h2', null, 'Hazır Testler')),
       kronoSection(),
-      h('div', { class: 'section-title' }, h('h2', null, 'Düzeye Göre Testler'), ui.infoButton('Düzey nasıl belirlendi?', [
+      h('div', { class: 'section-title bolum-alt' }, h('h3', { class: 'dz-baslik' }, 'Düzeye Göre · 15 Soru'), ui.infoButton('Düzey nasıl belirlendi?', [
         ['15 soruluk testler', 'Her düzey testi, o düzeydeki sorulardan rastgele 15 soru getirir; çözmediklerin öne alınır.'],
         ['Düzeyler', 'Kolay: kısa, düz bilgi soruları. Orta: bilgi ve yorum. Zor: tuzaklı (kazık), güçlü çeldiricili ve ayrıntılı sorular. Çok zor: öncüllü, kronoloji sıralama ve paragraflı yorum soruları. Düzeyler yazar tahminidir; öğrenci istatistiğine dayanmaz.'],
         ['Dikkat', 'Düzeyi soruyu yazan (Tarihin İncisi) belirledi; öğrencilerin gerçek başarı oranına dayanmaz. Her sorunun başında düzeyi yazar.'],
       ])),
-      (function () {
-        const st = TL.questions.statusMap();
-        const RENK = ['var(--ok)', '#c9a227', '#d4572a', 'var(--bad)'];
-        const bh = (t) => (TL.bh ? TL.bh(t) : t);
-        return h('div', { class: 'grid2' }, TL.LEVELS.map((l, i) => {
-          const qs = TL.questions.filter({ level: l.id }); const n = qs.length;
-          let coz = 0, dogru = 0; qs.forEach((q) => { if (st[q.id]) { coz++; if (st[q.id] === 'correct') dogru++; } });
-          const renk = RENK[Math.min(i, RENK.length - 1)];
-          return h('button', { class: 'card ot-duzey', disabled: n === 0, 'aria-disabled': n === 0 ? 'true' : null, onclick: () => TL.actions.quick('level', { level: l.id }) },
-            h('span', { class: 'ot-basamak', 'aria-hidden': 'true' }, TL.LEVELS.map((_, j) => h('i', { style: j <= i ? { background: renk } : null }))),
-            h('span', { class: 'bold' }, bh(l.name) + ' Test'),
-            h('span', { class: 'ot-soru' }, '15 Soru'),
-            h('span', { class: 'tiny muted' }, 'Havuzda ' + n + ' Soru'),
-            coz ? h('span', { class: 'ot-basari', style: { color: renk } }, '%' + Math.round((dogru / coz) * 100) + ' Başarı') : null);
-        }));
-      })(),
-      h('div', { class: 'section-title' }, h('h2', null, 'Deneme')),
-      h('div', { class: 'grid2' },
-        h('button', { class: 'card', style: { textAlign: 'left' }, disabled: TL.questions.pool().length === 0, onclick: () => TL.actions.quick('timed') }, h('div', { class: 'bold' }, 'Süreli Karma Test'), h('div', { class: 'tiny muted', style: { marginTop: '4px' } }, '15 Soru · Süreli'))
-      )
+      duzeyler,
+      h('button', { class: 'list-row', disabled: TL.questions.pool().length === 0, onclick: () => TL.actions.quick('timed') },
+        h('span', { class: 'ot-ikon', 'aria-hidden': 'true' }, '⏱'),
+        h('div', { class: 'grow' }, h('div', { class: 't' }, 'Süreli Karma Test'), h('div', { class: 'tiny muted' }, '15 Soru · Süreli')),
+        h('span', { class: 'kk-ok', 'aria-hidden': 'true' }, '›'))
     );
 
-    // Özel test + arama
-    const countEl = h('p', { class: 'small bold' });
-    const results = h('div', { class: 'stack' });
-    const startBtn = h('button', { class: 'btn primary block', onclick: start }, 'Testi başlat');
+    // Kendi Testini Kur: çiplerle filtre, altta sabit başlat düğmesi.
+    const results = h('div', { class: 'stack', style: { display: 'none' } });
+    const startBtn = h('button', { class: 'btn primary block', onclick: start });
+    const listeBtn = h('button', { class: 'btn block', 'aria-expanded': 'false', onclick: () => { listeAcik = !listeAcik; refresh(); } });
+    let listeAcik = !!preset.text;
 
-    function select(label, key, options) {
-      const el = h('select', { class: 'select', id: 'f-' + key, onchange: () => { f[key] = el.value; refresh(); } },
-        options.map((o) => h('option', { value: o[0], selected: f[key] === o[0] ? true : null }, o[1])));
-      return h('div', { class: 'field' }, h('label', { for: 'f-' + key }, label), el);
+    function cipGrup(label, key, options) {
+      const btns = options.map((o) => h('button', { class: 'chip kc', type: 'button', 'aria-pressed': f[key] === o[0] ? 'true' : 'false', onclick: () => {
+        f[key] = o[0];
+        btns.forEach((b, i) => b.setAttribute('aria-pressed', options[i][0] === o[0] ? 'true' : 'false'));
+        refresh();
+      } }, o[1]));
+      return h('div', { class: 'kc-grup', role: 'group', 'aria-label': label }, h('div', { class: 'kc-etiket' }, label), h('div', { class: 'chips kc-serit' }, btns));
     }
     function toggle(label, key) {
       const el = h('input', { type: 'checkbox', id: 't-' + key, checked: f[key] ? true : null, onchange: () => { f[key] = el.checked; refresh(); } });
       return h('label', { class: 'switch-row', for: 't-' + key }, h('span', null, label), el);
     }
     const textEl = h('input', {
-      class: 'input', type: 'search', placeholder: 'Soru, konu veya etiket ara', 'aria-label': 'Soru ara', value: f.text,
+      class: 'input', type: 'search', placeholder: 'Soru, Konu veya Etiket Ara', 'aria-label': 'Soru ara', value: f.text,
       autocomplete: 'off', autocapitalize: 'none', spellcheck: 'false',
     });
     textEl.addEventListener('input', () => { f.text = textEl.value; refresh(); });
@@ -7192,9 +7333,14 @@ button.option.wrong .letter::after { content: '✕'; font-size: .9rem; }
 
     function refresh() {
       const matches = TL.questions.filter(currentFilter());
-      countEl.textContent = 'Uygun soru: ' + matches.length;
+      startBtn.textContent = matches.length ? 'Testi Başlat · ' + matches.length + ' Uygun Soru' : 'Uygun Soru Yok · Filtreleri Genişlet';
       startBtn.disabled = matches.length === 0;
+      listeBtn.textContent = listeAcik ? 'Soruları Gizle' : 'Uygun Soruları Gör (' + matches.length + ')';
+      listeBtn.setAttribute('aria-expanded', listeAcik ? 'true' : 'false');
+      listeBtn.style.display = matches.length ? '' : 'none';
+      results.style.display = listeAcik ? '' : 'none';
       TL.clear(results);
+      if (!listeAcik) return;
       const st = TL.questions.statusMap();
       const favs = new Set(TL.storage.get('favorites'));
       matches.slice(0, 15).forEach((q) => {
@@ -7218,37 +7364,70 @@ button.option.wrong .letter::after { content: '✕'; font-size: .9rem; }
         results.append(row);
       });
       if (matches.length > 15) results.append(h('p', { class: 'tiny muted center' }, '+' + (matches.length - 15) + ' soru daha. Filtreleri daraltabilirsin.'));
-      if (!matches.length) results.append(ui.empty('Bu ölçütlere uygun soru yok.'));
     }
 
+    // Son kurulan özel testin ayarları cihazda saklanır; tek dokunuşla aynı ayarlarla yeni test kurulur.
+    const SON_KEY = 'ti_son_ozel';
+    const SON_ALAN = ['text', 'level', 'mainType', 'label', 'status', 'fav', 'count', 'timer'];
+    const sonOku = () => { try { return JSON.parse(localStorage.getItem(SON_KEY) || 'null'); } catch (e) { return null; } };
     function start() {
       const qs = TL.questions.filter(currentFilter());
-      if (!qs.length) return;
+      if (!qs.length) { ui.toast('Bu Ayarlara Uygun Soru Yok'); return; }
+      try { const o = {}; SON_ALAN.forEach((k) => { o[k] = f[k]; }); localStorage.setItem(SON_KEY, JSON.stringify(o)); } catch (e) {}
       const count = f.count === 'all' ? qs.length : parseInt(f.count, 10);
       TL.actions.startQuiz({
         title: 'Özel Test', kind: 'custom', qids: qs.map((q) => q.id), count, timer: f.timer, instant: f.instant,
       });
     }
 
+    const DUZEY = [['all', 'Tümü'], ['kolay', 'Kolay'], ['orta', 'Orta'], ['zor', 'Zor'], ['cokzor', 'Çok Zor']];
+    const DURUMLAR = [['all', 'Tümü'], ['new', 'Çözülmemiş'], ['wrong', 'Yanlışlarım'], ['correct', 'Doğrularım']];
+    const bhk = (t) => String(t).replace(/(^|[\s-])([a-zçğıöşü])/g, (m, a, b) => a + (b === 'i' ? 'İ' : b === 'ı' ? 'I' : b.toUpperCase())).replace(/(\s)(Ve|İle)(?=\s)/g, (m, a, b) => a + (b === 'Ve' ? 've' : 'ile'));
+    const TURLER = [['all', 'Tümü']].concat(TL.QTYPES.map((t) => [t.id, bhk(t.name)]));
+    const ETIKETLER = [['all', 'Tümü']].concat(['Kronoloji', 'Önce-sonra ilişkisi', 'Neden-sonuç', 'Siyasi tarih', 'Askerî tarih', 'Kültür ve medeniyet', 'Antlaşmalar ve diplomasi', 'Osmanlı tarihi', 'İslamiyet öncesi Türk tarihi', 'Türk-İslam tarihi', 'Türkiye Cumhuriyeti tarihi', 'Çağdaş Türk ve dünya tarihi'].map((x) => [x, bhk(x)]));
+    const SAYILAR = [['5', '5'], ['10', '10'], ['15', '15'], ['20', '20'], ['all', 'Tümü']];
+    const adOf = (liste, v) => { const o = liste.find((x) => x[0] === v); return o ? o[1] : v; };
+
+    const son = sonOku();
+    let sonBtn = null;
+    if (son) {
+      const parca = [];
+      if (son.text) parca.push('“' + son.text + '”');
+      if (son.level && son.level !== 'all') parca.push(adOf(DUZEY, son.level));
+      if (son.status && son.status !== 'all') parca.push(adOf(DURUMLAR, son.status));
+      if (son.mainType && son.mainType !== 'all') parca.push(adOf(TURLER, son.mainType));
+      if (son.label && son.label !== 'all') parca.push(adOf(ETIKETLER, son.label));
+      if (son.fav) parca.push('Favoriler');
+      parca.push(son.count === 'all' ? 'Tüm Sorular' : son.count + ' Soru');
+      if (son.timer) parca.push('Süreli');
+      sonBtn = h('button', { class: 'list-row son-ayar', onclick: () => { SON_ALAN.forEach((k) => { if (son[k] !== undefined) f[k] = son[k]; }); start(); } },
+        h('span', { class: 'ot-ikon', 'aria-hidden': 'true' }, '↻'),
+        h('div', { class: 'grow' }, h('div', { class: 't' }, 'Son Ayarlarınla Tekrar Kur'), h('div', { class: 'tiny muted' }, parca.join(' · '))),
+        h('span', { class: 'kk-ok', 'aria-hidden': 'true' }, '›'));
+    }
+
     root.append(
-      h('div', { class: 'section-title' }, h('h2', null, 'Özel test ve soru arama')),
-      h(
-        'section',
-        { class: 'card stack' },
-        h('div', { class: 'field' }, h('label', { for: 'f-text' }, 'Ara'), textEl),
-        h('div', { class: 'grid2' },
-          select('Düzey', 'level', [['all', 'Tümü'], ['kolay', 'Kolay'], ['orta', 'Orta'], ['zor', 'Zor'], ['cokzor', 'Çok zor']]),
-          select('Durum', 'status', [['all', 'Tümü'], ['new', 'Çözülmemiş'], ['wrong', 'Yanlış yaptıklarım'], ['correct', 'Doğru yaptıklarım']])),
-        h('div', { class: 'grid2' },
-          select('Soru türü', 'mainType', [['all', 'Tümü']].concat(TL.QTYPES.map((t) => [t.id, t.name]))),
-          select('Etiket', 'label', [['all', 'Tümü'], 'Kronoloji', 'Önce-sonra ilişkisi', 'Neden-sonuç', 'Siyasi tarih', 'Askerî tarih', 'Kültür ve medeniyet', 'Antlaşmalar ve diplomasi', 'Osmanlı tarihi', 'İslamiyet öncesi Türk tarihi', 'Türk-İslam tarihi', 'Türkiye Cumhuriyeti tarihi', 'Çağdaş Türk ve dünya tarihi'].map((x) => (Array.isArray(x) ? x : [x, x])))),
-        toggle('Yalnızca favoriler', 'fav'),
-        select('Soru sayısı', 'count', [['5', '5'], ['10', '10'], ['15', '15'], ['20', '20'], ['all', 'Tümü']]),
-        toggle('Süre sayacı', 'timer'),
-        countEl,
-        startBtn
+      h('div', { class: 'section-title bolum-ust' }, h('h2', null, 'Kendi Testini Kur')),
+      sonBtn,
+      tcard,
+      h('div', { class: 'stack kur-sar' },
+        h(
+          'section',
+          { class: 'card stack' },
+          h('h3', null, 'Filtreyle Kur'),
+          textEl,
+          cipGrup('Düzey', 'level', DUZEY),
+          cipGrup('Durum', 'status', DURUMLAR),
+          cipGrup('Soru Türü', 'mainType', TURLER),
+          cipGrup('Etiket', 'label', ETIKETLER),
+          cipGrup('Soru Sayısı', 'count', SAYILAR),
+          toggle('Yalnızca Favoriler', 'fav'),
+          toggle('Süre Sayacı', 'timer')
+        ),
+        listeBtn,
+        results,
+        h('div', { class: 'kur-alt' }, startBtn)
       ),
-      results,
       ui.bottomNav('tests')
     );
     refresh();
@@ -9035,7 +9214,7 @@ button.option.wrong .letter::after { content: '✕'; font-size: .9rem; }
     function startIds(title, list, keep) {
       return TL.actions.startQuiz({ title, kind: 'topic', qids: list, count: list.length, keepOrder: !!keep, instant: true });
     }
-    function row(id, showPath) {
+    function row(id, showPath, sayisiz) {
       const n = K.nodes[id];
       const q = Array.from(NQ[id] || []);
       const a = stat(q, st);
@@ -9051,7 +9230,7 @@ button.option.wrong .letter::after { content: '✕'; font-size: .9rem; }
       return h('button', { class: 'card konu-kart', onclick: () => go(id), disabled: a.total === 0 },
         h('div', { class: 'kk-ust' },
           h('div', { class: 'kk-sol' },
-            h('div', { class: 'kk-ad' }, nm(id)),
+            h('div', { class: 'kk-ad' }, sayisiz ? nm(id).replace(/^\d+\.\s*/, '') : nm(id)),
             sub ? h('div', { class: 'tiny muted' }, sub) : null,
             h('div', { class: 'kk-sayi' }, (tc || 0) + ' Test · ' + a.total + ' Soru')),
           halka),
@@ -9121,14 +9300,6 @@ button.option.wrong .letter::after { content: '✕'; font-size: .9rem; }
       const biten = durum.filter((d) => d.a.total && d.a.done >= d.a.total).length;
       const siradaki = durum.find((d) => d.a.total && d.a.done < d.a.total);
       const tDone = durum.reduce((x, d) => x + d.a.done, 0), tTop = durum.reduce((x, d) => x + d.a.total, 0);
-      body.append(h('section', { class: 'card yol-ozet' },
-        h('div', { class: 'row between', style: { alignItems: 'baseline', gap: '8px' } },
-          h('span', { class: 'bold' }, 'Tarih Yolculuğun'),
-          h('span', { class: 'tiny muted bold' }, biten + '/' + durum.length + ' Durak Tamamlandı')),
-        h('div', { class: 'kk-cubuk', 'aria-hidden': 'true' }, h('i', { class: 'yol-dolgu', style: { width: (tTop ? (tDone / tTop) * 100 : 0) + '%' } })),
-        siradaki ? h('button', { class: 'yol-sirada', onclick: () => go(siradaki.id) },
-          h('span', { class: 'tiny muted bold' }, 'Sıradaki Durak'), h('span', { class: 'bold' }, nm(siradaki.id)), h('span', { class: 'yol-git', 'aria-hidden': 'true' }, '›'))
-          : h('p', { class: 'small bold', style: { margin: 0 } }, 'Bütün Durakları Tamamladın!')));
       const yol = h('div', { class: 'yol' });
       durum.forEach((d) => {
         const k = sira.indexOf(d.id);
@@ -9137,8 +9308,8 @@ button.option.wrong .letter::after { content: '✕'; font-size: .9rem; }
         const renk = d.a.success == null ? null : TL.puan.bul(d.a.success).renk;
         const cls = 'yol-satir' + (bitti ? ' bitti' : basladi ? ' basladi' : '') + (siradaki && siradaki.id === d.id ? ' sirada' : '');
         yol.append(h('div', { class: cls },
-          h('span', { class: 'yol-dugum', 'aria-hidden': 'true', style: renk ? { '--yr': renk } : null }, bitti ? '✓' : ''),
-          row(d.id)));
+          h('span', { class: 'yol-dugum yol-no', 'aria-hidden': 'true', style: renk ? { '--yr': renk } : null }, (/^(\d+)\./.exec(nm(d.id)) || [0, ''])[1]),
+          row(d.id, false, /^\d+\./.test(nm(d.id)))));
       });
       body.append(yol);
     }
@@ -9323,6 +9494,8 @@ button.option.wrong .letter::after { content: '✕'; font-size: .9rem; }
       kutu.checked = acik; kutu.onchange = () => degis(kutu.checked);
       return h('label', { class: 'ses-satir' }, h('span', { class: 'ses-yazi' }, h('span', { class: 'bold' }, ad), h('span', { class: 'tiny muted' }, aciklama)), kutu);
     };
+    const otoKart = h('section', { class: 'card stack' },
+      anahtar('Karanlık Moda Uy', 'Telefon Karanlık Moda Geçince Gece Modu Teması Açılır', T.otoAcik(), (v) => { T.otoAyarla(v); refresh(); }));
     const sesKart = h('section', { class: 'card stack' },
       h('div', { class: 'section-title', style: { margin: 0 } }, h('h2', null, 'Ses ve Titreşim')),
       anahtar('Ses', 'Doğru Cevap, Test Sonu, Rozet ve Denemede Son 5 Dakika', TL.ses.sesAcik(), (v) => TL.ses.sesAyarla(v)),
@@ -9330,6 +9503,7 @@ button.option.wrong .letter::after { content: '✕'; font-size: .9rem; }
     root.append(
       ui.pageTop('Temalar'),
       h('p', { class: 'muted' }, 'Tema bütün ekranlara uygulanır: ana sayfa, testler, soru çözme, istatistikler ve pencereler.'),
+      otoKart,
       h('div', { class: 'section-title' }, h('h2', null, 'Hazır temalar')),
       grid,
       photoCard,
@@ -9467,7 +9641,7 @@ button.option.wrong .letter::after { content: '✕'; font-size: .9rem; }
   TL.pages.quiz = function () {
     const s = TL.quiz.active();
     if (!s) {
-      setTimeout(() => ui.navigate('/tests'), 0);
+      setTimeout(() => ui.replace('/tests'), 0);
       return h('div', { class: 'view' }, ui.empty('Aktif test yok. Testler sayfasına yönlendiriliyorsun…'));
     }
 
@@ -9475,10 +9649,11 @@ button.option.wrong .letter::after { content: '✕'; font-size: .9rem; }
     let finishing = false;
 
     // Süre: yalnızca sayfa görünürken sayılır; her 5 sn ve çıkışta kaydedilir.
-    const timerEl = h('span', { class: 'bold', 'aria-live': 'off' });
+    const timerEl = h('div', { class: 'qt-sure', 'aria-live': 'off' });
     function paintTimer() {
       if (s.limitSec) timerEl.textContent = '⏳ ' + TL.fmtDuration(Math.max(0, s.limitSec - s.elapsedSec)) + ' kaldı';
       else timerEl.textContent = s.timer ? '⏱ ' + TL.fmtDuration(s.elapsedSec) : '';
+      timerEl.classList.toggle('son5', !!s.limitSec && s.limitSec - s.elapsedSec <= 300);
     }
     let tick = 0;
     const iv = setInterval(() => {
@@ -9499,7 +9674,7 @@ button.option.wrong .letter::after { content: '✕'; font-size: .9rem; }
       try {
         const done = await TL.quiz.finish(s); if (TL.ses) TL.ses.cal('bitti');
         ui.toast(s.kind === 'yeni-deneme' ? 'Süre Doldu; Deneme Bitirildi.' : 'Süre doldu; test bitirildi.');
-        ui.navigate((s.kind === 'yeni-deneme' ? '/rapor/' : '/results/') + done.id);
+        ui.replace((s.kind === 'yeni-deneme' ? '/rapor/' : '/results/') + done.id);
       } catch (err) {
         finishing = false;
       }
@@ -9546,7 +9721,12 @@ button.option.wrong .letter::after { content: '✕'; font-size: .9rem; }
     function exitQuiz() {
       // Yarım test tutulmaz: çıkınca test kapanır; kesinleştirilen cevaplar istatistikte kalır.
       finishing = true; clearInterval(iv);
-      TL.quiz.discard().then(() => { ui.back(); });
+      // Geçmişte bir önceki kayıt testin açıldığı sayfadır: oraya dönülür, sayfa güncel verilerle yeniden çizilir.
+      TL.quiz.discard().then(() => {
+        const once = location.hash;
+        try { history.back(); } catch (e) {}
+        setTimeout(() => { if (location.hash === once) ui.back(); }, 300);
+      });
     }
 
     function openGrid() {
@@ -9554,7 +9734,7 @@ button.option.wrong .letter::after { content: '✕'; font-size: .9rem; }
         const c = TL.quiz.counts(s);
         panel.append(
           h('h2', null, 'Sorular'),
-          h('p', { class: 'small muted' }, c.answered + ' cevaplanan · ' + c.empty + ' boş · ' + c.flagged + ' işaretli. Sarı: cevaplandı, kırmızı nokta: işaretli.'),
+          h('p', { class: 'small muted' }, c.answered + ' Cevaplanan · ' + c.empty + ' Boş. Sarı: Cevaplandı.'),
           h(
             'div',
             { class: 'qgrid' },
@@ -9598,7 +9778,7 @@ button.option.wrong .letter::after { content: '✕'; font-size: .9rem; }
                 try {
                   const done = await TL.quiz.finish(s); if (TL.ses) TL.ses.cal('bitti');
                   close();
-                  ui.navigate((s.kind === 'yeni-deneme' ? '/rapor/' : '/results/') + done.id);
+                  ui.replace((s.kind === 'yeni-deneme' ? '/rapor/' : '/results/') + done.id);
                 } catch (err) {
                   finishing = false;
                   e.currentTarget.disabled = false;
@@ -9639,17 +9819,17 @@ button.option.wrong .letter::after { content: '✕'; font-size: .9rem; }
       const flagged = s.flags.includes(q.id);
       const showFeedback = s.instant && locked;
 
+      // İnce üst çubuk: geri · başlık · 1/6 · Bitir.
       const top = h(
         'div',
-        { class: 'quiz-top' },
+        { class: 'quiz-top qt-ince' },
         h(
           'div',
-          { class: 'row between' },
+          { class: 'qt-satir' },
           h('button', { class: 'icon-btn back-btn', 'aria-label': 'Geri', onclick: exitQuiz }, ui.icon('back', { size: 22 })),
-          h('div', { style: { textAlign: 'center', minWidth: 0 } }, h('div', { class: 'bold', style: { overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' } }, s.title), timerEl),
-          h('button', { class: 'btn small primary', onclick: openFinish }, 'Bitir')
-        ),
-        h('div', { class: 'progress', style: { marginTop: '10px' }, role: 'progressbar', 'aria-valuemin': 0, 'aria-valuemax': total, 'aria-valuenow': s.idx + 1 }, h('i', { style: { width: Math.round(((s.idx + 1) / total) * 100) + '%' } }))
+          h('div', { class: 'qt-orta' }, h('div', { class: 'qt-baslik' }, h('span', null, s.title), h('b', null, '· ' + (s.idx + 1) + '/' + total)), timerEl),
+          h('button', { class: 'btn small qt-bitir', onclick: openFinish }, 'Bitir')
+        )
       );
 
       const isRef = TL.questions.isRef(q);
@@ -9691,13 +9871,12 @@ button.option.wrong .letter::after { content: '✕'; font-size: .9rem; }
         h(
           'div',
           { class: 'row between' },
-          h('div', { class: 'row', style: { gap: '8px', flexWrap: 'wrap', alignItems: 'center' } }, h('span', { class: 'bold' }, 'Soru ' + (s.idx + 1) + ' / ' + total), ui.levelPill(q)),
+          h('div', { class: 'row', style: { gap: '8px', flexWrap: 'wrap', alignItems: 'center' } }, ui.levelPill(q)),
           h(
             'div',
             { class: 'row qz-ikonlar', style: { gap: '4px' } },
-            h('button', { class: 'icon-btn' + (TL.hata && TL.hata.has(q.id) ? ' on' : ''), 'aria-label': 'Hatalı soru bildir', title: 'Hatalı soru bildir', onclick: () => TL.hata.formAc(q.id, render) }, ui.icon('alert', { size: 20 })),
-            h('button', { class: 'icon-btn' + (flagged ? ' on' : ''), 'aria-label': 'Soruyu işaretle', 'aria-pressed': flagged ? 'true' : 'false', onclick: () => { TL.quiz.toggleFlag(s, q.id); TL.quiz.save(s); render(); } }, ui.icon('flag', { size: 20, fill: flagged })),
-            h('button', { class: 'icon-btn' + (isFav ? ' on' : ''), 'aria-label': 'Favorilere ekle', 'aria-pressed': isFav ? 'true' : 'false', onclick: () => { TL.questions.toggleFav(q.id); render(); } }, ui.icon('star', { size: 20, fill: isFav }))
+            h('button', { class: 'icon-btn' + (TL.hata && TL.hata.has(q.id) ? ' on' : ''), 'aria-label': 'Hatalı soru bildir', title: 'Hatalı soru bildir', onclick: () => TL.hata.formAc(q.id, render) }, ui.icon('alert', { size: 20 }), h('span', { class: 'ik-yazi' }, 'Bildir')),
+            h('button', { class: 'icon-btn' + (isFav ? ' on' : ''), 'aria-label': 'Favorilere ekle', 'aria-pressed': isFav ? 'true' : 'false', onclick: () => { TL.questions.toggleFav(q.id); render(); } }, ui.icon('star', { size: 20, fill: isFav }), h('span', { class: 'ik-yazi' }, 'Favori'))
           )
         ),
         isRef ? ui.sourceBadges(q) : null,
@@ -9717,7 +9896,7 @@ button.option.wrong .letter::after { content: '✕'; font-size: .9rem; }
           ? h(
               'div',
               { class: 'feedback ok', role: 'status' },
-              h('div', { class: 'bold' }, chosen === q.correctAnswer ? 'Doğru!' : chosen === undefined ? 'Boş bırakıldı. Doğru cevap: ' + LETTERS[q.correctAnswer] : 'Doğru cevap: ' + LETTERS[q.correctAnswer]),
+              h('div', { class: 'fb-ozet' }, chosen === q.correctAnswer ? h('span', { class: 'd' }, 'Doğru! · Cevap ' + LETTERS[q.correctAnswer]) : chosen === undefined ? ['Boş Bırakıldı · Doğru Cevap ', h('span', { class: 'd' }, LETTERS[q.correctAnswer])] : ['Doğru Cevap ', h('span', { class: 'd' }, LETTERS[q.correctAnswer]), ' · Sen ', h('span', { class: 'y' }, LETTERS[chosen]), ' Dedin']),
               h('p', { class: 'small', style: { marginTop: '6px' } }, q.explanation),
               outcomeLine(q),
               isRef ? h('p', { class: 'tiny muted', style: { marginTop: '6px' } }, 'Cevap: ÖSYM resmî cevap anahtarı. Açıklama Tarihin İncisi’ne aittir.') : null
@@ -9729,12 +9908,12 @@ button.option.wrong .letter::after { content: '✕'; font-size: .9rem; }
       const c = TL.quiz.counts(s);
       const foot = h(
         'div',
-        { class: 'quiz-foot' },
-        h('button', { class: 'btn', disabled: s.idx === 0 ? true : null, onclick: () => go(s.idx - 1) }, '‹ Önceki'),
-        h('button', { class: 'btn', 'aria-label': 'Soru listesi', onclick: openGrid }, 'Sorular'),
+        { class: 'quiz-foot qf-yeni' },
+        h('button', { class: 'btn kucuk', disabled: s.idx === 0 ? true : null, onclick: () => go(s.idx - 1) }, '‹ Önceki'),
+        h('button', { class: 'btn kucuk', 'aria-label': 'Soru listesi', onclick: openGrid }, 'Sorular'),
         s.idx === total - 1
-          ? h('button', { class: 'btn primary', onclick: openFinish }, 'Bitir')
-          : h('button', { class: 'btn', onclick: () => go(s.idx + 1) }, 'Sonraki ›')
+          ? h('button', { class: 'btn primary', onclick: openFinish }, s.kind === 'yeni-deneme' ? 'Denemeyi Bitir' : 'Testi Bitir')
+          : h('button', { class: 'btn primary', onclick: () => go(s.idx + 1) }, 'Sonraki ›')
       );
 
       root.append(top, body, foot);
@@ -13164,7 +13343,7 @@ button.option.wrong .letter::after { content: '✕'; font-size: .9rem; }
       ], ['info', 'c-mavi']),
 
       A('Ana Sayfa', 'Kartlar ve Sayılar Ne Gösterir?', [
-        M('Sınav Tarihi Ekle / Gün Kaldı', 'Sağ üstteki etikete dokunup sınav gününü gir. Ana sayfada sınava kaç gün kaldığı görünür; tarihi istediğin zaman değiştirebilirsin.'),
+        M('Sınav Tarihi Ekle / Gün Kaldı', 'Selamlamanın yanındaki etikete dokunup sınav gününü gir. Ana sayfada sınava kaç gün kaldığı görünür; tarihi istediğin zaman değiştirebilirsin.'),
         M('Bugün Çözülen', 'Bugün cevapladığın soru sayısı. Her gün düzenli soru çözüp çözmediğini buradan takip edebilirsin.'),
         M('Toplam Başarı', 'Bugüne kadar cevapladığın bütün soruların yüzde kaçını doğru yaptığın. Halkanın rengi bulunduğun başarı basamağını gösterir (bkz. Başarı Basamakları).'),
         M('İlk Testine Başla / Kaldığın Yerden Devam Et', 'Henüz bitirmediğin sıradaki konu testini tek dokunuşla açar. En son çalıştığın konudan devam eder; altında testin soru sayısı ve kaçını çözdüğün yazar.'),
@@ -13191,11 +13370,10 @@ button.option.wrong .letter::after { content: '✕'; font-size: .9rem; }
       ], ['layers', 'c-mavi']),
 
       A('Soru Çözme Ekranı', 'Düğmeler ve İşaretler', [
-        M('Soru Sayacı ve Düzey', 'Üstte kaçıncı soruda olduğun (ör. Soru 3 / 15) ve sorunun düzeyi yazar: Kolay, Orta, Zor ya da Çok Zor.'),
+        M('Soru Sayacı ve Düzey', 'Üstte başlığın yanında kaçıncı soruda olduğun (ör. 3/15) yazar. Sorunun düzeyi de üstte yazar: Kolay, Orta, Zor ya da Çok Zor.'),
         M('Şık Seçmek ve Cevabı Göster', 'Önce bir şıkka dokun, sonra Cevabı Göster’e bas. Cevabın kilitlenir; doğru şık yeşil, yanlış seçimin kırmızı olur ve sorunun çözümü açılır. Cevabı Göster’e basmadan şıkkını değiştirebilirsin.'),
         M('Önceki / Sonraki', 'Sorular arasında geçiş yapar.'),
-        M('Sorular', 'Testteki bütün soru numaralarını gösterir. Sarı numara cevapladığın, köşesinde kırmızı nokta olan numara işaretlediğin sorudur. Bir numaraya dokunarak o soruya atlarsın.'),
-        M('Bayrak (Soruyu İşaretle)', 'Emin olmadığın ya da sonra dönmek istediğin soruyu işaretler. Puanı etkilemez; yalnızca Sorular listesinde kırmızı noktayla gösterilir ve o test içinde geçerlidir.'),
+        M('Sorular', 'Testteki bütün soru numaralarını gösterir. Sarı numara cevapladığın sorudur. Bir numaraya dokunarak o soruya atlarsın.'),
         M('Yıldız (Favorilere Ekle)', 'Soruyu Favorilerim’e ekler. Favoriler kalıcıdır; ana sayfadan istediğin zaman bu sorulardan test çözebilirsin.'),
         M('Hatalı Soru Bildir', 'Bir soruda hata gördüğünde hata türünü seç (doğru cevap yanlış, birden fazla doğru şık, bilgi hatası, yazım hatası, başka sorunun cevabını veriyor, diğer) ve kısaca açıkla.'),
         M('Bitir', 'Testi bitirip sonuç ekranına geçer. Cevaplamadığın sorular boş sayılır ve Boş Bıraktıklarım’a eklenir.'),
