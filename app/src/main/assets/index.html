@@ -7119,7 +7119,7 @@ html:has(.view.ana-sayfa), html:has(.view.ana-sayfa) body { overflow: hidden; ov
     root.append(
       h('div', { class: 'grid2' },
         tileBtn('Konu Testleri', topicCount() + ' Konu', () => ui.navigate('/topics')),
-        tileBtn('Denemeler', (TL.yeniDenemeler ? TL.yeniDenemeler().length : 1) + ' Deneme · 27 Soru · ' + (TL.deneme ? TL.deneme.limitMin : 27) + ' Dk', () => ui.navigate('/yenideneme'), !(TL.data.yeniDeneme1 || []).length)),
+        tileBtn('Denemeler', (TL.yeniDenemeler ? TL.yeniDenemeler().length : 1) + ' Deneme', () => ui.navigate('/yenideneme'), !(TL.data.yeniDeneme1 || []).length)),
       h('div', { class: 'as-uclu' },
         sayiKutu(wrongN, 'Yanlışlarım', 'y', () => TL.actions.quick('wrong')),
         sayiKutu(bosN, 'Boş Bıraktıklarım', 'b', () => TL.actions.quick('bos')),
