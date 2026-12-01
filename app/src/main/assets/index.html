@@ -1196,6 +1196,29 @@ button.option.wrong .letter::after { content: '✕'; font-size: .9rem; }
 .quiz-body .qtext.qkok, .quiz-body .oncul-kutu, .quiz-body .passage { text-align: justify; -webkit-hyphens: manual; hyphens: manual; text-wrap: wrap; }
 .quiz-body .qtext.qkok .stem-q { text-align: inherit; }
 .quiz-body .qtext.qkok.sola, .quiz-body .oncul-kutu.sola, .quiz-body .passage.sola { text-align: left; }
+/* Ana sayfa: tek ekrana sığar, kaydırılmaz */
+.view.ana-sayfa { height: 100vh; height: 100dvh; min-height: 0; box-sizing: border-box; overflow: hidden; gap: 10px; justify-content: space-between; padding-top: calc(env(safe-area-inset-top, 0px) + 10px); padding-bottom: calc(var(--nav-h) + env(safe-area-inset-bottom, 0px) + 10px); }
+html:has(.view.ana-sayfa), html:has(.view.ana-sayfa) body { overflow: hidden; overscroll-behavior: none; }
+.ana-sayfa > * { flex: none; }
+.ana-sayfa > .grid2 { flex: 1 1 auto; min-height: 96px; max-height: 180px; gap: 10px; }
+.ana-sayfa > .grid2 > * > :last-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+.ana-sayfa > .grid2 > * { min-height: 0 !important; height: 100%; box-sizing: border-box; overflow: hidden; }
+.ana-sayfa .devam-satir { padding-top: 8px; padding-bottom: 8px; }
+.ana-sayfa .devam-satir .devam-yazi > .tiny.muted { display: none; }
+.ana-sayfa.sik1 .devam-satir .devam-yazi > .bold { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ana-sayfa .as-davet { margin-top: -4px; }
+.ana-sayfa.sik1 { gap: 8px; }
+.ana-sayfa.sik1 .as-davet { display: none; }
+.ana-sayfa.sik1 > .grid2 { min-height: 84px; }
+.ana-sayfa.sik1 .as-ozet { padding-top: 8px; padding-bottom: 8px; }
+.ana-sayfa.sik2 { gap: 6px; padding-top: calc(env(safe-area-inset-top, 0px) + 6px); padding-bottom: calc(var(--nav-h) + env(safe-area-inset-bottom, 0px) + 6px); }
+.ana-sayfa.sik2 .topbar { min-height: 36px; }
+.ana-sayfa.sik2 .selam-satir h1 { font-size: 1.2rem; }
+.ana-sayfa.sik2 > .grid2 { min-height: 72px; }
+.ana-sayfa.sik2 > .grid2 > * > :last-child { display: none; }
+.ana-sayfa.sik2 .as-sayi { padding-block: 6px; }
+.ana-sayfa.sik2 .as-satir { padding-top: 6px; padding-bottom: 6px; }
+.ana-sayfa.sik3 > :not(.bottom-nav) { zoom: .88; }
 /* Özel Testler */
 .section-title.bolum-ust { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--border); }
 .section-title.bolum-alt { margin: -4px 0 -8px; align-items: center; }
@@ -7019,7 +7042,18 @@ button.option.wrong .letter::after { content: '✕'; font-size: .9rem; }
     const goalPct = Math.min(100, Math.round((today / goal) * 100));
     const active = TL.quiz.active();
 
-    const root = h('div', { class: 'view' });
+    const root = h('div', { class: 'view ana-sayfa' });
+    // Ana sayfa tek ekrana sığar, kaydırılmaz: yer yetmezse kademeli olarak sıkışır (sik1 → sik2 → sik3).
+    const sigdir = () => {
+      if (!root.isConnected) return;
+      root.classList.remove('sik1', 'sik2', 'sik3');
+      const tasiyor = () => root.scrollHeight > root.clientHeight + 1;
+      ['sik1', 'sik2', 'sik3'].some((c) => { if (!tasiyor()) return true; root.classList.add(c); return false; });
+      try { g.scrollTo(0, 0); } catch (e) {}
+    };
+    setTimeout(sigdir, 0); setTimeout(sigdir, 350);
+    g.addEventListener('resize', sigdir);
+    ui.onLeave(() => g.removeEventListener('resize', sigdir));
 
     root.append(
       h(
@@ -13125,7 +13159,7 @@ button.option.wrong .letter::after { content: '✕'; font-size: .9rem; }
     btn.addEventListener('click', async () => {
       TL.welcomeSeen = true;
       await TL.storage.set('settings', Object.assign(TL.storage.get('settings'), { welcomed: true }));
-      ui.navigate('/home');
+      (ui.replace || ui.navigate)('/home');
     });
     return h('div', { class: 'view no-nav welcome' },
       h('div', { class: 'brand', style: { justifyContent: 'center', marginTop: '10vh' } }, ui.logo(), 'TARİHİN İNCİSİ'),
@@ -13664,8 +13698,8 @@ button.option.wrong .letter::after { content: '✕'; font-size: .9rem; }
     const parts = (location.hash.replace(/^#\/?/, '') || 'home').split('/');
     let name = parts[0];
     if (ROUTES.indexOf(name) < 0) name = 'home';
-    // İlk açılışta karşılama (Tarihin İncisi · giriş sözü · Devam). Geliştirici sürümünde her açılışta bir kez gösterilir.
-    try { if (!TL.storage.get('settings').welcomed || (g.TL_GELISTIRICI === true && !TL.welcomeSeen)) name = 'welcome'; } catch (e) {}
+    // Karşılama (Tarihin İncisi · giriş sözü · Devam): uygulama her açıldığında bir kez gösterilir.
+    try { if (!TL.welcomeSeen) name = 'welcome'; } catch (e) {}
     // Sınav seçilmediyse (ilk açılış) önce sınav seçimi
     try { if (name !== 'welcome' && !TL.exam.activeId()) name = 'exam'; } catch (e) {}
     try {
