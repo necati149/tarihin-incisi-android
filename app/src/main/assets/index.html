@@ -1200,6 +1200,13 @@ button.option.wrong .letter::after { content: '✕'; font-size: .9rem; }
 .view.ana-sayfa { gap: 12px; }
 .ana-sayfa > .grid2 { gap: 10px; }
 .ana-sayfa > .grid2 > * { min-height: 112px !important; }
+.ana-sayfa > .grid2.uc3 { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.ana-sayfa > .grid2.uc3 > * { min-height: 118px !important; padding: 12px 10px; display: flex; flex-direction: column; align-items: flex-start; }
+.ana-sayfa > .grid2.uc3 .bold { font-size: 0.84rem; line-height: 1.2; letter-spacing: -0.01em; }
+@media (min-width: 350px) { .ana-sayfa > .grid2.uc3 .bold { white-space: nowrap; } }
+.ana-sayfa > .grid2.uc3 .tiny { margin-top: auto !important; padding-top: 4px; white-space: nowrap; }
+.ana-sayfa > .grid2.uc3 .home-ico { position: static; margin-bottom: 8px; }
+.as-uclu.iki { grid-template-columns: 1fr 1fr; }
 .ana-sayfa .devam-satir .devam-yazi > .tiny.muted { display: none; }
 .as-ozet.uc { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; align-items: stretch; gap: 0; padding: 12px 6px; }
 .as-ozet.uc .as-hucre { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 6px; text-align: center; min-width: 0; padding: 0 4px; }
@@ -7177,10 +7184,12 @@ button.option.wrong .letter::after { content: '✕'; font-size: .9rem; }
       h('span', { class: 'as-ok', 'aria-hidden': 'true' }, '›')); };
     ICO['Hatalarım'] = ICO['Hatalarım'] || ['alert', 'c-kirmizi'];
     ICO['Kullanım Kılavuzu'] = ['info', 'c-mavi'];
+    ICO['Bilgi Kartları'] = ['layers', 'c-sari'];
     root.append(
-      h('div', { class: 'grid2' },
+      h('div', { class: 'grid2 uc3' },
         tileBtn('Konu Testleri', topicCount() + ' Konu', () => ui.navigate('/topics')),
-        tileBtn('Denemeler', (TL.yeniDenemeler ? TL.yeniDenemeler().length : 1) + ' Deneme', () => ui.navigate('/yenideneme'), !(TL.data.yeniDeneme1 || []).length)),
+        tileBtn('Denemeler', (TL.yeniDenemeler ? TL.yeniDenemeler().length : 1) + ' Deneme', () => ui.navigate('/yenideneme'), !(TL.data.yeniDeneme1 || []).length),
+        tileBtn('Bilgi Kartları', (TL.ekstra && TL.ekstra.kartSayisi ? TL.ekstra.kartSayisi() : 0) + ' Kart', () => ui.navigate('/kartlar'))),
       h('div', { class: 'as-uclu' },
         sayiKutu(wrongN, 'Yanlışlarım', 'y', () => TL.actions.quick('wrong')),
         sayiKutu(bosN, 'Boş Bıraktıklarım', 'b', () => TL.actions.quick('bos')),
@@ -12649,13 +12658,14 @@ button.option.wrong .letter::after { content: '✕'; font-size: .9rem; }
           h('span', { class: 'tiny muted' }, d.ids.length + ' Soru' + (d.cozulen ? ' · ' + d.cozulen + ' Çözüldü' : ''))),
         h('span', { class: 'as-ok', 'aria-hidden': 'true' }, '›'));
     },
+    kartSayisi() { try { return kartlar().length; } catch (e) { return 0; } },
     ucluSatir() {
       const yan = TL.stats.wrongQids().length;
       const rz = rozetler(); const kaz = rz.filter((r) => r.ok).length;
       const hf = hafta();
       const kutu = (n, ad, cls, fn, pasif) => h('button', { class: 'card as-sayi ' + cls, disabled: pasif ? true : null, onclick: fn }, h('span', { class: 'as-sayi-n' }, n), h('span', { class: 'as-sayi-ad' }, ad));
-      return h('div', { class: 'as-uclu' },
-        kutu(String(kartlar().length), 'Bilgi Kartları', 'tk', () => ui.navigate('/kartlar')),
+      // Bilgi Kartları ana sayfada büyük kart oldu; bu sırada Rozetlerim ve Haftalık Karne kalır.
+      return h('div', { class: 'as-uclu iki' },
         kutu(kaz + '/' + rz.length, 'Rozetlerim', 'rz', () => ui.navigate('/rozetler')),
         kutu(hf.bu.p == null ? '—' : '%' + hf.bu.p, 'Haftalık Karne', 'hk', karneAc));
     },
