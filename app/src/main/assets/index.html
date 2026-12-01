@@ -1170,8 +1170,16 @@ button.option.wrong .letter::after { content: '✕'; font-size: .9rem; }
 /* Sınav tarihi: rakamla giriş */
 .st-satir { display: grid; grid-template-columns: 1fr 1fr 1.5fr; gap: 10px; }
 .st-alan { display: flex; flex-direction: column; gap: 4px; font-size: 0.76rem; font-weight: 800; color: var(--muted); }
-.st-kutu { text-align: center; font-size: 1.25rem; font-weight: 800; letter-spacing: .04em; padding-left: 6px; padding-right: 6px; }
-.st-uyari { color: var(--bad); font-weight: 700; margin: 0; min-height: 1.2em; }
+.st-panel { gap: 10px !important; padding-top: 12px !important; padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 14px) !important; }
+.st-panel h2 { font-size: 1rem; margin: 0; }
+.st-satir { gap: 8px; }
+.st-alan { font-size: 0.7rem; gap: 2px; }
+.input.st-kutu { text-align: center; font-size: 1rem; font-weight: 800; letter-spacing: .04em; padding: 0 6px; min-height: 40px; height: 40px; }
+.st-uyari { color: var(--bad); font-weight: 700; margin: 0; font-size: 0.76rem; }
+.st-uyari:empty { display: none; }
+.st-dugmeler { display: grid; grid-template-columns: 1fr 1.6fr; gap: 8px; }
+.st-dugmeler .btn { min-height: 42px; font-size: 0.9rem; }
+.st-kaldir { border: 0; background: none; font: inherit; font-size: 0.8rem; font-weight: 700; color: var(--muted); text-decoration: underline; padding: 4px; align-self: center; cursor: pointer; }
 /* Özel Testler */
 .section-title.bolum-ust { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--border); }
 .section-title.bolum-alt { margin: -4px 0 -8px; align-items: center; }
@@ -12323,18 +12331,18 @@ button.option.wrong .letter::after { content: '✕'; font-size: .9rem; }
           ls.set('tl-sinav-tarihi', v); close(); if (onDone) onDone();
         };
         yil.addEventListener('keydown', (e) => { if (e.key === 'Enter') kaydet(); });
+        panel.classList.add('st-panel');
         panel.append(
           h('h2', null, 'Sınav Tarihini Yaz'),
-          h('p', { class: 'small muted' }, 'Sınav Gününü Rakamla Gir; Ana Sayfada Kaç Gün Kaldığını Göster.'),
           h('div', { class: 'st-satir' },
             h('label', { class: 'st-alan' }, h('span', null, 'Gün'), gun),
             h('label', { class: 'st-alan' }, h('span', null, 'Ay'), ay),
             h('label', { class: 'st-alan st-yil' }, h('span', null, 'Yıl'), yil)),
           uyari,
-          h('div', { class: 'stack' },
-            h('button', { class: 'btn primary block', onclick: kaydet }, 'Kaydet'),
-            sinav.tarih() ? h('button', { class: 'btn block', onclick: () => { ls.del('tl-sinav-tarihi'); close(); if (onDone) onDone(); } }, 'Geri Sayımı Kaldır') : null,
-            h('button', { class: 'btn block', onclick: close }, 'Vazgeç')));
+          h('div', { class: 'st-dugmeler' },
+            h('button', { class: 'btn', onclick: close }, 'Vazgeç'),
+            h('button', { class: 'btn primary', onclick: kaydet }, 'Kaydet')),
+          sinav.tarih() ? h('button', { class: 'st-kaldir', onclick: () => { ls.del('tl-sinav-tarihi'); close(); if (onDone) onDone(); } }, 'Geri Sayımı Kaldır') : null);
       });
     },
   };
