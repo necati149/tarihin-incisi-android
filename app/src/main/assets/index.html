@@ -1167,6 +1167,16 @@ button.option.wrong .letter::after { content: '✕'; font-size: .9rem; }
 .btn.sonraki-test { display: flex; flex-direction: column; align-items: center; gap: 1px; height: auto; min-height: 56px; padding: 8px 14px; line-height: 1.2; }
 .sonraki-test .st-ust { font-size: 0.72rem; font-weight: 700; opacity: .85; }
 .sonraki-test .st-ad { font-weight: 800; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* Özel Testler: açılır filtre grupları */
+.ak-kutu { display: flex; flex-direction: column; border: 1.5px solid var(--border); border-radius: 14px; overflow: hidden; background: var(--surface); }
+.ak + .ak { border-top: 1px solid var(--border); }
+.ak-bas { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 48px; padding: 8px 12px 8px 14px; border: 0; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; }
+.ak-ad { font-weight: 800; font-size: 0.92rem; flex: none; }
+.ak-deger { flex: 1; min-width: 0; text-align: right; font-size: 0.84rem; font-weight: 800; color: var(--gold); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ak-ok { flex: none; font-size: 1.25rem; line-height: 1; color: var(--muted); transition: transform .15s; }
+.ak-bas.acik .ak-ok { transform: rotate(90deg); }
+.ak-govde { padding: 0 12px 12px 14px; }
+.chips.ak-cipler { flex-wrap: wrap; overflow: visible; gap: 7px; margin: 0; padding: 0; }
 /* Sınav tarihi: rakamla giriş, ortalanmış kart */
 .overlay.ortada { align-items: flex-start; padding: calc(env(safe-area-inset-top, 0px) + max(14px, 6vh)) 22px 0; }
 .overlay.ortada .sheet.st-panel { max-width: 330px; border-radius: 24px; padding: 20px 18px 16px !important; gap: 14px; box-shadow: 0 18px 50px rgba(0,0,0,.35); animation: stGir .18s ease-out; }
@@ -7502,18 +7512,28 @@ button.option.wrong .letter::after { content: '✕'; font-size: .9rem; }
     );
 
     // Kendi Testini Kur: çiplerle filtre, altta sabit başlat düğmesi.
-    const results = h('div', { class: 'stack', style: { display: 'none' } });
     const startBtn = h('button', { class: 'btn primary block', onclick: start });
-    const listeBtn = h('button', { class: 'btn block', 'aria-expanded': 'false', onclick: () => { listeAcik = !listeAcik; refresh(); } });
-    let listeAcik = !!preset.text;
 
-    function cipGrup(label, key, options) {
-      const btns = options.map((o) => h('button', { class: 'chip kc', type: 'button', 'aria-pressed': f[key] === o[0] ? 'true' : 'false', onclick: () => {
-        f[key] = o[0];
-        btns.forEach((b, i) => b.setAttribute('aria-pressed', options[i][0] === o[0] ? 'true' : 'false'));
-        refresh();
+    // Açılır filtre: başlığa dokununca seçenekler açılır. "Tümü" yoktur; hiçbiri seçili değilse hepsi sayılır,
+    // seçili çipe yeniden dokunmak seçimi kaldırır (zorunlu gruplarda kaldırılamaz).
+    function akGrup(label, key, options, zorunlu) {
+      const deger = h('span', { class: 'ak-deger' });
+      const govde = h('div', { class: 'ak-govde', style: { display: 'none' } });
+      const boya = () => {
+        const sec = options.find((o) => o[0] === f[key]);
+        deger.textContent = sec ? sec[1] : '';
+        btns.forEach((b, i) => b.setAttribute('aria-pressed', options[i][0] === f[key] ? 'true' : 'false'));
+      };
+      const ac = (acik) => { govde.style.display = acik ? '' : 'none'; bas.setAttribute('aria-expanded', acik ? 'true' : 'false'); bas.classList.toggle('acik', acik); };
+      const btns = options.map((o) => h('button', { class: 'chip kc', type: 'button', onclick: () => {
+        if (f[key] === o[0]) { if (zorunlu) return; f[key] = 'all'; } else { f[key] = o[0]; ac(false); }
+        boya(); refresh();
       } }, o[1]));
-      return h('div', { class: 'kc-grup', role: 'group', 'aria-label': label }, h('div', { class: 'kc-etiket' }, label), h('div', { class: 'chips kc-serit' }, btns));
+      govde.append(h('div', { class: 'chips ak-cipler' }, btns));
+      const bas = h('button', { class: 'ak-bas', type: 'button', 'aria-expanded': 'false', onclick: () => ac(govde.style.display === 'none') },
+        h('span', { class: 'ak-ad' }, label), deger, h('span', { class: 'ak-ok', 'aria-hidden': 'true' }, '›'));
+      boya();
+      return h('div', { class: 'ak', role: 'group', 'aria-label': label }, bas, govde);
     }
     function toggle(label, key) {
       const el = h('input', { type: 'checkbox', id: 't-' + key, checked: f[key] ? true : null, onchange: () => { f[key] = el.checked; refresh(); } });
@@ -7533,35 +7553,6 @@ button.option.wrong .letter::after { content: '✕'; font-size: .9rem; }
       const matches = TL.questions.filter(currentFilter());
       startBtn.textContent = matches.length ? 'Testi Başlat · ' + matches.length + ' Uygun Soru' : 'Uygun Soru Yok · Filtreleri Genişlet';
       startBtn.disabled = matches.length === 0;
-      listeBtn.textContent = listeAcik ? 'Soruları Gizle' : 'Uygun Soruları Gör (' + matches.length + ')';
-      listeBtn.setAttribute('aria-expanded', listeAcik ? 'true' : 'false');
-      listeBtn.style.display = matches.length ? '' : 'none';
-      results.style.display = listeAcik ? '' : 'none';
-      TL.clear(results);
-      if (!listeAcik) return;
-      const st = TL.questions.statusMap();
-      const favs = new Set(TL.storage.get('favorites'));
-      matches.slice(0, 15).forEach((q) => {
-        const star = h('button', { class: 'icon-btn' + (favs.has(q.id) ? ' on' : ''), 'aria-label': 'Favori', 'aria-pressed': favs.has(q.id) ? 'true' : 'false' }, ui.icon('star', { size: 20, fill: favs.has(q.id) }));
-        star.addEventListener('click', (e) => {
-          e.stopPropagation();
-          const added = TL.questions.toggleFav(q.id);
-          ui.toast(added ? 'Favorilere eklendi' : 'Favorilerden çıkarıldı');
-          refresh();
-        });
-        const row = h(
-          'div',
-          { class: 'list-row', role: 'button', tabindex: '0' },
-          h('span', { class: 'dot ' + (st[q.id] || ''), title: st[q.id] === 'correct' ? 'Son denemede doğru' : st[q.id] === 'wrong' ? 'Son denemede yanlış' : 'Çözülmedi' }),
-          h('div', { class: 'grow' }, h('div', { class: 'tiny muted' }, TL.levelInfo(q).name + ' · ' + q.topic), h('div', { class: 't', style: { fontWeight: 500, fontSize: '0.92rem' } }, TL.questions.isRef(q) ? q.source.exam + ' ' + q.source.year + ' · Soru ' + q.source.number + ' (resmî PDF’te oku)' : q.question.length > 110 ? q.question.slice(0, 107) + '…' : q.question)),
-          star
-        );
-        const open = () => TL.actions.startQuiz({ title: q.topic, kind: 'single', qids: [q.id], count: 1, instant: true });
-        row.addEventListener('click', open);
-        row.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
-        results.append(row);
-      });
-      if (matches.length > 15) results.append(h('p', { class: 'tiny muted center' }, '+' + (matches.length - 15) + ' soru daha. Filtreleri daraltabilirsin.'));
     }
 
     // Son kurulan özel testin ayarları cihazda saklanır; tek dokunuşla aynı ayarlarla yeni test kurulur.
@@ -7578,12 +7569,12 @@ button.option.wrong .letter::after { content: '✕'; font-size: .9rem; }
       });
     }
 
-    const DUZEY = [['all', 'Tümü'], ['kolay', 'Kolay'], ['orta', 'Orta'], ['zor', 'Zor'], ['cokzor', 'Çok Zor']];
-    const DURUMLAR = [['all', 'Tümü'], ['new', 'Çözülmemiş'], ['wrong', 'Yanlışlarım'], ['correct', 'Doğrularım']];
+    const DUZEY = [['kolay', 'Kolay'], ['orta', 'Orta'], ['zor', 'Zor'], ['cokzor', 'Çok Zor']];
+    const DURUMLAR = [['new', 'Çözülmemiş'], ['wrong', 'Yanlışlarım'], ['correct', 'Doğrularım']];
     const bhk = (t) => String(t).replace(/(^|[\s-])([a-zçğıöşü])/g, (m, a, b) => a + (b === 'i' ? 'İ' : b === 'ı' ? 'I' : b.toUpperCase())).replace(/(\s)(Ve|İle)(?=\s)/g, (m, a, b) => a + (b === 'Ve' ? 've' : 'ile'));
-    const TURLER = [['all', 'Tümü']].concat(TL.QTYPES.map((t) => [t.id, bhk(t.name)]));
-    const ETIKETLER = [['all', 'Tümü']].concat(['Kronoloji', 'Önce-sonra ilişkisi', 'Neden-sonuç', 'Siyasi tarih', 'Askerî tarih', 'Kültür ve medeniyet', 'Antlaşmalar ve diplomasi', 'Osmanlı tarihi', 'İslamiyet öncesi Türk tarihi', 'Türk-İslam tarihi', 'Türkiye Cumhuriyeti tarihi', 'Çağdaş Türk ve dünya tarihi'].map((x) => [x, bhk(x)]));
-    const SAYILAR = [['5', '5'], ['10', '10'], ['15', '15'], ['20', '20'], ['all', 'Tümü']];
+    const TURLER = TL.QTYPES.map((t) => [t.id, bhk(t.name)]);
+    const ETIKETLER = (['Kronoloji', 'Önce-sonra ilişkisi', 'Neden-sonuç', 'Siyasi tarih', 'Askerî tarih', 'Kültür ve medeniyet', 'Antlaşmalar ve diplomasi', 'Osmanlı tarihi', 'İslamiyet öncesi Türk tarihi', 'Türk-İslam tarihi', 'Türkiye Cumhuriyeti tarihi', 'Çağdaş Türk ve dünya tarihi'].map((x) => [x, bhk(x)]));
+    const SAYILAR = [['5', '5 Soru'], ['10', '10 Soru'], ['15', '15 Soru'], ['20', '20 Soru'], ['40', '40 Soru']];
     const adOf = (liste, v) => { const o = liste.find((x) => x[0] === v); return o ? o[1] : v; };
 
     const son = sonOku();
@@ -7614,16 +7605,15 @@ button.option.wrong .letter::after { content: '✕'; font-size: .9rem; }
           { class: 'card stack' },
           h('h3', null, 'Filtreyle Kur'),
           textEl,
-          cipGrup('Düzey', 'level', DUZEY),
-          cipGrup('Durum', 'status', DURUMLAR),
-          cipGrup('Soru Türü', 'mainType', TURLER),
-          cipGrup('Etiket', 'label', ETIKETLER),
-          cipGrup('Soru Sayısı', 'count', SAYILAR),
+          h('div', { class: 'ak-kutu' },
+            akGrup('Düzey', 'level', DUZEY),
+            akGrup('Durum', 'status', DURUMLAR),
+            akGrup('Soru Türü', 'mainType', TURLER),
+            akGrup('Etiket', 'label', ETIKETLER),
+            akGrup('Soru Sayısı', 'count', SAYILAR, true)),
           toggle('Yalnızca Favoriler', 'fav'),
           toggle('Süre Sayacı', 'timer')
         ),
-        listeBtn,
-        results,
         h('div', { class: 'kur-alt' }, startBtn)
       ),
       ui.bottomNav('tests')
