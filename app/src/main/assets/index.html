@@ -1177,6 +1177,9 @@ button.option.wrong .letter::after { content: '✕'; font-size: .9rem; }
 .ak-bas.acik .ak-ok { transform: rotate(90deg); }
 .ak-govde { padding: 0 12px 12px 14px; }
 .chips.ak-cipler { flex-wrap: wrap; overflow: visible; gap: 7px; margin: 0; padding: 0; }
+.ak-baslat { margin-top: 12px; min-height: 44px; }
+.kur-alt.duz { position: static; padding: 0; background: none; }
+.kur-alt.duz .btn { box-shadow: none; }
 /* Sınav tarihi: rakamla giriş, ortalanmış kart */
 .overlay.ortada { align-items: flex-start; padding: calc(env(safe-area-inset-top, 0px) + max(14px, 6vh)) 22px 0; }
 .overlay.ortada .sheet.st-panel { max-width: 330px; border-radius: 24px; padding: 20px 18px 16px !important; gap: 14px; box-shadow: 0 18px 50px rgba(0,0,0,.35); animation: stGir .18s ease-out; }
@@ -7405,7 +7408,7 @@ button.option.wrong .letter::after { content: '✕'; font-size: .9rem; }
     const preset = ui.preset || {};
     ui.preset = null;
     const f = {
-      text: preset.text || '',
+      text: '', // arama kutusu kaldırıldı; gizli bir metin filtresi kalmasın
       grade: preset.grade || 'all',
       exam: preset.exam || 'all',
       level: 'all',
@@ -7516,6 +7519,7 @@ button.option.wrong .letter::after { content: '✕'; font-size: .9rem; }
 
     // Açılır filtre: başlığa dokununca seçenekler açılır. "Tümü" yoktur; hiçbiri seçili değilse hepsi sayılır,
     // seçili çipe yeniden dokunmak seçimi kaldırır (zorunlu gruplarda kaldırılamaz).
+    const baslatlar = [];
     function akGrup(label, key, options, zorunlu) {
       const deger = h('span', { class: 'ak-deger' });
       const govde = h('div', { class: 'ak-govde', style: { display: 'none' } });
@@ -7526,10 +7530,13 @@ button.option.wrong .letter::after { content: '✕'; font-size: .9rem; }
       };
       const ac = (acik) => { govde.style.display = acik ? '' : 'none'; bas.setAttribute('aria-expanded', acik ? 'true' : 'false'); bas.classList.toggle('acik', acik); };
       const btns = options.map((o) => h('button', { class: 'chip kc', type: 'button', onclick: () => {
-        if (f[key] === o[0]) { if (zorunlu) return; f[key] = 'all'; } else { f[key] = o[0]; ac(false); }
+        if (f[key] === o[0]) { if (zorunlu) return; f[key] = 'all'; } else f[key] = o[0];
         boya(); refresh();
       } }, o[1]));
-      govde.append(h('div', { class: 'chips ak-cipler' }, btns));
+      // Seçim yapılınca grubun içinde "Testi Başlat" çıkar (bütün seçili filtrelerle başlatır).
+      const baslat = h('button', { class: 'btn primary block ak-baslat', type: 'button', onclick: start });
+      baslatlar.push({ btn: baslat, key });
+      govde.append(h('div', { class: 'chips ak-cipler' }, btns), baslat);
       const bas = h('button', { class: 'ak-bas', type: 'button', 'aria-expanded': 'false', onclick: () => ac(govde.style.display === 'none') },
         h('span', { class: 'ak-ad' }, label), deger, h('span', { class: 'ak-ok', 'aria-hidden': 'true' }, '›'));
       boya();
@@ -7539,12 +7546,6 @@ button.option.wrong .letter::after { content: '✕'; font-size: .9rem; }
       const el = h('input', { type: 'checkbox', id: 't-' + key, checked: f[key] ? true : null, onchange: () => { f[key] = el.checked; refresh(); } });
       return h('label', { class: 'switch-row', for: 't-' + key }, h('span', null, label), el);
     }
-    const textEl = h('input', {
-      class: 'input', type: 'search', placeholder: 'Soru, Konu veya Etiket Ara', 'aria-label': 'Soru ara', value: f.text,
-      autocomplete: 'off', autocapitalize: 'none', spellcheck: 'false',
-    });
-    textEl.addEventListener('input', () => { f.text = textEl.value; refresh(); });
-
     function currentFilter() {
       return { text: f.text, grade: f.grade, exam: f.exam, level: f.level, mainType: f.mainType, label: f.label, status: f.status, fav: f.fav, refs: f.refs ? true : undefined };
     }
@@ -7553,11 +7554,15 @@ button.option.wrong .letter::after { content: '✕'; font-size: .9rem; }
       const matches = TL.questions.filter(currentFilter());
       startBtn.textContent = matches.length ? 'Testi Başlat · ' + matches.length + ' Uygun Soru' : 'Uygun Soru Yok · Filtreleri Genişlet';
       startBtn.disabled = matches.length === 0;
+      baslatlar.forEach((x) => {
+        x.btn.style.display = f[x.key] !== 'all' ? '' : 'none';
+        x.btn.textContent = startBtn.textContent; x.btn.disabled = startBtn.disabled;
+      });
     }
 
     // Son kurulan özel testin ayarları cihazda saklanır; tek dokunuşla aynı ayarlarla yeni test kurulur.
     const SON_KEY = 'ti_son_ozel';
-    const SON_ALAN = ['text', 'level', 'mainType', 'label', 'status', 'fav', 'count', 'timer'];
+    const SON_ALAN = ['level', 'mainType', 'label', 'status', 'fav', 'count'];
     const sonOku = () => { try { return JSON.parse(localStorage.getItem(SON_KEY) || 'null'); } catch (e) { return null; } };
     function start() {
       const qs = TL.questions.filter(currentFilter());
@@ -7578,17 +7583,16 @@ button.option.wrong .letter::after { content: '✕'; font-size: .9rem; }
     const adOf = (liste, v) => { const o = liste.find((x) => x[0] === v); return o ? o[1] : v; };
 
     const son = sonOku();
+    if (son && !SAYILAR.some((x) => x[0] === son.count)) son.count = '40'; // eski kayıtlardaki "Tümü" artık yok
     let sonBtn = null;
     if (son) {
       const parca = [];
-      if (son.text) parca.push('“' + son.text + '”');
       if (son.level && son.level !== 'all') parca.push(adOf(DUZEY, son.level));
       if (son.status && son.status !== 'all') parca.push(adOf(DURUMLAR, son.status));
       if (son.mainType && son.mainType !== 'all') parca.push(adOf(TURLER, son.mainType));
       if (son.label && son.label !== 'all') parca.push(adOf(ETIKETLER, son.label));
       if (son.fav) parca.push('Favoriler');
       parca.push(son.count === 'all' ? 'Tüm Sorular' : son.count + ' Soru');
-      if (son.timer) parca.push('Süreli');
       sonBtn = h('button', { class: 'list-row son-ayar', onclick: () => { SON_ALAN.forEach((k) => { if (son[k] !== undefined) f[k] = son[k]; }); start(); } },
         h('span', { class: 'ot-ikon', 'aria-hidden': 'true' }, '↻'),
         h('div', { class: 'grow' }, h('div', { class: 't' }, 'Son Ayarlarınla Tekrar Kur'), h('div', { class: 'tiny muted' }, parca.join(' · '))),
@@ -7599,22 +7603,16 @@ button.option.wrong .letter::after { content: '✕'; font-size: .9rem; }
       h('div', { class: 'section-title bolum-ust' }, h('h2', null, 'Kendi Testini Kur')),
       sonBtn,
       tcard,
+      h('div', { class: 'section-title bolum-ust' }, h('h2', null, 'Filtreyle Kur')),
       h('div', { class: 'stack kur-sar' },
-        h(
-          'section',
-          { class: 'card stack' },
-          h('h3', null, 'Filtreyle Kur'),
-          textEl,
-          h('div', { class: 'ak-kutu' },
-            akGrup('Düzey', 'level', DUZEY),
-            akGrup('Durum', 'status', DURUMLAR),
-            akGrup('Soru Türü', 'mainType', TURLER),
-            akGrup('Etiket', 'label', ETIKETLER),
-            akGrup('Soru Sayısı', 'count', SAYILAR, true)),
-          toggle('Yalnızca Favoriler', 'fav'),
-          toggle('Süre Sayacı', 'timer')
-        ),
-        h('div', { class: 'kur-alt' }, startBtn)
+        h('div', { class: 'ak-kutu' },
+          akGrup('Düzey', 'level', DUZEY),
+          akGrup('Durum', 'status', DURUMLAR),
+          akGrup('Soru Türü', 'mainType', TURLER),
+          akGrup('Etiket', 'label', ETIKETLER),
+          akGrup('Soru Sayısı', 'count', SAYILAR, true)),
+        h('section', { class: 'card', style: { padding: '4px 14px' } }, toggle('Yalnızca Favoriler', 'fav')),
+        h('div', { class: 'kur-alt duz' }, startBtn)
       ),
       ui.bottomNav('tests')
     );
