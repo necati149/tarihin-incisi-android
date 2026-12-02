@@ -10081,8 +10081,7 @@ button.option.wrong .letter::after { content: '✕'; font-size: .9rem; }
           )
         ),
         isRef ? ui.sourceBadges(q) : null,
-        isRef ? ui.refPanel(q) : q.passage ? h('div', { class: 'qz-parca' }, lessonLabel(q), h('blockquote', { class: 'passage' }, ui.passageBody(q.passage)),
-          (q.tags || []).indexOf('yoruma-dayali') >= 0 && !(TL.data.passageFix && TL.data.passageFix[q.id]) ? h('span', { class: 'qz-kurgu' }, ui.infoButton('Parça Hakkında', [['Kurgusal Parça', 'Bu parça Tarihin İncisi’ne aittir (kurgusal); gerçek bir kaynaktan alıntı değildir.']])) : null) : null,
+        isRef ? ui.refPanel(q) : q.passage ? h('div', { class: 'qz-parca' }, lessonLabel(q), h('blockquote', { class: 'passage' }, ui.passageBody(q.passage))) : null,
         isRef ? null : onculKutu(q.question),
         isRef ? null : h('p', { class: 'qtext qkok' }, ui.stem(kokMetni(q.question))),
         options,
