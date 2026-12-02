@@ -1218,6 +1218,12 @@ button.option.wrong .letter::after { content: '✕'; font-size: .9rem; }
 .as-ozet.uc .as-lbl { font-size: 0.7rem; }
 .as-ozet.uc .home-ico { width: 42px; height: 42px; border-radius: 50%; position: static; }
 .as-ozet.uc .home-ico.sonuk { filter: grayscale(1); opacity: .55; }
+.hedef-oneri { display: flex; flex-direction: column; gap: 10px; padding: 12px 14px; border-color: var(--gold); background: var(--gold-soft); }
+.ho-yazi { display: flex; flex-direction: column; gap: 3px; }
+.ho-yazi b { font-size: 0.95rem; }
+.ho-yazi span { font-size: 0.78rem; color: var(--muted); font-weight: 600; line-height: 1.35; }
+.ho-dugme { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.ho-dugme .btn { min-height: 40px; }
 .bs-kart { display: flex; flex-direction: column; padding: 10px 12px 4px; gap: 0; }
 .bs-baslik { font-size: 0.7rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--gold); margin-bottom: 2px; }
 .bs-satir { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 50px; padding: 7px 0; border: 0; border-top: 1px solid var(--border); background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; }
@@ -7054,6 +7060,41 @@ button.option.wrong .letter::after { content: '✕'; font-size: .9rem; }
     return TL.konu ? TL.konu.nodes.root[2].length : 0;
   }
 
+  // Günlük hedef önerisi: son 5 tam güne bakar. Hepsinde hedef rahat geçildiyse (en az %30 fazlası) artırmayı,
+  // hiçbirinde tutmadıysa (ve en az 3 gün çalışıldıysa) azaltmayı önerir. Karar öğrencinindir; yanıttan ya da elle değişiklikten sonra 7 gün sormaz.
+  TL.hedefOneri = function (now) {
+    try {
+      now = now == null ? Date.now() : now;
+      const GUN = 86400000, ADIM = [10, 20, 30, 40, 60, 100];
+      const ay = TL.storage.get('settings');
+      if (ay.hedefOneriAt && now - ay.hedefOneriAt < 7 * GUN) return null;
+      const att = TL.stats.attempts();
+      if (!att.length) return null;
+      const ilk = att.reduce((m, a) => Math.min(m, a.at), now);
+      if (now - ilk < 5 * GUN) return null; // en az 5 günlük geçmiş
+      const gunluk = TL.stats.solvedByDay();
+      const son5 = [1, 2, 3, 4, 5].map((i) => gunluk[TL.dayKey(now - i * GUN)] || 0);
+      const ort = Math.round(son5.reduce((x, y) => x + y, 0) / 5);
+      const hedef = TL.exam.goal();
+      if (son5.every((n) => n >= hedef * 1.3)) {
+        const yeni = ADIM.filter((n) => n > hedef && n <= ort).pop();
+        return yeni ? { yon: 'art', yeni, ort, hedef } : null;
+      }
+      // Azaltma: 5 günün en az 3'ünde çalışılmış olmalı (uygulamayı hiç açmamak "hedef tutmadı" sayılmaz) ve bugün hedef tutmamış olmalı.
+      if (son5.every((n) => n < hedef) && son5.filter((n) => n > 0).length >= 3 && (gunluk[TL.dayKey(now)] || 0) < hedef) {
+        let sinavYakin = false;
+        try { const t = localStorage.getItem('tl-sinav-tarihi'); if (t) { const k = (new Date(t + 'T00:00:00').getTime() - now) / GUN; sinavYakin = k >= 0 && k <= 30; } } catch (e) {}
+        if (sinavYakin) return null;
+        const yeni = ADIM.filter((n) => n < hedef).pop();
+        return yeni ? { yon: 'azalt', yeni, ort, hedef } : null;
+      }
+      return null;
+    } catch (e) { return null; }
+  };
+  TL.hedefOneriKapat = async function (now) {
+    const ay = TL.storage.get('settings'); ay.hedefOneriAt = now == null ? Date.now() : now; await TL.storage.set('settings', ay);
+  };
+
   TL.pages.home = function () {
     const S = TL.storage;
     const settings = S.get('settings');
@@ -7106,7 +7147,7 @@ button.option.wrong .letter::after { content: '✕'; font-size: .9rem; }
             h('span', { class: 'st-ikon', 'aria-hidden': 'true' }, ui.icon('target', { size: 22 })),
             h('div', null, h('h2', null, 'Günlük Hedefin'), h('p', { class: 'st-alt' }, 'Günde Kaç Soru Çözmek İstiyorsun?'))),
           h('div', { class: 'hd-secenek' }, [10, 20, 30, 40, 60, 100].map((n) =>
-            h('button', { class: 'chip', 'aria-pressed': n === goal ? 'true' : 'false', onclick: async () => { await TL.exam.setGoal(n); close(); yenile(); } }, n + ' Soru'))),
+            h('button', { class: 'chip', 'aria-pressed': n === goal ? 'true' : 'false', onclick: async () => { await TL.exam.setGoal(n); await TL.hedefOneriKapat(); close(); yenile(); } }, n + ' Soru'))),
           h('button', { class: 'btn', onclick: close }, 'Vazgeç'));
       });
     }
@@ -7123,6 +7164,20 @@ button.option.wrong .letter::after { content: '✕'; font-size: .9rem; }
       h('div', { class: 'as-hucre' },
         tp == null ? h('span', { class: 'home-ico c-yesil', 'aria-hidden': 'true' }, ui.icon('target', { size: 22 })) : halka(tp, tRenk, '%' + tp),
         h('div', null, h('div', { class: 'as-num' }, tp == null ? '—' : tot.solved + ' Soru'), h('div', { class: 'as-lbl' }, 'Toplam Başarı')))));
+
+    // Hedef önerisi (varsa): tek satırlık kart, Evet / Şimdi Değil.
+    (function () {
+      const o = TL.hedefOneri();
+      if (!o) return;
+      const art = o.yon === 'art';
+      root.append(h('section', { class: 'card hedef-oneri', role: 'region', 'aria-label': 'Günlük hedef önerisi' },
+        h('div', { class: 'ho-yazi' },
+          h('b', null, 'Hedefini ' + o.yeni + ' Soru Yapalım mı?'),
+          h('span', null, art ? 'Son 5 Gündür Hedefini Rahat Geçiyorsun (Günde Ortalama ' + o.ort + ' Soru).' : 'Son 5 Gündür ' + o.hedef + ' Soruluk Hedef Tutmadı (Günde Ortalama ' + o.ort + ' Soru). Ulaşabileceğin Bir Hedef Serini Korur.')),
+        h('div', { class: 'ho-dugme' },
+          h('button', { class: 'btn small', onclick: async () => { await TL.hedefOneriKapat(); yenile(); } }, 'Şimdi Değil'),
+          h('button', { class: 'btn small primary', onclick: async () => { await TL.exam.setGoal(o.yeni); await TL.hedefOneriKapat(); yenile(); ui.toast('Günlük Hedefin ' + o.yeni + ' Soru Oldu'); } }, 'Evet'))));
+    })();
 
     // Bugün Senin İçin: en zayıf konu · tekrar zamanı gelenler · son deneme. Veri yoksa davet satırı.
     (function () {
