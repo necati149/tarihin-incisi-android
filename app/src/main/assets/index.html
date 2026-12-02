@@ -1167,42 +1167,6 @@ button.option.wrong .letter::after { content: '✕'; font-size: .9rem; }
 .btn.sonraki-test { display: flex; flex-direction: column; align-items: center; gap: 1px; height: auto; min-height: 56px; padding: 8px 14px; line-height: 1.2; }
 .sonraki-test .st-ust { font-size: 0.72rem; font-weight: 700; opacity: .85; }
 .sonraki-test .st-ad { font-weight: 800; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-/* Özel Testler: filtre alanı */
-.f-bas { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-.f-temizle { border: 0; background: none; font: inherit; font-size: 0.8rem; font-weight: 800; color: var(--gold); padding: 6px 2px; cursor: pointer; }
-.bg { display: grid; gap: 6px; }
-.bg.bes { grid-template-columns: repeat(5, minmax(0, 1fr)); }
-.bg.iki { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.bg-dugme { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; min-height: 48px; padding: 6px 2px; border: 1.5px solid var(--border); border-radius: 12px; background: var(--surface); color: var(--ink); font: inherit; cursor: pointer; min-width: 0; transition: background .12s, border-color .12s; }
-.bg.iki .bg-dugme { flex-direction: row; justify-content: space-between; padding: 6px 12px; min-height: 44px; }
-.bg-ad { display: inline-flex; align-items: center; gap: 5px; font-size: 0.78rem; font-weight: 800; white-space: nowrap; }
-.bg.bes .bg-ad { font-size: 0.68rem; gap: 3px; letter-spacing: -0.01em; }
-.bg.bes .bg-nokta { width: 6px; height: 6px; }
-@media (max-width: 340px) { .bg.iki .bg-dugme { padding: 6px 8px; } .bg.iki .bg-ad { font-size: 0.72rem; gap: 4px; } .bg.bes { gap: 4px; } .bg.bes .bg-ad { font-size: 0.64rem; gap: 2px; letter-spacing: -0.02em; } .bg.bes .bg-nokta { width: 5px; height: 5px; } }
-.bg-nokta { width: 7px; height: 7px; border-radius: 50%; flex: none; }
-.bg-n { font-size: 0.7rem; font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; }
-.bg-dugme[aria-pressed="true"] { background: var(--gold); border-color: var(--gold); color: var(--surface); }
-.bg-dugme[aria-pressed="true"] .bg-n { color: inherit; opacity: .85; }
-.bg-dugme[aria-pressed="true"] .bg-nokta { box-shadow: 0 0 0 1.5px var(--surface); }
-.bg-dugme.bos { opacity: .4; }
-.fs-kutu { display: flex; flex-direction: column; border: 1.5px solid var(--border); border-radius: 14px; overflow: hidden; background: var(--surface); }
-.fs-satir { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 52px; padding: 8px 10px 8px 12px; border: 0; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; }
-.fs-satir + .fs-satir { border-top: 1px solid var(--border); }
-.fs-satir .home-ico { position: static; width: 32px; height: 32px; border-radius: 10px; flex: none; margin: 0; }
-.fs-satir .home-ico svg { width: 17px; height: 17px; }
-.fs-etiket { font-weight: 800; font-size: 0.9rem; flex: none; }
-.fs-deger { flex: 1; min-width: 0; text-align: right; font-size: 0.84rem; font-weight: 700; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.fs-deger.secili { color: var(--gold); }
-.fs-panel h2 { font-size: 1.05rem; margin: 0; }
-.fs-liste { display: flex; flex-direction: column; max-height: 62vh; overflow-y: auto; margin: 0 -6px; }
-.fs-secenek { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 48px; padding: 8px 6px; border: 0; border-bottom: 1px solid var(--border); background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; }
-.fs-secenek:last-child { border-bottom: 0; }
-.fs-yuvarlak { flex: none; width: 20px; height: 20px; border-radius: 50%; border: 2px solid var(--border); box-sizing: border-box; }
-.fs-secenek.secili .fs-yuvarlak { border-color: var(--gold); background: radial-gradient(circle, var(--gold) 0 45%, transparent 50%); }
-.fs-ad { flex: 1; min-width: 0; font-weight: 700; font-size: 0.92rem; }
-.fs-secenek.secili .fs-ad { color: var(--gold); }
-.fs-n { flex: none; font-size: 0.8rem; font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; }
-.fs-secenek.bos { opacity: .4; }
 /* Sınav tarihi: rakamla giriş, ortalanmış kart */
 .overlay.ortada { align-items: flex-start; padding: calc(env(safe-area-inset-top, 0px) + max(14px, 6vh)) 22px 0; }
 .overlay.ortada .sheet.st-panel { max-width: 330px; border-radius: 24px; padding: 20px 18px 16px !important; gap: 14px; box-shadow: 0 18px 50px rgba(0,0,0,.35); animation: stGir .18s ease-out; }
@@ -7551,49 +7515,6 @@ button.option.wrong .letter::after { content: '✕'; font-size: .9rem; }
       } }, o[1]));
       return h('div', { class: 'kc-grup', role: 'group', 'aria-label': label }, h('div', { class: 'kc-etiket' }, label), h('div', { class: 'chips kc-serit' }, btns));
     }
-    // Filtre alanı: her seçenekte o seçilirse kaç soru kalacağı yazar; 0 kalan seçenek soluktur.
-    const guncelleyiciler = [];
-    const sayi = (key, val) => { const o = currentFilter(); o[key] = val; return TL.questions.filter(o).length; };
-    // Az seçenekli filtre: hepsi görünür, bölmeli düğmeler (ad + soru sayısı).
-    function bolmeGrup(label, key, options, cls, noktalar) {
-      const btns = options.map((o, i) => {
-        const n = h('span', { class: 'bg-n' });
-        const b = h('button', { class: 'bg-dugme', type: 'button', onclick: () => { f[key] = o[0]; refresh(); } },
-          h('span', { class: 'bg-ad' }, noktalar && noktalar[i] ? h('i', { class: 'bg-nokta', style: { background: noktalar[i] } }) : null, o[1]), n);
-        b._n = n; return b;
-      });
-      guncelleyiciler.push(() => btns.forEach((b, i) => {
-        const k = sayi(key, options[i][0]); const secili = f[key] === options[i][0];
-        b._n.textContent = String(k);
-        b.setAttribute('aria-pressed', secili ? 'true' : 'false');
-        b.classList.toggle('bos', k === 0 && !secili);
-        b.disabled = k === 0 && !secili;
-        b.setAttribute('aria-label', options[i][1] + ', ' + k + ' soru');
-      }));
-      return h('div', { class: 'kc-grup', role: 'group', 'aria-label': label }, h('div', { class: 'kc-etiket' }, label), h('div', { class: 'bg ' + cls }, btns));
-    }
-    // Çok seçenekli filtre: tek satır (ad · seçili değer ›); dokununca sayılarıyla birlikte liste açılır.
-    function secSatir(label, key, options, ikon, renk) {
-      const deger = h('span', { class: 'fs-deger' });
-      const satir = h('button', { class: 'fs-satir', type: 'button', onclick: () => {
-        ui.sheet((panel, close) => {
-          panel.classList.add('fs-panel');
-          panel.append(h('h2', null, label),
-            h('div', { class: 'fs-liste', role: 'radiogroup', 'aria-label': label }, options.map((o) => {
-              const k = sayi(key, o[0]); const secili = f[key] === o[0];
-              return h('button', { class: 'fs-secenek' + (secili ? ' secili' : '') + (k === 0 && !secili ? ' bos' : ''), role: 'radio', 'aria-checked': secili ? 'true' : 'false', disabled: k === 0 && !secili ? true : null,
-                onclick: () => { f[key] = o[0]; close(); refresh(); } },
-                h('span', { class: 'fs-yuvarlak', 'aria-hidden': 'true' }), h('span', { class: 'fs-ad' }, o[1]), h('span', { class: 'fs-n' }, String(k)));
-            })));
-        });
-      } },
-        h('span', { class: 'home-ico ' + renk, 'aria-hidden': 'true' }, ui.icon(ikon, { size: 18 })),
-        h('span', { class: 'fs-etiket' }, label), deger, h('span', { class: 'as-ok', 'aria-hidden': 'true' }, '›'));
-      guncelleyiciler.push(() => { const secili = f[key] !== 'all'; deger.textContent = adOf(options, f[key]); deger.classList.toggle('secili', secili); });
-      return satir;
-    }
-    const temizleBtn = h('button', { class: 'f-temizle', type: 'button', onclick: () => { f.level = 'all'; f.status = 'all'; f.mainType = 'all'; f.label = 'all'; f.fav = false; f.text = ''; textEl.value = ''; const fv = document.getElementById('t-fav'); if (fv) fv.checked = false; refresh(); } }, 'Temizle');
-    const aktifSay = () => ['level', 'status', 'mainType', 'label'].filter((k) => f[k] !== 'all').length + (f.fav ? 1 : 0) + (f.text.trim() ? 1 : 0);
     function toggle(label, key) {
       const el = h('input', { type: 'checkbox', id: 't-' + key, checked: f[key] ? true : null, onchange: () => { f[key] = el.checked; refresh(); } });
       return h('label', { class: 'switch-row', for: 't-' + key }, h('span', null, label), el);
@@ -7610,8 +7531,6 @@ button.option.wrong .letter::after { content: '✕'; font-size: .9rem; }
 
     function refresh() {
       const matches = TL.questions.filter(currentFilter());
-      guncelleyiciler.forEach((fn) => fn());
-      const an = aktifSay(); temizleBtn.style.visibility = an ? 'visible' : 'hidden'; temizleBtn.textContent = an ? 'Temizle (' + an + ')' : 'Temizle';
       startBtn.textContent = matches.length ? 'Testi Başlat · ' + matches.length + ' Uygun Soru' : 'Uygun Soru Yok · Filtreleri Genişlet';
       startBtn.disabled = matches.length === 0;
       listeBtn.textContent = listeAcik ? 'Soruları Gizle' : 'Uygun Soruları Gör (' + matches.length + ')';
@@ -7693,13 +7612,12 @@ button.option.wrong .letter::after { content: '✕'; font-size: .9rem; }
         h(
           'section',
           { class: 'card stack' },
-          h('div', { class: 'f-bas' }, h('h3', null, 'Filtreyle Kur'), temizleBtn),
+          h('h3', null, 'Filtreyle Kur'),
           textEl,
-          bolmeGrup('Düzey', 'level', DUZEY, 'bes', [null, 'var(--ok)', '#c9a227', '#d4572a', 'var(--bad)']),
-          bolmeGrup('Durum', 'status', DURUMLAR, 'iki', [null, 'var(--muted)', 'var(--bad)', 'var(--ok)']),
-          h('div', { class: 'fs-kutu' },
-            secSatir('Soru Türü', 'mainType', TURLER, 'sliders', 'c-turkuaz'),
-            secSatir('Etiket', 'label', ETIKETLER, 'layers', 'c-mor')),
+          cipGrup('Düzey', 'level', DUZEY),
+          cipGrup('Durum', 'status', DURUMLAR),
+          cipGrup('Soru Türü', 'mainType', TURLER),
+          cipGrup('Etiket', 'label', ETIKETLER),
           cipGrup('Soru Sayısı', 'count', SAYILAR),
           toggle('Yalnızca Favoriler', 'fav'),
           toggle('Süre Sayacı', 'timer')
