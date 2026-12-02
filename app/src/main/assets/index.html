@@ -1210,7 +1210,9 @@ button.option.wrong .letter::after { content: '✕'; font-size: .9rem; }
 .quiz-body .qtext.qkok .stem-q { text-align: inherit; }
 .quiz-body .qtext.qkok.sola, .quiz-body .oncul-kutu.sola, .quiz-body .passage.sola { text-align: left; }
 /* Ana sayfa (kaydırılabilir) */
-.view.ana-sayfa { gap: 12px; }
+.view.ana-sayfa { gap: 12px; min-height: 100vh; min-height: 100dvh; box-sizing: border-box; justify-content: space-between; }
+.ana-sayfa > * { flex: none; }
+/* Kısa içerikte boşluk altta toplanmasın: satırlar arasına eşit dağılır. */
 .ana-sayfa > .grid2 { gap: 10px; }
 .ana-sayfa > .grid2 > * { min-height: 112px !important; }
 .ana-sayfa > .grid2.uc3 { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
@@ -4384,7 +4386,8 @@ button.option.wrong .letter::after { content: '✕'; font-size: .9rem; }
     geceMi,
     preview(t) { previewing = t; paint(t); },
     cancelPreview() { previewing = null; paint(current()); },
-    select(id) { const s = load(); if (!byId(id)) return false; s.themeId = id; previewing = null; save(); paint(current()); return true; },
+    // Elle tema seçmek "Karanlık Moda Uy"u kapatır; yoksa telefon karanlıkken seçilen tema görünmez.
+    select(id) { const s = load(); if (!byId(id)) return false; s.themeId = id; s.oto = false; previewing = null; save(); paint(current()); return true; },
     saveCustom(t) {
       const s = load();
       const fixed = { id: t.id || 'ozel-' + Date.now().toString(36), name: String(t.name || 'Kişisel tema').trim().slice(0, 40) || 'Kişisel tema' };
@@ -9573,7 +9576,8 @@ button.option.wrong .letter::after { content: '✕'; font-size: .9rem; }
     }
 
     const st = T.state();
-    const activeId = st.themeId;
+    // Ekranda görünen tema seçili sayılır (Karanlık Moda Uy açıkken telefon karanlıksa Gece Modu); kayıtlı tema da seçilebilir kalır.
+    const activeId = ((T.current && T.current()) || {}).id || st.themeId;
 
     /* --- Hazır temalar --- */
     // Her temanın altında yazı tipi seçimi (ilk başta Sistem (Varsayılan)); seçim o temaya kaydedilir.
