@@ -1213,12 +1213,15 @@ button.option.wrong .letter::after { content: '✕'; font-size: .9rem; }
 .view.ana-sayfa { gap: 12px; }
 .gi-kart { padding: 14px 14px 12px; display: flex; flex-direction: column; gap: 10px; }
 .gi-bas { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
-.gi-bas b { font-size: .98rem; } .gi-bas span { font-size: .74rem; font-weight: 700; color: var(--muted); }
-.gi-ilerle { height: 10px; border-radius: 99px; background: var(--surface2); overflow: hidden; }
-.gi-ilerle i { display: block; height: 100%; border-radius: 99px; background: var(--gold); background: linear-gradient(90deg, var(--gold), color-mix(in srgb, var(--gold) 60%, #fff)); }
+.gi-bas b { font-size: .98rem; } .gi-bas span { white-space: nowrap; font-size: .74rem; font-weight: 700; color: var(--muted); }
+.gi-dilim { display: flex; gap: 3px; height: 12px; }
+.gi-dilim span { flex: 1; border-radius: 3px; background: var(--surface2); overflow: hidden; }
+.gi-dilim span:first-child { border-radius: 99px 3px 3px 99px; } .gi-dilim span:last-child { border-radius: 3px 99px 99px 3px; }
+.gi-dilim i { display: block; height: 100%; background: var(--gold); opacity: .55; }
+.gi-dilim span.tam i { opacity: 1; }
 .gi-uc { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
 .gi-uc div { background: var(--surface2); border-radius: 12px; padding: 8px 6px; text-align: center; }
-.gi-uc b { display: block; font-size: 1.05rem; } .gi-uc span { font-size: .66rem; font-weight: 700; color: var(--muted); }
+.gi-uc b { display: block; font-size: 1.05rem; } .gi-uc span { display: block; font-size: .66rem; font-weight: 700; line-height: 1.2; color: var(--muted); }
 .ana-sayfa > .grid2 { gap: 10px; }
 .ana-sayfa > .grid2 > * { min-height: 112px !important; }
 .ana-sayfa > .grid2.uc3 { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
@@ -7277,17 +7280,18 @@ button.option.wrong .letter::after { content: '✕'; font-size: .9rem; }
         const st = TL.questions.statusMap() || {}; const P = TL.questions.pool() || [];
         const coz = P.filter(q => st[q.id]).length; const oran = P.length ? coz / P.length * 100 : 0;
         const konular = (TL.konu && TL.konu.nodes && TL.konu.nodes.root && TL.konu.nodes.root[2]) || [];
-        let bas = 0, bit = 0;
-        konular.forEach(id => { const ids = TL.konuQids(id) || []; const c = ids.filter(q => st[q]).length; if (c) bas++; if (ids.length && c >= ids.length) bit++; });
+        let bas = 0, bit = 0; const oranlar = [];
+        konular.forEach(id => { const ids = TL.konuQids(id) || []; const c = ids.filter(q => st[q]).length; if (c) bas++; if (ids.length && c >= ids.length) bit++; oranlar.push(ids.length ? c / ids.length : 0); });
         const denemeler = TL.yeniDenemeler ? TL.yeniDenemeler() : [];
-        const adlar = new Set(denemeler.map(d => d.title || d.ad || d.name).filter(Boolean));
+        const adlar = new Set(denemeler.map(d => d.title).filter(Boolean));
         const bitenD = new Set(TL.stats.sessions().filter(s => s.kind === 'yeni-deneme' && s.finishedAt && (!adlar.size || adlar.has(s.title))).map(s => s.title)).size;
         return h('section', { class: 'card gi-kart' },
-          h('div', { class: 'gi-bas' }, h('b', null, 'Genel İlerlemen'), h('span', null, coz + ' / ' + P.length + ' Soru · %' + Math.round(oran))),
-          h('div', { class: 'gi-ilerle' }, h('i', { style: { width: (coz ? Math.max(1.5, oran) : 0) + '%' } })),
+          h('div', { class: 'gi-bas' }, h('b', null, 'Genel İlerlemen'), h('span', null, bas ? bas + '/' + konular.length + ' Konuya Başladın' : konular.length + ' Konu Seni Bekliyor')),
+          h('div', { class: 'gi-dilim', role: 'img', 'aria-label': 'Konu Bazında İlerleme' },
+            oranlar.map(o => h('span', { class: o >= 1 ? 'tam' : '' }, h('i', { style: { width: (o ? Math.max(25, o * 100) : 0) + '%' } })))),
           h('div', { class: 'gi-uc' },
-            h('div', null, h('b', null, bas + '/' + konular.length), h('span', null, 'Başlanan Konu')),
-            h('div', null, h('b', null, String(bit)), h('span', null, 'Biten Konu')),
+            h('div', null, h('b', null, String(coz)), h('span', null, 'Çözülen Soru')),
+            h('div', null, h('b', null, bit + '/' + konular.length), h('span', null, 'Biten Konu')),
             h('div', null, h('b', null, Math.min(bitenD, denemeler.length || bitenD) + '/' + denemeler.length), h('span', null, 'Çözülen Deneme'))));
       } catch (e) { return null; } })()
       // Hatalarım kartı ana sayfadan kaldırıldı (2026-11-15); bildirimler kaydedilmeye devam eder.
