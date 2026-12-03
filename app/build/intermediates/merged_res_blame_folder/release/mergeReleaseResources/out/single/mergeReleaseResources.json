@@ -1,0 +1,50 @@
+[
+    {
+        "merged": "com.tarihinincisi.app-release-11:/mipmap-xhdpi_ic_launcher_foreground.png.flat",
+        "source": "com.tarihinincisi.app-main-12:/mipmap-xhdpi/ic_launcher_foreground.png"
+    },
+    {
+        "merged": "com.tarihinincisi.app-release-11:/mipmap-xxxhdpi_ic_launcher_foreground.png.flat",
+        "source": "com.tarihinincisi.app-main-12:/mipmap-xxxhdpi/ic_launcher_foreground.png"
+    },
+    {
+        "merged": "com.tarihinincisi.app-release-11:/xml_dosya_yollari.xml.flat",
+        "source": "com.tarihinincisi.app-main-12:/xml/dosya_yollari.xml"
+    },
+    {
+        "merged": "com.tarihinincisi.app-release-11:/mipmap-anydpi-v26_ic_launcher.xml.flat",
+        "source": "com.tarihinincisi.app-main-12:/mipmap-anydpi-v26/ic_launcher.xml"
+    },
+    {
+        "merged": "com.tarihinincisi.app-release-11:/mipmap-xhdpi_ic_launcher.png.flat",
+        "source": "com.tarihinincisi.app-main-12:/mipmap-xhdpi/ic_launcher.png"
+    },
+    {
+        "merged": "com.tarihinincisi.app-release-11:/mipmap-hdpi_ic_launcher.png.flat",
+        "source": "com.tarihinincisi.app-main-12:/mipmap-hdpi/ic_launcher.png"
+    },
+    {
+        "merged": "com.tarihinincisi.app-release-11:/mipmap-mdpi_ic_launcher.png.flat",
+        "source": "com.tarihinincisi.app-main-12:/mipmap-mdpi/ic_launcher.png"
+    },
+    {
+        "merged": "com.tarihinincisi.app-release-11:/mipmap-mdpi_ic_launcher_foreground.png.flat",
+        "source": "com.tarihinincisi.app-main-12:/mipmap-mdpi/ic_launcher_foreground.png"
+    },
+    {
+        "merged": "com.tarihinincisi.app-release-11:/mipmap-xxhdpi_ic_launcher.png.flat",
+        "source": "com.tarihinincisi.app-main-12:/mipmap-xxhdpi/ic_launcher.png"
+    },
+    {
+        "merged": "com.tarihinincisi.app-release-11:/mipmap-xxhdpi_ic_launcher_foreground.png.flat",
+        "source": "com.tarihinincisi.app-main-12:/mipmap-xxhdpi/ic_launcher_foreground.png"
+    },
+    {
+        "merged": "com.tarihinincisi.app-release-11:/mipmap-xxxhdpi_ic_launcher.png.flat",
+        "source": "com.tarihinincisi.app-main-12:/mipmap-xxxhdpi/ic_launcher.png"
+    },
+    {
+        "merged": "com.tarihinincisi.app-release-11:/mipmap-hdpi_ic_launcher_foreground.png.flat",
+        "source": "com.tarihinincisi.app-main-12:/mipmap-hdpi/ic_launcher_foreground.png"
+    }
+]

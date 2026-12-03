@@ -1,0 +1,28 @@
+{
+    "logs": [
+        {
+            "outputFile": "com.tarihinincisi.app-mergeReleaseResources-9:/values-v31/values-v31.xml",
+            "map": [
+                {
+                    "source": "/home/runner/work/tarihin-incisi-android/tarihin-incisi-android/app/src/main/res/values-v31/themes.xml",
+                    "from": {
+                        "startLines": "3",
+                        "startColumns": "4",
+                        "startOffsets": "126",
+                        "endLines": "10",
+                        "endColumns": "12",
+                        "endOffsets": "663"
+                    },
+                    "to": {
+                        "startLines": "2",
+                        "startColumns": "4",
+                        "startOffsets": "55",
+                        "endLines": "9",
+                        "endColumns": "12",
+                        "endOffsets": "592"
+                    }
+                }
+            ]
+        }
+    ]
+}
