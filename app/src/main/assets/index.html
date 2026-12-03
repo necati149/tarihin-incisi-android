@@ -1210,9 +1210,15 @@ button.option.wrong .letter::after { content: '✕'; font-size: .9rem; }
 .quiz-body .qtext.qkok .stem-q { text-align: inherit; }
 .quiz-body .qtext.qkok.sola, .quiz-body .oncul-kutu.sola, .quiz-body .passage.sola { text-align: left; }
 /* Ana sayfa (kaydırılabilir) */
-.view.ana-sayfa { gap: 12px; min-height: 100vh; min-height: 100dvh; box-sizing: border-box; justify-content: space-between; }
-.ana-sayfa > * { flex: none; }
-/* Kısa içerikte boşluk altta toplanmasın: satırlar arasına eşit dağılır. */
+.view.ana-sayfa { gap: 12px; }
+.gi-kart { padding: 14px 14px 12px; display: flex; flex-direction: column; gap: 10px; }
+.gi-bas { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.gi-bas b { font-size: .98rem; } .gi-bas span { font-size: .74rem; font-weight: 700; color: var(--muted); }
+.gi-ilerle { height: 10px; border-radius: 99px; background: var(--surface2); overflow: hidden; }
+.gi-ilerle i { display: block; height: 100%; border-radius: 99px; background: var(--gold); background: linear-gradient(90deg, var(--gold), color-mix(in srgb, var(--gold) 60%, #fff)); }
+.gi-uc { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.gi-uc div { background: var(--surface2); border-radius: 12px; padding: 8px 6px; text-align: center; }
+.gi-uc b { display: block; font-size: 1.05rem; } .gi-uc span { font-size: .66rem; font-weight: 700; color: var(--muted); }
 .ana-sayfa > .grid2 { gap: 10px; }
 .ana-sayfa > .grid2 > * { min-height: 112px !important; }
 .ana-sayfa > .grid2.uc3 { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
@@ -7266,7 +7272,24 @@ button.option.wrong .letter::after { content: '✕'; font-size: .9rem; }
         sayiKutu(bosN, 'Boş Bıraktıklarım', 'b', () => TL.actions.quick('bos')),
         sayiKutu(favN, 'Favorilerim', 'f', () => TL.actions.quick('fav'))),
       TL.ekstra ? TL.ekstra.ucluSatir() : null,
-      satirBtn('Özel Testler', TL.premium.isPremium() ? 'Düzey, Tür ve Özel Test Kur' : '🔒 Tam Sürüm', TL.premium.gate(() => ui.navigate('/tests')))
+      satirBtn('Özel Testler', TL.premium.isPremium() ? 'Düzey, Tür ve Özel Test Kur' : '🔒 Tam Sürüm', TL.premium.gate(() => ui.navigate('/tests'))),
+      (() => { try {
+        const st = TL.questions.statusMap() || {}; const P = TL.questions.pool() || [];
+        const coz = P.filter(q => st[q.id]).length; const oran = P.length ? coz / P.length * 100 : 0;
+        const konular = (TL.konu && TL.konu.nodes && TL.konu.nodes.root && TL.konu.nodes.root[2]) || [];
+        let bas = 0, bit = 0;
+        konular.forEach(id => { const ids = TL.konuQids(id) || []; const c = ids.filter(q => st[q]).length; if (c) bas++; if (ids.length && c >= ids.length) bit++; });
+        const denemeler = TL.yeniDenemeler ? TL.yeniDenemeler() : [];
+        const adlar = new Set(denemeler.map(d => d.title || d.ad || d.name).filter(Boolean));
+        const bitenD = new Set(TL.stats.sessions().filter(s => s.kind === 'yeni-deneme' && s.finishedAt && (!adlar.size || adlar.has(s.title))).map(s => s.title)).size;
+        return h('section', { class: 'card gi-kart' },
+          h('div', { class: 'gi-bas' }, h('b', null, 'Genel İlerlemen'), h('span', null, coz + ' / ' + P.length + ' Soru · %' + Math.round(oran))),
+          h('div', { class: 'gi-ilerle' }, h('i', { style: { width: (coz ? Math.max(1.5, oran) : 0) + '%' } })),
+          h('div', { class: 'gi-uc' },
+            h('div', null, h('b', null, bas + '/' + konular.length), h('span', null, 'Başlanan Konu')),
+            h('div', null, h('b', null, String(bit)), h('span', null, 'Biten Konu')),
+            h('div', null, h('b', null, Math.min(bitenD, denemeler.length || bitenD) + '/' + denemeler.length), h('span', null, 'Çözülen Deneme'))));
+      } catch (e) { return null; } })()
       // Hatalarım kartı ana sayfadan kaldırıldı (2026-11-15); bildirimler kaydedilmeye devam eder.
     );
 
