@@ -4929,8 +4929,10 @@ button.option.wrong .letter::after { content: '✕'; font-size: .9rem; }
       const all = TL.storage.get('attempts');
       const id = examId || (TL.exam && TL.exam.activeId());
       if (!id) return all;
-      return all.filter((a) => { const q = TL.questions.get(a.qid); return q && q.exams.includes(id); });
+      return all.filter((a) => St.ait(TL.questions.get(a.qid), id));
     },
+    // Deneme soruları (deneme-y…) KPSS denemeleridir; kayıtlı sınıf etiketleri farklı olsa da KPSS istatistiğine sayılır.
+    ait(q, id) { return !!(q && (q.exams.includes(id) || (id === 'kpss' && /^deneme-y/.test(q.id)))); },
     // Boş bıraktığım sorular: bitirilen testlerde cevapsız bırakılan ve o testten sonra hiç cevaplanmamış sorular (en yenisi önde).
     bosQids() {
       const son = {};
@@ -4951,7 +4953,7 @@ button.option.wrong .letter::after { content: '✕'; font-size: .9rem; }
       return all.filter((s) => {
         if (s.exam) return s.exam === id;
         const q = s.qids && s.qids.length ? TL.questions.get(s.qids[0]) : null;
-        return !!(q && q.exams.includes(id));
+        return St.ait(q, id);
       });
     },
 
@@ -7290,7 +7292,7 @@ button.option.wrong .letter::after { content: '✕'; font-size: .9rem; }
           h('div', { class: 'gi-dilim', role: 'img', 'aria-label': 'Konu Bazında İlerleme' },
             oranlar.map(o => h('span', { class: o >= 1 ? 'tam' : '' }, h('i', { style: { width: (o ? Math.max(25, o * 100) : 0) + '%' } })))),
           h('div', { class: 'gi-uc' },
-            h('div', null, h('b', null, String(coz)), h('span', null, 'Çözülen Soru')),
+            h('div', null, h('b', null, String((TL.stats.totals() || {}).solved || coz)), h('span', null, 'Çözülen Soru')),
             h('div', null, h('b', null, bit + '/' + konular.length), h('span', null, 'Biten Konu')),
             h('div', null, h('b', null, Math.min(bitenD, denemeler.length || bitenD) + '/' + denemeler.length), h('span', null, 'Çözülen Deneme'))));
       } catch (e) { return null; } })()
