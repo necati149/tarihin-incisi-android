@@ -7231,15 +7231,7 @@ button.option.wrong .letter::after { content: '✕'; font-size: .9rem; }
         const due = TL.stats.dueQids().length;
         if (due) satirlar.push(satir('gecmisSaat', 'c-turkuaz', 'Bugün Tekrar', Math.min(due, 20) + ' Soru' + (due > 20 ? ' (' + due + ' Bekliyor)' : ''), null, () => TL.actions.quick('due')));
       } catch (e) {}
-      try {
-        const dn = TL.stats.sessions().filter((x) => x.finishedAt && x.summary && x.kind === 'yeni-deneme').sort((x, y) => y.finishedAt - x.finishedAt);
-        if (dn.length) {
-          const son = dn[0], onceki = dn[1];
-          const fark = onceki ? son.summary.percent - onceki.summary.percent : null;
-          const sag = fark == null || fark === 0 ? null : h('b', { style: { color: fark > 0 ? 'var(--ok)' : 'var(--bad)' } }, (fark > 0 ? '▲ ' : '▼ ') + Math.abs(fark));
-          satirlar.push(satir('sinavKagidi', 'c-mor', 'Son Deneme', son.summary.correct + ' Doğru · ' + son.summary.wrong + ' Yanlış · %' + son.summary.percent, sag, () => ui.navigate('/rapor/' + son.id)));
-        }
-      } catch (e) {}
+      // Son Deneme satırı ana sayfadan kaldırıldı (2026-12-03); sonuçlar Denemeler, Geçmiş ve İstatistikler'de.
       if (satirlar.length) root.append(h('section', { class: 'card bs-kart' }, h('div', { class: 'bs-baslik' }, 'Bugün Senin İçin'), satirlar));
       else if (tp == null) root.append(h('p', { class: 'as-davet' }, 'İlk Testini Çöz, Başarın Burada Görünsün.'));
     })();
