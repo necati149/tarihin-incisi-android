@@ -1320,6 +1320,29 @@ button.option.wrong .letter::after { content: '✕'; font-size: .9rem; }
 .quiz-foot.qf-yeni { grid-template-columns: auto auto 1fr; }
 .quiz-foot.qf-yeni .btn.kucuk { min-height: 46px; padding: 0 12px; font-size: 0.84rem; }
 .quiz-foot.qf-yeni .btn.primary { min-height: 46px; font-size: 1rem; font-weight: 800; }
+/* Soru ekranı üst/alt çubuk (2026-12-05) */
+.quiz-top.qt-ince { padding-bottom: 0; border-bottom: 0; }
+.qt-ince .qt-satir { gap: 8px; min-height: 48px; }
+.qt-geri { flex: none; width: 40px; height: 40px; border-radius: 50%; border: 0; background: transparent; color: var(--ink); display: grid; place-items: center; margin-left: -6px; }
+.qt-geri:active { background: var(--surface2); }
+.qt-ince .qt-orta { text-align: left; display: flex; flex-direction: column; gap: 1px; }
+.qt-konu { font-size: 0.74rem; font-weight: 700; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.qt-sayac { display: flex; align-items: baseline; gap: 5px; font-size: 1rem; }
+.qt-sayac b { font-weight: 800; }
+.qt-sayac > span { color: var(--muted); font-weight: 700; }
+.qt-sayac .qt-sure { margin-left: 10px; font-size: 0.8rem; color: var(--muted); }
+.qt-sayac .qt-sure.son5 { color: var(--bad); }
+.qt-bitir2 { flex: none; height: 36px; padding: 0 16px; border-radius: 999px; border: 1.5px solid var(--primary); background: transparent; color: var(--primary); font: inherit; font-size: 0.86rem; font-weight: 800; }
+.qt-bitir2:active { background: var(--surface2); }
+.qt-ilerleme { height: 3px; margin: 6px calc(-1 * max(12px, env(safe-area-inset-left, 0px))) 0; background: var(--border); }
+.qt-ilerleme i { display: block; height: 100%; background: var(--gold); transition: width .25s ease; }
+.quiz-foot.qf-yeni { grid-template-columns: 48px auto 1fr; gap: 10px; border-top: 0; box-shadow: 0 -1px 0 var(--border); align-items: stretch; }
+.qf-onceki, .qf-sorular { height: 48px; border-radius: 14px; border: 1px solid var(--border); background: var(--surface); color: var(--ink); display: inline-flex; align-items: center; justify-content: center; gap: 6px; font: inherit; font-weight: 800; font-size: 0.9rem; }
+.qf-onceki { width: 48px; padding: 0; }
+.qf-onceki:disabled { opacity: 1; color: var(--border); background: transparent; }
+.qf-sorular { padding: 0 14px; }
+.qf-sorular svg { color: var(--muted); }
+.quiz-foot.qf-yeni .btn.qf-ileri { min-height: 48px; height: 48px; border-radius: 14px; display: inline-flex; align-items: center; justify-content: center; gap: 4px; font-size: 1rem; font-weight: 800; }
 @media (prefers-reduced-motion: reduce) { .qt-sure.son5 { animation: none; } }
 </style>
 </head>
@@ -6346,6 +6369,8 @@ button.option.wrong .letter::after { content: '✕'; font-size: .9rem; }
     swap: 'M7 7h13M16 3l4 4-4 4M17 17H4M8 13l-4 4 4 4',
     info: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 11v6M12 7.5v.01',
     back: 'M15 5l-7 7 7 7',
+    ileri: 'M9 5l7 7-7 7',
+    izgara: 'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z',
     palette: 'M12 3a9 9 0 1 0 0 18c1.1 0 1.6-.8 1.6-1.6 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-.9.7-1.6 1.6-1.6H16a5 5 0 0 0 5-5C21 6.6 17 3 12 3zM7.5 12.5h.01M9.5 8h.01M14.5 8h.01M17 11.5h.01',
   };
   ui.icon = function (name, opts) {
@@ -10040,10 +10065,13 @@ button.option.wrong .letter::after { content: '✕'; font-size: .9rem; }
         h(
           'div',
           { class: 'qt-satir' },
-          h('button', { class: 'icon-btn back-btn', 'aria-label': 'Geri', onclick: exitQuiz }, ui.icon('back', { size: 22 })),
-          h('div', { class: 'qt-orta' }, h('div', { class: 'qt-baslik' }, h('span', null, s.title), h('b', null, '· ' + (s.idx + 1) + '/' + total)), timerEl),
-          h('button', { class: 'btn small qt-bitir', onclick: openFinish }, 'Bitir')
-        )
+          h('button', { class: 'qt-geri', 'aria-label': 'Geri', onclick: exitQuiz }, ui.icon('back', { size: 22 })),
+          h('div', { class: 'qt-orta' },
+            h('div', { class: 'qt-konu' }, s.title),
+            h('div', { class: 'qt-sayac' }, h('b', null, 'Soru ' + (s.idx + 1)), h('span', null, '/ ' + total), timerEl)),
+          h('button', { class: 'qt-bitir2', onclick: openFinish }, 'Bitir')
+        ),
+        h('div', { class: 'qt-ilerleme', 'aria-hidden': 'true' }, h('i', { style: { width: ((s.idx + 1) / total * 100) + '%' } }))
       );
 
       const isRef = TL.questions.isRef(q);
@@ -10122,11 +10150,11 @@ button.option.wrong .letter::after { content: '✕'; font-size: .9rem; }
       const foot = h(
         'div',
         { class: 'quiz-foot qf-yeni' },
-        h('button', { class: 'btn kucuk', disabled: s.idx === 0 ? true : null, onclick: () => go(s.idx - 1) }, '‹ Önceki'),
-        h('button', { class: 'btn kucuk', 'aria-label': 'Soru listesi', onclick: openGrid }, 'Sorular'),
+        h('button', { class: 'qf-onceki', 'aria-label': 'Önceki Soru', disabled: s.idx === 0 ? true : null, onclick: () => go(s.idx - 1) }, ui.icon('back', { size: 22 })),
+        h('button', { class: 'qf-sorular', 'aria-label': 'Soru Listesi', onclick: openGrid }, ui.icon('izgara', { size: 18 }), h('span', null, 'Sorular')),
         s.idx === total - 1
-          ? h('button', { class: 'btn primary', onclick: openFinish }, s.kind === 'yeni-deneme' ? 'Denemeyi Bitir' : 'Testi Bitir')
-          : h('button', { class: 'btn primary', onclick: () => go(s.idx + 1) }, 'Sonraki ›')
+          ? h('button', { class: 'btn primary qf-ileri', onclick: openFinish }, s.kind === 'yeni-deneme' ? 'Denemeyi Bitir' : 'Testi Bitir')
+          : h('button', { class: 'btn primary qf-ileri', onclick: () => go(s.idx + 1) }, h('span', null, 'Sonraki'), ui.icon('ileri', { size: 20 }))
       );
 
       // Soru kökü, öncüller ve paragraf iki yana yaslanır; kelime araları açılmasın diye bu metinler hecelenir (şıklar sola yaslı kalır).
