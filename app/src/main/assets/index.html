@@ -1332,15 +1332,19 @@ button.option.wrong .letter::after { content: '✕'; font-size: .9rem; }
 .qt-sayac > span { color: var(--muted); font-weight: 700; }
 .qt-sayac .qt-sure { margin-left: 10px; font-size: 0.8rem; color: var(--muted); }
 .qt-sayac .qt-sure.son5 { color: var(--bad); }
-.qt-bitir2 { flex: none; height: 36px; padding: 0 16px; border-radius: 999px; border: 1.5px solid var(--primary); background: transparent; color: var(--primary); font: inherit; font-size: 0.86rem; font-weight: 800; }
-.qt-bitir2:active { background: var(--surface2); }
+.qt-bitir2 { flex: none; height: 38px; padding: 0 18px; border-radius: 12px; border: 0; background: var(--primary); color: var(--on-primary); font: inherit; font-size: 0.86rem; font-weight: 800; }
+.qt-bitir2:active { opacity: .85; }
 .qt-ilerleme { height: 3px; margin: 6px calc(-1 * max(12px, env(safe-area-inset-left, 0px))) 0; background: var(--border); }
 .qt-ilerleme i { display: block; height: 100%; background: var(--gold); transition: width .25s ease; }
-.quiz-foot.qf-yeni { grid-template-columns: 48px auto 1fr; gap: 10px; border-top: 0; box-shadow: 0 -1px 0 var(--border); align-items: stretch; }
+.quiz-foot.qf-yeni { grid-template-columns: 1fr 1fr 1fr; gap: 8px; border-top: 0; box-shadow: 0 -1px 0 var(--border); align-items: stretch; }
 .qf-onceki, .qf-sorular { height: 48px; border-radius: 14px; border: 1px solid var(--border); background: var(--surface); color: var(--ink); display: inline-flex; align-items: center; justify-content: center; gap: 6px; font: inherit; font-weight: 800; font-size: 0.9rem; }
-.qf-onceki { width: 48px; padding: 0; }
-.qf-onceki:disabled { opacity: 1; color: var(--border); background: transparent; }
-.qf-sorular { padding: 0 14px; }
+.qf-onceki { padding: 0 8px; min-width: 0; }
+.qf-onceki:disabled { opacity: .45; }
+.qf-sorular { padding: 0 8px; min-width: 0; }
+.qf-onceki span, .qf-sorular span, .qf-ileri span { white-space: nowrap; }
+.quiz-foot.qf-yeni .btn.qf-ileri { padding: 0 8px; min-width: 0; }
+@media (max-width: 380px) { .qf-onceki, .qf-sorular, .quiz-foot.qf-yeni .btn.qf-ileri { font-size: 0.84rem; gap: 3px; } }
+.quiz-foot.qf-yeni .btn.qf-bitir { white-space: normal; line-height: 1.1; text-align: center; }
 .qf-sorular svg { color: var(--muted); }
 .quiz-foot.qf-yeni .btn.qf-ileri { min-height: 48px; height: 48px; border-radius: 14px; display: inline-flex; align-items: center; justify-content: center; gap: 4px; font-size: 1rem; font-weight: 800; }
 @media (prefers-reduced-motion: reduce) { .qt-sure.son5 { animation: none; } }
@@ -10150,10 +10154,10 @@ button.option.wrong .letter::after { content: '✕'; font-size: .9rem; }
       const foot = h(
         'div',
         { class: 'quiz-foot qf-yeni' },
-        h('button', { class: 'qf-onceki', 'aria-label': 'Önceki Soru', disabled: s.idx === 0 ? true : null, onclick: () => go(s.idx - 1) }, ui.icon('back', { size: 22 })),
+        h('button', { class: 'qf-onceki', 'aria-label': 'Önceki Soru', disabled: s.idx === 0 ? true : null, onclick: () => go(s.idx - 1) }, ui.icon('back', { size: 20 }), h('span', null, 'Önceki')),
         h('button', { class: 'qf-sorular', 'aria-label': 'Soru Listesi', onclick: openGrid }, ui.icon('izgara', { size: 18 }), h('span', null, 'Sorular')),
         s.idx === total - 1
-          ? h('button', { class: 'btn primary qf-ileri', onclick: openFinish }, s.kind === 'yeni-deneme' ? 'Denemeyi Bitir' : 'Testi Bitir')
+          ? h('button', { class: 'btn primary qf-ileri qf-bitir', onclick: openFinish }, s.kind === 'yeni-deneme' ? 'Denemeyi Bitir' : 'Testi Bitir')
           : h('button', { class: 'btn primary qf-ileri', onclick: () => go(s.idx + 1) }, h('span', null, 'Sonraki'), ui.icon('ileri', { size: 20 }))
       );
 
