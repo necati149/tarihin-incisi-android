@@ -17,18 +17,14 @@ sc.cycles.max_bounces = 3; sc.cycles.diffuse_bounces = 1; sc.cycles.glossy_bounc
 sc.cycles.transmission_bounces = 2; sc.cycles.transparent_max_bounces = 16; sc.cycles.volume_bounces = 0
 sc.render.resolution_x, sc.render.resolution_y = 1080, 1920
 sc.render.resolution_percentage = 100
-sc.render.film_transparent = True
+sc.render.film_transparent = False
 sc.render.fps = FPS
 sc.frame_start, sc.frame_end = 0, NF - 1
 sc.view_settings.view_transform = 'AgX'
 try: sc.view_settings.look = 'AgX - Medium High Contrast'
 except Exception: pass
 sc.render.image_settings.file_format = 'PNG'
-sc.render.image_settings.color_mode = 'RGBA'
-
-wd = bpy.data.worlds.new('w'); sc.world = wd
-wd.use_nodes = True
-bg = wd.node_tree.nodes['Background']; bg.inputs[0].default_value = (0.004, 0.006, 0.012, 1); bg.inputs[1].default_value = 1.0
+sc.render.image_settings.color_mode = 'RGB'
 
 def img(name, cs='sRGB'):
     p = os.path.join(TX, name)
@@ -90,6 +86,54 @@ def sphere(name, r, seg=128, ring=64):
     bpy.ops.object.shade_smooth()
     return o
 
+def _world():
+    wd = bpy.data.worlds.new('w'); sc.world = wd
+    wd.use_nodes = True
+    nt = wd.node_tree
+    for n in list(nt.nodes): nt.nodes.remove(n)
+    L = nt.links
+    tc = nt.nodes.new('ShaderNodeTexCoord')
+    # milky way base
+    env = nt.nodes.new('ShaderNodeTexEnvironment')
+    env.image = bpy.data.images.load(os.path.join(TX, 'stars.jpg')); L.new(tc.outputs['Generated'], env.inputs[0])
+    mw = nt.nodes.new('ShaderNodeMath'); mw.operation = 'POWER'
+    bw = nt.nodes.new('ShaderNodeRGBToBW'); L.new(env.outputs[0], bw.inputs[0])
+    hs = nt.nodes.new('ShaderNodeHueSaturation'); hs.inputs['Saturation'].default_value = 1.6; L.new(env.outputs[0], hs.inputs['Color'])
+    # procedural crisp stars
+    def layer(scale, keep, rad, gain):
+        vo = nt.nodes.new('ShaderNodeTexVoronoi'); vo.feature = 'F1'; vo.inputs['Scale'].default_value = scale
+        L.new(tc.outputs['Generated'], vo.inputs['Vector'])
+        sep = nt.nodes.new('ShaderNodeSeparateColor'); L.new(vo.outputs['Color'], sep.inputs[0])
+        r = sep.outputs[0]; g = sep.outputs[1]
+        on = nt.nodes.new('ShaderNodeMath'); on.operation = 'GREATER_THAN'; L.new(r, on.inputs[0]); on.inputs[1].default_value = 1 - keep
+        d = nt.nodes.new('ShaderNodeMath'); d.operation = 'DIVIDE'; L.new(vo.outputs['Distance'], d.inputs[0]); d.inputs[1].default_value = rad * scale
+        d2 = nt.nodes.new('ShaderNodeMath'); d2.operation = 'MULTIPLY'; L.new(d.outputs[0], d2.inputs[0]); L.new(d.outputs[0], d2.inputs[1])
+        ex = nt.nodes.new('ShaderNodeMath'); ex.operation = 'MULTIPLY'; L.new(d2.outputs[0], ex.inputs[0]); ex.inputs[1].default_value = -1
+        e = nt.nodes.new('ShaderNodeMath'); e.operation = 'EXPONENT'; L.new(ex.outputs[0], e.inputs[0])
+        br = nt.nodes.new('ShaderNodeMath'); br.operation = 'POWER'; L.new(g, br.inputs[0]); br.inputs[1].default_value = 5.0
+        m1 = nt.nodes.new('ShaderNodeMath'); m1.operation = 'MULTIPLY'; L.new(e.outputs[0], m1.inputs[0]); L.new(on.outputs[0], m1.inputs[1])
+        m2 = nt.nodes.new('ShaderNodeMath'); m2.operation = 'MULTIPLY'; L.new(m1.outputs[0], m2.inputs[0]); L.new(br.outputs[0], m2.inputs[1])
+        m3 = nt.nodes.new('ShaderNodeMath'); m3.operation = 'MULTIPLY_ADD'; L.new(m1.outputs[0], m3.inputs[0]); m3.inputs[1].default_value = 0.05 * gain; L.new(m2.outputs[0], m3.inputs[2])
+        m4 = nt.nodes.new('ShaderNodeMath'); m4.operation = 'MULTIPLY'; L.new(m3.outputs[0], m4.inputs[0]); m4.inputs[1].default_value = gain
+        # tint
+        ramp = nt.nodes.new('ShaderNodeValToRGB'); L.new(sep.outputs[2], ramp.inputs[0])
+        ramp.color_ramp.elements[0].color = (0.65, 0.78, 1.0, 1); ramp.color_ramp.elements[1].color = (1.0, 0.86, 0.68, 1)
+        mix = nt.nodes.new('ShaderNodeVectorMath'); mix.operation = 'SCALE'; L.new(ramp.outputs[0], mix.inputs[0]); L.new(m4.outputs[0], mix.inputs['Scale'])
+        return mix.outputs[0]
+    s1 = layer(260, 0.12, 0.00040, 5.0)
+    s2 = layer(90, 0.10, 0.00060, 14.0)
+    s3 = layer(700, 0.16, 0.00030, 1.6)
+    a1 = nt.nodes.new('ShaderNodeVectorMath'); a1.operation = 'ADD'; L.new(s1, a1.inputs[0]); L.new(s2, a1.inputs[1])
+    a2 = nt.nodes.new('ShaderNodeVectorMath'); a2.operation = 'ADD'; L.new(a1.outputs[0], a2.inputs[0]); L.new(s3, a2.inputs[1])
+    mwc = nt.nodes.new('ShaderNodeVectorMath'); mwc.operation = 'SCALE'; L.new(hs.outputs[0], mwc.inputs[0]); mwc.inputs['Scale'].default_value = 0.22
+    a3 = nt.nodes.new('ShaderNodeVectorMath'); a3.operation = 'ADD'; L.new(a2.outputs[0], a3.inputs[0]); L.new(mwc.outputs[0], a3.inputs[1])
+    cam_bg = nt.nodes.new('ShaderNodeBackground'); L.new(a3.outputs[0], cam_bg.inputs[0]); cam_bg.inputs[1].default_value = 1.0
+    amb = nt.nodes.new('ShaderNodeBackground'); amb.inputs[0].default_value = (0.004, 0.006, 0.012, 1); amb.inputs[1].default_value = 1.0
+    lp = nt.nodes.new('ShaderNodeLightPath')
+    mx = nt.nodes.new('ShaderNodeMixShader'); L.new(lp.outputs['Is Camera Ray'], mx.inputs[0]); L.new(amb.outputs[0], mx.inputs[1]); L.new(cam_bg.outputs[0], mx.inputs[2])
+    out = nt.nodes.new('ShaderNodeOutputWorld'); L.new(mx.outputs[0], out.inputs[0])
+
+_world()
 # ------------------------------------------------------------------ Earth
 root = bpy.data.objects.new('EarthRoot', None); sc.collection.objects.link(root)
 root.rotation_euler = (0, 0, math.radians(20))
@@ -122,7 +166,7 @@ if ci:
     cov = smooth(nt, tc_.outputs[0], 0.12, 0.85)
 else:
     tco = N(nt, 'ShaderNodeTexCoord')
-    nz = N(nt, 'ShaderNodeTexNoise'); nz.inputs['Scale'].default_value = 0.55; nz.inputs['Detail'].default_value = 12; nz.inputs['Roughness'].default_value = 0.62
+    nz = N(nt, 'ShaderNodeTexNoise'); nz.inputs['Scale'].default_value = 1.1; nz.inputs['Detail'].default_value = 14; nz.inputs['Roughness'].default_value = 0.66
     nz.inputs['Distortion'].default_value = 0.6
     nt.links.new(tco.outputs['Object'], nz.inputs['Vector'])
     sp = N(nt, 'ShaderNodeSeparateXYZ'); nt.links.new(nrm, sp.inputs[0])
@@ -216,7 +260,7 @@ MARS = Vector((0, -600, 0))
 mars = textured_planet('Mars', 8, 'mars.jpg', MARS, (math.radians(10), 0, math.radians(60)), 1.25)
 SAT = Vector((-400, -1500, 100))
 sat = textured_planet('Saturn', 50, 'saturn.jpg', SAT, (math.radians(-20), math.radians(8), 0), 1.2)
-C1 = SAT + Vector((70, 150, 34)); _f = (SAT - C1).normalized(); _r = _f.cross(Vector((0, 0, 1))).normalized(); _u = _r.cross(_f)
+C1 = SAT + Vector((95, 205, 46)); _f = (SAT - C1).normalized(); _r = _f.cross(Vector((0, 0, 1))).normalized(); _u = _r.cross(_f)
 JUP = C1 + _f * 480 + _r * (-150) + _u * 70
 jup = textured_planet('Jupiter', 70, 'jupiter.jpg', JUP, (math.radians(6), 0, math.radians(30)), 1.3)
 
@@ -335,8 +379,8 @@ def lookdir(c, t):
     return (t - c).normalized()
 
 # S1 0-108: Saturn + Jupiter establishing
-c0 = C1; c1 = SAT + Vector((60, 128, 29))
-shot(0, 108, c0, c1, SAT + _r * (-35) + _u * 25, SAT + _r * (-45) + _u * 30, 30)
+c0 = C1; c1 = SAT + Vector((84, 182, 40))
+shot(0, 108, c0, c1, SAT + _r * (-14) + _u * 12, SAT + _r * (-20) + _u * 16, 30)
 fly(0, 108, SAT + Vector((0, 0, 4000)), SAT + Vector((0, 0, 4001)), 1, 0, 0)  # parked far away
 # S2 108-228: asteroid rushes past camera near Saturn
 C2a = SAT + Vector((170, 330, 40)); C2b = SAT + Vector((175, 335, 42))
