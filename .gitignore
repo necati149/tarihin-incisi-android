@@ -1,0 +1,5 @@
+venv/
+frames/
+logs_*
+space.blend
+proj.json
