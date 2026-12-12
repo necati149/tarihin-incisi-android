@@ -1,4 +1,5 @@
 import bpy, numpy as np, math, json, sys, os
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from mathutils import Vector
 
 D = os.path.dirname(os.path.abspath(__file__))
@@ -6,8 +7,10 @@ B = json.load(open(os.path.join(D, 'bounds.json'))); W, E, S, N = B['W'], B['E']
 KX = 111.32 * math.cos(math.radians(37.75))  # km per deg lon
 KY = 111.0
 EXAG = 4.0           # vertical exaggeration
-FPS, NF = 24, 1440
-T = lambda sec: int(round(sec * FPS))
+FPS = 24
+import timemap
+NF = int(round(timemap.DUR * FPS))
+T = lambda sec: int(round(timemap.new(sec) * FPS))
 LAKE = 1012.0
 
 def lonlat(lon, lat):
@@ -237,15 +240,15 @@ c = cam.constraints.new('TRACK_TO'); c.target = tgt; c.track_axis = 'TRACK_NEGAT
 def LL(lon, lat): return lonlat(lon, lat)
 SHOTS = [
     (T(0),  LL(33.05, 37.60), 265, -5, 78),
-    (T(5),  LL(33.05, 37.62), 245, -14, 68),
-    (T(13), LL(33.05, 37.68), 235, -48, 50),
-    (T(17), LL(33.10, 37.66), 225, -58, 45),
-    (T(29), LL(33.20, 37.66), 215, -74, 38),
-    (T(38), LL(32.65, 37.78), 125, -96, 32),
-    (T(48), LL(33.10, 37.66), 225, -62, 44),
-    (T(53), LL(32.83, 37.667), 85, -48, 40),
-    (T(57), LL(33.00, 37.66), 235, -28, 58),
-    (NF - 1, LL(33.05, 37.64), 255, -18, 66),
+    (T(5),  LL(33.05, 37.62), 280, -14, 72),
+    (T(13), LL(33.05, 37.66), 265, -40, 62),
+    (T(17), LL(33.08, 37.66), 250, -50, 58),
+    (T(29), LL(33.12, 37.68), 235, -64, 56),
+    (T(38), LL(32.80, 37.74), 195, -84, 55),
+    (T(48), LL(33.08, 37.68), 240, -60, 57),
+    (T(53), LL(32.88, 37.68), 175, -46, 56),
+    (T(57), LL(33.00, 37.66), 265, -28, 64),
+    (NF - 1, LL(33.05, 37.64), 285, -18, 70),
 ]
 
 def smooth(t): return t * t * (3 - 2 * t)

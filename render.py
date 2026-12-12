@@ -6,6 +6,12 @@ args=sys.argv[sys.argv.index('--')+1:] if '--' in sys.argv else []
 outdir=args[0]; frames=[int(x) for x in args[1].split(',')] if ',' in args[1] or args[1].isdigit() else list(range(*map(int,args[1].split(':'))))
 if len(args)>2: frames=frames[int(args[2])::int(args[3])]
 sc.render.resolution_percentage=int(os.environ.get('PCT','100'))
+if os.environ.get('NOEMIT'):
+    nt=bpy.data.materials['terrain'].node_tree
+    for n in nt.nodes:
+        if n.type=='BSDF_PRINCIPLED':
+            for l in list(n.inputs['Emission Strength'].links): nt.links.remove(l)
+            n.inputs['Emission Strength'].default_value=0.0
 if 'THREADS' in os.environ:
     sc.render.threads_mode='FIXED'; sc.render.threads=int(os.environ['THREADS'])
 if 'SAMPLES' in os.environ: sc.cycles.samples=int(os.environ['SAMPLES'])
