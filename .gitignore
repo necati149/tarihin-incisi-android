@@ -1,0 +1,7 @@
+venv/
+frames/
+final/
+*.blend
+*.blend1
+logs_*
+labels.json
